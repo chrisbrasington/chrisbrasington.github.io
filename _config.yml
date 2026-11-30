@@ -10,7 +10,7 @@ lang: en-US
 timezone: America/Denver
 
 twitter:
-  card: summary
+  card: summary_large_image
 social:
   name: Christopher Brasington
   links:
@@ -54,3 +54,10 @@ exclude:
   - __pycache__
   - .dev
   - compose.yaml
+
+# Default share-card image for Jekyll pages (jekyll-seo-tag). Hand-written pages (index.html, recomp/) set their own.
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/og.jpg
