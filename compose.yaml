@@ -2,7 +2,6 @@
 #
 #   podman compose up                      -> http://localhost:4000, rebuilds on save
 #   podman compose down
-#   podman compose run --rm projects       -> regenerate _data/projects.json only
 #   podman compose run --rm build          -> one-shot production build into _site/
 #
 # Gems install to ./vendor/bundle (gitignored) so they survive between runs. Keep
@@ -21,13 +20,12 @@
 # Watching: --force_polling is required because inotify events don't cross the
 # bind mount reliably in a container. Edits to pages/layouts/includes/assets
 # rebuild automatically; _config.yml changes do NOT — restart the container.
-# Editing the project tables in index.md needs `run --rm projects` to refresh
-# the JSON-LD data file.
+# The homepage (index.html) is pre-built by portfolio.py, not by Jekyll.
 #
 # SELinux: the mount uses :z (shared label), NOT :Z. :Z assigns per-container MCS
-# categories, so the `projects` container relabels the tree and `serve` then dies
-# with "Errno::EACCES: Permission denied @ dir_initialize - /site". Two services
-# sharing one bind mount need the shared label.
+# categories, so one container relabels the tree and another then dies with
+# "Errno::EACCES: Permission denied @ dir_initialize - /site". Services sharing
+# one bind mount need the shared label.
 
 x-jekyll: &jekyll
   image: docker.io/library/ruby:3.3
@@ -45,19 +43,8 @@ x-jekyll: &jekyll
     - BUNDLE_PATH=vendor/bundle
 
 services:
-  # Regenerates _data/projects.json from the project tables in index.md.
-  projects:
-    image: docker.io/library/python:3-slim
-    working_dir: /site
-    volumes:
-      - .:/site:z
-    command: python3 scripts/generate_projects.py
-
   serve:
     <<: *jekyll
-    depends_on:
-      projects:
-        condition: service_completed_successfully
     ports:
       - "4000:4000"
       - "35729:35729" # livereload
@@ -70,9 +57,6 @@ services:
   build:
     <<: *jekyll
     profiles: [tools]
-    depends_on:
-      projects:
-        condition: service_completed_successfully
     environment:
       - JEKYLL_ENV=production
       - PAGES_REPO_NWO=chrisbrasington/chrisbrasington.github.io

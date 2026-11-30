@@ -1,0 +1,263 @@
+/* =====================================================================
+   Portfolio stylesheet
+   Layers: 1 tokens · 2 base · 3 layout · 4 components · 5 two-pane · 6 a11y
+   Each component owns one job. Variants are BEM-style modifiers (--x).
+   ===================================================================== */
+
+/* ---------- 1. Tokens ---------- */
+@font-face {
+    font-family: 'Mona Sans';
+    src: url('assets/fonts/mona-sans-latin.woff2') format('woff2');
+    font-weight: 200 900;
+    font-stretch: 75% 125%;
+    font-display: swap;
+}
+
+:root {
+    --paper: #fff;
+    --ink: #15181e;
+    --quiet: #5d6470;
+    --c: #1f62c9;                 /* colour of the selected project (set by JS) */
+    --ease: cubic-bezier(.2, .8, .2, 1);
+    --edge: 24px;                 /* side padding of bands */
+    --radius: 8px;
+    --tint: rgb(255 255 255 / 9%);  /* card surface on a coloured plate */
+    --tint-line: rgb(255 255 255 / 16%);
+}
+@media (prefers-color-scheme: dark) {
+    :root { --paper: #1a1d23; --ink: #f1f3f6; --quiet: #9aa2af; }
+}
+@media (min-width: 720px) {
+    :root { --edge: 48px; }
+}
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 450 1rem/1.5 'Mona Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; }
+img, video { display: block; max-width: 100%; height: auto; }
+a:focus-visible, .row:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+
+/* ---------- 3. Layout: header, section headings, footer ---------- */
+.intro, .project-group > h3, footer { margin-inline: var(--edge); }
+
+.intro { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 18px; padding-top: 40px; }
+.intro img { width: 72px; height: 72px; border-radius: 50%; }
+.intro__text { grid-column: 1 / -1; margin-top: 18px; font-size: 1.125rem; line-height: 1.4; color: var(--quiet); text-wrap: balance; }
+h1 { font-size: clamp(2rem, 8vw, 2.75rem); line-height: 1; font-weight: 800; font-stretch: 112%; letter-spacing: -.025em; }
+
+.project-group > h3 { padding: 44px 0 12px; font-size: .9375rem; line-height: 1.4; font-weight: 500; color: var(--quiet); }
+
+footer { padding: 40px 0 32px; }
+.social { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.social a { display: inline-flex; align-items: center; gap: 8px; padding: 6px 0; font-weight: 600; text-decoration: none; }
+.social a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.social svg { width: 18px; height: 18px; fill: currentColor; }
+.hint { display: none; }
+.fine { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 8px; font-size: .875rem; color: var(--quiet); }
+.fine a { text-underline-offset: 3px; }
+.fine a:hover { color: var(--ink); }
+.fine__icon { width: 14px; height: 14px; fill: currentColor; flex: none; }
+
+/* ---------- 4a. Project: a full-bleed colour band (touch / small screens) ---------- */
+.project { --pi: #fff; background: var(--pc); color: var(--pi); overflow: hidden; }
+
+.row { width: 100%; margin: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
+       display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 16px; padding: max(32px, var(--edge)) var(--edge) 0; text-decoration: none; }
+.name { font-size: 1.625rem; line-height: 1.15; font-weight: 760; font-stretch: 108%; letter-spacing: -.02em; }
+.tech { font-size: .9375rem; }
+.stack { margin-top: 10px; font-size: .9375rem; opacity: .8; }
+
+.plate { padding: 10px var(--edge) 32px; }
+.desc { max-width: 48ch; font-size: 1.0625rem; line-height: 1.45; text-wrap: pretty; }
+
+/* ---------- 4b. Links ---------- */
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 18px; }
+.visit { padding: 9px 16px 10px; border-radius: 99px; background: var(--pi); color: var(--pc); font-weight: 650; line-height: 1.3; text-decoration: none; }
+.source { padding: 8px 0; font-weight: 600; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.visit:hover, .source:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+/* ---------- 4c. Gallery: a single project's screenshots, each shown whole (never cropped) ---------- */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: 12px;
+    margin-top: 28px;
+}
+.gallery__item { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; }
+.gallery__item :is(img, video) { width: 100%; border-radius: var(--radius); }
+.gallery__item video { aspect-ratio: auto 16 / 9; }  /* holds its shape before the video loads */
+a.gallery__item { cursor: zoom-in; }
+
+/* ---------- 4d. Cards: a grouped project shows one card per sub-project ---------- */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+    grid-auto-rows: max-content;  /* rows never shrink below their card; the grid scrolls instead */
+    gap: 16px;
+    margin-top: 28px;
+}
+.card {
+    display: flex; flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--tint-line);
+    border-radius: calc(var(--radius) + 4px);
+    background: var(--tint);
+}
+/* Fixed 16:10 frame; the image is pinned inside it so tall shots crop instead of growing the card */
+.card__media { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: rgb(0 0 0 / 15%); }
+.card__media :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.card__body { display: flex; flex-direction: column; gap: 6px; flex: 1; padding: 14px 16px 16px; }
+.card__title { font-size: 1.125rem; line-height: 1.2; font-weight: 700; font-stretch: 104%; letter-spacing: -.01em; }
+.card__tech { font-size: .8125rem; opacity: .75; }
+.card__desc { font-size: .9375rem; line-height: 1.4; text-wrap: pretty; }
+.card__link { margin-top: auto; padding-top: 6px; font-size: .9375rem; font-weight: 600; text-underline-offset: 4px; }
+.card__link:hover { text-decoration-thickness: 2px; }
+.card__media { cursor: zoom-in; }
+
+/* ---------- 4e. Lightbox: enlarged card or gallery image (covers the preview pane only, see section 5) ---------- */
+.lightbox {
+    position: fixed; inset: 0; z-index: 10;
+    display: grid; place-items: center;
+    padding: 56px 24px 40px;
+    overflow: auto;
+    background: rgb(10 12 16 / 90%);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    cursor: zoom-out;
+    animation: lightbox-in .2s var(--ease);
+}
+.lightbox[hidden] { display: none; }
+.lightbox__img {
+    max-width: 100%; max-height: calc(100vh - 96px);
+    object-fit: contain;
+    border-radius: var(--radius);
+    box-shadow: 0 12px 48px rgb(0 0 0 / 45%);
+    cursor: zoom-in;
+}
+.lightbox__video { cursor: auto; }
+.lightbox__img[hidden] { display: none; }
+.lightbox.is-zoomed { place-items: start; }
+.lightbox.is-zoomed .lightbox__img { max-width: none; max-height: none; cursor: zoom-out; }
+.lightbox__close {
+    position: fixed; top: 12px; right: 12px; z-index: 1;
+    width: 40px; height: 40px; border: 0; border-radius: 50%;
+    background: rgb(255 255 255 / 14%); color: #fff;
+    font: 400 1.75rem/1 system-ui, sans-serif; cursor: pointer;
+}
+.lightbox__close:hover { background: rgb(255 255 255 / 26%); }
+.lightbox__close:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.lightbox__count { position: fixed; bottom: 12px; right: 20px; color: rgb(255 255 255 / 75%); font-size: .875rem; }
+.lightbox__count:empty { display: none; }
+@keyframes lightbox-in { from { opacity: 0; } }
+
+/* ---------- 5. Two panes: list on the left, preview on the right ---------- */
+@media (min-width: 960px) and (hover: hover) {
+    :root {
+        --split: clamp(470px, 38vw, 640px);
+        --gutter: clamp(28px, 3vw, 52px);
+        --pad: clamp(36px, 4.2vw, 80px);
+        --row: clamp(32px, 4.5vh, 52px);
+        --bend: 14px;
+    }
+
+    /* layout */
+    .side { width: var(--split); min-height: 100vh; display: flex; flex-direction: column; padding-left: var(--gutter); }
+    .intro, .project-group > h3, footer { margin-inline: 0; }
+    .intro { padding: clamp(24px, 4.4vh, 52px) 24px 0 0; }
+    .intro img { width: 64px; height: 64px; }
+    /* scales with the sidebar so a one-sentence intro stays on one line */
+    .intro__text { margin-top: clamp(12px, 1.8vh, 20px); font-size: clamp(.9375rem, 1.05vw, 1.125rem); }
+    .project-group > h3 { padding: clamp(14px, 2.8vh, 32px) 0 clamp(4px, .8vh, 10px); }
+    footer { margin-top: auto; padding: clamp(16px, 2.6vh, 32px) 24px clamp(18px, 3vh, 36px) 0; }
+    .js .hint { display: block; margin-top: 4px; font-size: .875rem; color: var(--quiet); }
+    .fine { margin-top: 4px; }
+
+    .stage { position: fixed; inset: 0 0 0 var(--split); background: var(--c); transition: background-color .35s var(--ease); }
+
+    /* the selection: a tab that slides along the list and joins the preview */
+    main.projects { position: relative; }
+    .cursor {
+        position: absolute; left: -16px; right: -1px; top: 0; height: var(--row);
+        display: none;
+        border-radius: 10px 0 0 10px;
+        background: var(--c);
+        transform: translateY(var(--y, 0));
+    }
+    .js .cursor { display: block; }
+    .ready .cursor { transition: transform .28s var(--ease), background-color .35s var(--ease); }
+    .cursor::before, .cursor::after {
+        content: ''; position: absolute; right: -1px;
+        width: calc(var(--bend) + 1px); height: calc(var(--bend) + 1px);
+        background: inherit;
+    }
+    .cursor::before { bottom: calc(100% - 1px); -webkit-mask: radial-gradient(circle at 0 0, #0000 calc(var(--bend) - .5px), #000 var(--bend)); mask: radial-gradient(circle at 0 0, #0000 calc(var(--bend) - .5px), #000 var(--bend)); }
+    .cursor::after { top: calc(100% - 1px); -webkit-mask: radial-gradient(circle at 0 100%, #0000 calc(var(--bend) - .5px), #000 var(--bend)); mask: radial-gradient(circle at 0 100%, #0000 calc(var(--bend) - .5px), #000 var(--bend)); }
+
+    /* list rows */
+    .project { background: none; color: inherit; overflow: visible; }
+    .row { position: relative; height: var(--row); padding: 0 24px 0 0; align-items: center; flex-wrap: nowrap; white-space: nowrap; outline-offset: -5px; transition: color .2s; }
+    .row::before { content: ''; position: absolute; inset: 0 0 0 -16px; }
+    .row:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; border-radius: 8px; width: calc(100% + 16px); margin-left: -16px; padding-left: 16px; }
+    .row:focus-visible::before { left: 0; }
+    .name { position: relative; font-size: clamp(1.125rem, 2.35vh, 1.4375rem); font-weight: 560; font-stretch: 92%; letter-spacing: -.012em; transition: font-stretch .3s var(--ease), font-weight .3s var(--ease); }
+    .tech { position: relative; overflow: hidden; text-overflow: ellipsis; color: var(--quiet); transition: color .2s; }
+    .is-active .row { color: var(--pi); }
+    .is-active .name { font-weight: 720; font-stretch: 112%; }
+    .is-active .tech { color: inherit; }
+
+    /* preview pane */
+    .plate {
+        position: fixed; inset: 0 0 0 var(--split);
+        display: none; flex-direction: column;  /* hidden previews don't download lazy images */
+        padding: clamp(36px, 7vh, 84px) var(--pad) 0;
+        color: var(--pi);
+        overflow: hidden;
+    }
+    .is-active .plate { display: flex; }
+    .lightbox { inset: 0 0 0 var(--split); padding: clamp(56px, 7vh, 84px) var(--pad) var(--pad); }
+    .lightbox__img { max-height: calc(100vh - clamp(56px, 7vh, 84px) - var(--pad)); }
+    .desc { max-width: 34ch; font-size: clamp(1.375rem, 1.95vw, 2rem); line-height: 1.26; font-weight: 540; letter-spacing: -.016em; }
+    .stack { margin-top: clamp(10px, 1.6vh, 16px); font-size: clamp(.9375rem, 1vw, 1.0625rem); }
+    .links { margin-top: clamp(18px, 2.8vh, 30px); }
+
+    /* both media containers fill the remaining height */
+    .gallery, .cards { flex: 1; min-height: 0; margin-top: clamp(24px, 4vh, 48px); margin-bottom: var(--pad); }
+
+    /* gallery: the page script sets --cols to whichever column count draws the images largest;
+       rows split the height evenly and each image scales down to fit its cell */
+    .gallery { grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: clamp(12px, 1.5vw, 24px); }
+    .gallery__item :is(img, video) { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: 0 8px 28px rgb(0 0 0 / 22%); }
+
+    /* grouped plate: a quieter lead-in so the cards carry the detail */
+    .plate--group .desc { max-width: 46ch; font-size: clamp(1.125rem, 1.45vw, 1.5rem); line-height: 1.35; }
+    .cards { align-content: start; overflow: hidden auto; padding-bottom: 4px; gap: clamp(14px, 1.6vw, 24px); scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 45%) transparent; }
+
+    .is-active :is(.gallery__item, .card) :is(img, video) { animation: arrive .45s var(--ease); }
+    @keyframes arrive { from { transform: translateX(36px); } }
+
+    /* without JavaScript, hover and focus still switch the preview */
+    html:not(.js) .row { margin-left: -16px; padding-left: 16px; }
+    html:not(.js) .project:is(:hover, :focus-within) .row { color: var(--pi); background: var(--pc); }
+    html:not(.js) .project:is(:hover, :focus-within) .plate { display: flex; z-index: 1; background: var(--pc); }
+}
+@media (min-width: 960px) and (hover: hover) and (max-height: 800px) {
+    h1 { font-size: 2.25rem; }
+    .intro__text { font-size: 1rem; }
+    .js .hint { display: none; }
+    .project-group > h3 { padding-top: 12px; }
+    footer { padding: 12px 0; }
+}
+
+/* ---------- 6. Accessibility ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+}

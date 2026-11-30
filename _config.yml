@@ -35,3 +35,22 @@ plugins:
 #theme: jekyll-theme-midnight
 theme: jekyll-theme-slate
 #theme: jekyll-theme-time-machine
+
+# Not published. Setting this replaces Jekyll 3's defaults, so they're repeated first.
+exclude:
+  - .sass-cache
+  - .jekyll-cache
+  - gemfiles
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+  # portfolio tooling: the page is pre-built into index.html, these only build it
+  - assets/originals
+  - "*.py"
+  - portfolio.json
+  - requirements.txt
+  - portfolio-projects.html
+  - __pycache__
+  - .dev
+  - compose.yaml

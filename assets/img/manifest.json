@@ -1,0 +1,507 @@
+{
+  "3dssavesync": {
+    "source": "3dssavesync.png",
+    "width": 840,
+    "height": 502,
+    "widths": [
+      400,
+      840
+    ],
+    "animated": false,
+    "encoding": "lossless/lossy"
+  },
+  "blackpoint": {
+    "source": "blackpoint.webp",
+    "width": 800,
+    "height": 581,
+    "widths": [
+      400,
+      800
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
+  "blog2": {
+    "source": "blog2.png",
+    "width": 1940,
+    "height": 1101,
+    "widths": [
+      400,
+      800,
+      1200,
+      1940
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
+  "blog3": {
+    "source": "blog3.png",
+    "width": 1800,
+    "height": 949,
+    "widths": [
+      400,
+      800,
+      1200,
+      1800
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
+  "bookscan": {
+    "source": "bookscan.png",
+    "width": 848,
+    "height": 368,
+    "widths": [
+      400,
+      848
+    ],
+    "animated": false,
+    "encoding": "lossless/lossy"
+  },
+  "citypark": {
+    "source": "citypark.png",
+    "width": 1920,
+    "height": 1080,
+    "widths": [
+      400,
+      800,
+      1200,
+      1920
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
+  "coverurlfixer": {
+    "source": "coverurlfixer.png",
+    "width": 1313,
+    "height": 421,
+    "widths": [
+      400,
+      800,
+      1313
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
+  "dandadan": {
+    "source": "dandadan.png",
+    "width": 1800,
+    "height": 584,
+    "widths": [
+      400,
+      800,
+      1200,
+      1800
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
+  "dmnscruiser1": {
+    "source": "dmnscruiser1.jpg",
+    "width": 1654,
+    "height": 1241,
+    "widths": [
+      400,
+      800,
+      1200,
+      1654
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
+  "dmnswide": {
+    "source": "dmnswide.png",
+    "width": 1920,
+    "height": 1080,
+    "widths": [
+      400,
+      800,
+      1200,
+      1920
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
+  "dotfiles": {
+    "source": "dotfiles.png",
+    "width": 1920,
+    "height": 1080,
+    "widths": [
+      400,
+      800,
+      1200,
+      1920
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
+  "ecard": {
+    "source": "ecard.png",
+    "width": 591,
+    "height": 1119,
+    "widths": [
+      400,
+      591
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
+  "ffauto1": {
+    "source": "ffauto1.jpg",
+    "width": 1920,
+    "height": 1080,
+    "widths": [
+      400,
+      800,
+      1200,
+      1920
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
+  "gamebot1": {
+    "source": "gamebot1.png",
+    "width": 560,
+    "height": 868,
+    "widths": [
+      400,
+      560
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
+  "hb": {
+    "source": "hb.jpg",
+    "width": 1748,
+    "height": 1311,
+    "widths": [
+      400,
+      800,
+      1200,
+      1748
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
+  "health3": {
+    "source": "health3.png",
+    "width": 526,
+    "height": 530,
+    "widths": [
+      400,
+      526
+    ],
+    "animated": false,
+    "encoding": "lossless/lossy"
+  },
+  "health4": {
+    "source": "health4.png",
+    "width": 441,
+    "height": 472,
+    "widths": [
+      441
+    ],
+    "animated": false,
+    "encoding": "lossless"
+  },
+  "imagesort": {
+    "source": "imagesort.png",
+    "width": 1671,
+    "height": 1030,
+    "widths": [
+      400,
+      800,
+      1200,
+      1671
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
+  "kioskattract": {
+    "source": "kioskattract.png",
+    "width": 1904,
+    "height": 1041,
+    "widths": [
+      400,
+      800,
+      1200,
+      1904
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
+  "kobo-markdown": {
+    "source": "kobo_markdown.png",
+    "width": 1295,
+    "height": 818,
+    "widths": [
+      400,
+      800,
+      1295
+    ],
+    "animated": false,
+    "encoding": "lossless"
+  },
+  "launcher1": {
+    "source": "launcher1.png",
+    "width": 716,
+    "height": 1459,
+    "widths": [
+      400,
+      716
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
+  "launcher2": {
+    "source": "launcher2.png",
+    "width": 716,
+    "height": 1459,
+    "widths": [
+      400,
+      716
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
+  "launcher3": {
+    "source": "launcher3.png",
+    "width": 716,
+    "height": 1459,
+    "widths": [
+      400,
+      716
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
+  "learningwizard": {
+    "source": "learningwizard.png",
+    "width": 1920,
+    "height": 1080,
+    "widths": [
+      400,
+      800,
+      1200,
+      1920
+    ],
+    "animated": false,
+    "encoding": "lossless/lossy"
+  },
+  "manga3-png": {
+    "source": "manga3.png",
+    "width": 797,
+    "height": 537,
+    "widths": [
+      400,
+      797
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
+  "manga4": {
+    "source": "manga4.jpg",
+    "width": 1350,
+    "height": 1794,
+    "widths": [
+      400,
+      800,
+      1200,
+      1350
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
+  "mezz": {
+    "source": "mezz.jpg",
+    "width": 1868,
+    "height": 1108,
+    "widths": [
+      400,
+      800,
+      1200,
+      1868
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
+  "morrowind": {
+    "source": "morrowind.png",
+    "width": 1239,
+    "height": 838,
+    "widths": [
+      400,
+      800,
+      1239
+    ],
+    "animated": false,
+    "encoding": "lossless/lossy"
+  },
+  "obsearch": {
+    "source": "obsearch.png",
+    "width": 852,
+    "height": 550,
+    "widths": [
+      400,
+      852
+    ],
+    "animated": false,
+    "encoding": "lossless/lossy"
+  },
+  "onepiece": {
+    "source": "onepiece.png",
+    "width": 697,
+    "height": 563,
+    "widths": [
+      400,
+      697
+    ],
+    "animated": false,
+    "encoding": "lossless"
+  },
+  "portfolio": {
+    "source": "portfolio.png",
+    "width": 1920,
+    "height": 1080,
+    "widths": [
+      400,
+      800,
+      1200,
+      1920
+    ],
+    "animated": false,
+    "encoding": "lossless/lossy"
+  },
+  "retro": {
+    "source": "retro.jpg",
+    "width": 983,
+    "height": 1306,
+    "widths": [
+      400,
+      800,
+      983
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
+  "screenshotbot1": {
+    "source": "screenshotbot1.png",
+    "width": 584,
+    "height": 348,
+    "widths": [
+      400,
+      584
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
+  "sky1": {
+    "source": "sky1.png",
+    "width": 769,
+    "height": 429,
+    "widths": [
+      400,
+      769
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
+  "sky2": {
+    "source": "sky2.png",
+    "width": 1920,
+    "height": 1080,
+    "widths": [
+      400,
+      800,
+      1200,
+      1920
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
+  "skybrowse": {
+    "source": "skybrowse.png",
+    "width": 1920,
+    "height": 1080,
+    "widths": [
+      400,
+      800,
+      1200,
+      1920
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
+  "sonic2": {
+    "source": "sonic2.png",
+    "width": 1764,
+    "height": 1142,
+    "widths": [
+      400,
+      800,
+      1200,
+      1764
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
+  "steamiconfix1": {
+    "source": "steamiconfix1.png",
+    "width": 296,
+    "height": 492,
+    "widths": [
+      296
+    ],
+    "animated": false,
+    "encoding": "lossless"
+  },
+  "switch1": {
+    "source": "switch1.png",
+    "width": 950,
+    "height": 596,
+    "widths": [
+      400,
+      800,
+      950
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
+  "ytz1": {
+    "source": "ytz1.png",
+    "width": 1904,
+    "height": 946,
+    "widths": [
+      400,
+      800,
+      1200,
+      1904
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
+  "ytz2": {
+    "source": "ytz2.png",
+    "width": 672,
+    "height": 741,
+    "widths": [
+      400,
+      672
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
+  "ytz3": {
+    "source": "ytz3.png",
+    "width": 1904,
+    "height": 946,
+    "widths": [
+      400,
+      800,
+      1200,
+      1904
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  }
+}

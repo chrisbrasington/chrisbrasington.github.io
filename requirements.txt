@@ -1,0 +1,2 @@
+# Image pre-processing (images.py): WebP encoding and resizing
+Pillow>=10.4

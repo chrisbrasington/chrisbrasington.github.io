@@ -20,8 +20,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Generate project structured data
-        run: python3 scripts/generate_projects.py
+      # The homepage is now index.html, generated locally by portfolio.py, so the old
+      # index.md -> _data/projects.json step (scripts/generate_projects.py) no longer runs.
 
       - uses: ruby/setup-ruby@v1
         with:

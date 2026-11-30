@@ -1,0 +1,1061 @@
+{
+  "groups": [
+    {
+      "id": "professional",
+      "title": "Professional Projects",
+      "visible": true,
+      "tabs": [
+        {
+          "id": "dmns",
+          "visible": true,
+          "name": "Denver Museum of Nature & Science",
+          "color": "#1f62c9",
+          "tech": [
+            "C#",
+            "Blazor",
+            "Umbraco",
+            ".NET MAUI",
+            "Unity"
+          ],
+          "desc": "Guest-facing software for the museum: online ticketing, school bookings, on-site kiosks, member app, and roving science outreach program.",
+          "url": "https://www.dmns.org/",
+          "url_label": "dmns.org",
+          "url_style": "visit",
+          "cards": [
+            {
+              "id": "ecommerce",
+              "visible": true,
+              "title": "Ecommerce & Ticketing",
+              "image": "dmnswide",
+              "alt": "DMNS ecommerce landing page",
+              "tech": [
+                "C#",
+                "Blazor",
+                "Umbraco",
+                "OIDC",
+                "Azure DevOps"
+              ],
+              "desc": "Custom ecommerce built into Umbraco CMS for museum ticket sales.",
+              "url": "https://www.dmns.org/",
+              "url_label": "dmns.org"
+            },
+            {
+              "id": "learning-portal",
+              "visible": true,
+              "title": "Learning Portal",
+              "image": "learningwizard",
+              "alt": "DMNS School Programs portal",
+              "tech": [
+                "C#",
+                "Blazor",
+                "Umbraco",
+                "OIDC",
+                "Azure DevOps"
+              ],
+              "desc": "Booking and invoicing for schools and teachers across the Denver area.",
+              "url": "https://learning.dmns.org",
+              "url_label": "learning.dmns.org"
+            },
+            {
+              "id": "ticketing-kiosks",
+              "visible": true,
+              "title": "Ticketing Kiosks",
+              "image": "kioskattract",
+              "alt": "DMNS ticketing kiosk",
+              "tech": [
+                "C#"
+              ],
+              "desc": "On-site ticket sales and visitor entry, with SMS ticket delivery."
+            },
+            {
+              "id": "member-app",
+              "visible": true,
+              "title": "Member App",
+              "image": "ecard",
+              "alt": "DMNS member app running on a tablet",
+              "tech": [
+                "C#",
+                ".NET MAUI"
+              ],
+              "desc": "A mobile app for museum members and tickets."
+            },
+            {
+              "id": "curiosity-cruiser",
+              "visible": true,
+              "title": "Discovery Station",
+              "image": "dmnscruiser1",
+              "alt": "Curiosity Cruiser parked in City Park",
+              "tech": [
+                "C#",
+                "Android",
+                "Unity"
+              ],
+              "desc": "A roving science outreach program.",
+              "url": "https://www.dmns.org/programs-and-events/discovery-station/",
+              "url_label": "Discovery Station"
+            }
+          ],
+          "shots": []
+        },
+        {
+          "id": "mitek",
+          "visible": true,
+          "name": "MiTek",
+          "color": "#253b52",
+          "tech": [
+            "C#",
+            "Blazor",
+            "AutoCAD",
+            "Revit"
+          ],
+          "desc": "Engineering and construction software: CAD automation, enterprise web apps, and quoting tools.",
+          "url": "https://www.mitek-us.com/",
+          "url_label": "MiTek",
+          "url_style": "visit",
+          "cards": [
+            {
+              "id": "blackpoint",
+              "visible": true,
+              "title": "Blackpoint",
+              "image": "blackpoint",
+              "alt": "MiTek Blackpoint model visualization",
+              "tech": [
+                "C#"
+              ],
+              "desc": "Headless AutoCAD/Revit automation and materials manager.",
+              "url": "https://www.mitek-us.com/software/blackpoint/",
+              "url_label": "mitek-us.com"
+            },
+            {
+              "id": "mezzanine",
+              "visible": true,
+              "title": "Mezzanine",
+              "image": "mezz",
+              "alt": "MiTek mezzanine construction model",
+              "tech": [
+                "C#",
+                "Blazor"
+              ],
+              "desc": "An enterprise web application for mezzanine construction.",
+              "url": "https://www.mezzanine.co.uk/",
+              "url_label": "mezzanine.co.uk"
+            },
+            {
+              "id": "hohmann-barnard",
+              "visible": true,
+              "title": "Hohmann & Barnard",
+              "image": "hb",
+              "alt": "Hohmann & Barnard professional tools application",
+              "tech": [
+                "C#",
+                "Blazor"
+              ],
+              "desc": "Bill of materials, order submittal packages, and cost estimates.",
+              "url": "https://www.h-b.com/",
+              "url_label": "h-b.com"
+            }
+          ],
+          "shots": []
+        }
+      ]
+    },
+    {
+      "id": "passion",
+      "title": "Passion Projects",
+      "visible": true,
+      "tabs": [
+        {
+          "id": "blog",
+          "visible": true,
+          "name": "Chris and Codie Photography Blog",
+          "color": "#286c70",
+          "tech": [
+            "Python",
+            "Starlette",
+            "Uvicorn",
+            "Jinja2",
+            "JavaScript",
+            "FastAPI",
+            "Redis",
+            "SQLite",
+            "Docker Compose",
+            "Network Tunnel"
+          ],
+          "desc": "A self-hosted photography blog and gallery. Originally built with WordPress, it was replaced with a custom solution optimized for image delivery and self-hosting.",
+          "url": "https://chrisandcodie.com",
+          "url_label": "chrisandcodie.com",
+          "url_style": "visit",
+          "cards": [],
+          "shots": [
+            {
+              "src": "./assets/shots/blog.webm",
+              "alt": "Photography blog walkthrough"
+            },
+            {
+              "src": "blog2",
+              "alt": "Photography blog gallery view"
+            },
+            {
+              "src": "blog3",
+              "alt": "Photography blog post view"
+            }
+          ]
+        },
+        {
+          "id": "chrisincode-com",
+          "visible": false,
+          "name": "Portfolio Site (chrisincode.com)",
+          "color": "#1f62c9",
+          "tech": [
+            "Jekyll",
+            "kramdown",
+            "Liquid",
+            "CSS",
+            "JavaScript",
+            "GitHub Pages"
+          ],
+          "desc": "You're currently here! Forked from [Hristo Zhelev](https://github.com/hristo-zhelev) and modified to group projects.",
+          "url": "https://github.com/chrisbrasington/chrisbrasington.github.io",
+          "url_label": "Source on GitHub",
+          "url_style": "source",
+          "cards": [],
+          "shots": [
+            {
+              "src": "portfolio",
+              "alt": "inception"
+            }
+          ]
+        },
+        {
+          "id": "denver-sky-image",
+          "visible": true,
+          "name": "Denver Sky Image",
+          "color": "#235b42",
+          "tech": [
+            "Python",
+            "FastAPI"
+          ],
+          "desc": "Automated camera image capture and timelapse generation for an interactive kiosk, synchronized with astronomical sunrise and sunset times.",
+          "url": "https://github.com/chrisbrasington/denver-skyimage",
+          "url_label": "GitHub",
+          "url_style": "visit",
+          "cards": [],
+          "shots": [
+            {
+              "src": "citypark",
+              "alt": "City Park"
+            },
+            {
+              "src": "sky2",
+              "alt": "Denver Sky Image timelapse interface"
+            },
+            {
+              "src": "sky1",
+              "alt": "Denver Sky Image multi-camera view"
+            },
+            {
+              "src": "skybrowse",
+              "alt": "Browse"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apps",
+      "title": "Apps",
+      "visible": true,
+      "tabs": [
+        {
+          "id": "youtube-zero",
+          "visible": true,
+          "name": "YouTube Zero",
+          "color": "#b52e35",
+          "tech": [
+            "Python",
+            "FastAPI",
+            "SQLite",
+            "JavaScript",
+            "HTML/CSS",
+            "Server-Sent Events",
+            "Podman/Docker",
+            "Java",
+            "Android WebView",
+            "Gradle"
+          ],
+          "desc": "A self-hosted, algorithm-free, subscription-only YouTube web app. After a video is watched, it disappears. Instances can act as casting screens or remote controls, transfer streams between devices, and use Bluetooth beacons to detect the nearest screen to a phone.",
+          "url": "https://github.com/chrisbrasington/youtube-zero",
+          "url_label": "Source on GitHub",
+          "url_style": "source",
+          "cards": [],
+          "shots": [
+            {
+              "src": "ytz1",
+              "alt": "YouTube Zero browsing interface"
+            },
+            {
+              "src": "ytz2",
+              "alt": "YouTube Zero video action screen"
+            },
+            {
+              "src": "ytz3",
+              "alt": "YouTube Zero playback screen"
+            },
+            {
+              "src": "retro",
+              "alt": "Retro CRT"
+            }
+          ]
+        },
+        {
+          "id": "manga",
+          "visible": true,
+          "name": "Manga",
+          "color": "#356b58",
+          "tech": [
+            "Python",
+            "FastAPI",
+            "Lua"
+          ],
+          "shots": [],
+          "cards": [
+            {
+              "id": "manga-downloader-sync",
+              "visible": true,
+              "title": "Manga Downloader Sync",
+              "tech": [
+                "Python",
+                "FastAPI",
+                "Lua"
+              ],
+              "desc": "Read manga from MangaDex with Docker support. manga-api serves a web app and KOReader plugin for Kobo eReaders, with image delivery and background auto-downloading.",
+              "url": "https://github.com/chrisbrasington/manga-downloader-sync",
+              "url_label": "Source on GitHub",
+              "image": "manga3-png",
+              "alt": "Manga library interface",
+              "color": "#356b58",
+              "url_style": "source",
+              "shots": [
+                {
+                  "src": "manga3-png",
+                  "alt": "Manga library interface"
+                },
+                {
+                  "src": "manga3",
+                  "alt": "KOReader recently added books"
+                },
+                {
+                  "src": "onepiece",
+                  "alt": "Manga reader interface"
+                }
+              ]
+            },
+            {
+              "id": "one-piece-downloader",
+              "visible": true,
+              "title": "One Piece Downloader",
+              "tech": [
+                "Python",
+                "FastAPI"
+              ],
+              "desc": "Download the latest One Piece chapter, notify via Discord, and upload to Calibre-Web.",
+              "url": "https://github.com/chrisbrasington/onepiece_dl",
+              "url_label": "Source on GitHub",
+              "image": "manga4",
+              "alt": "One Piece downloader screenshot",
+              "color": "#356b58",
+              "url_style": "source",
+              "shots": [
+                {
+                  "src": "manga4",
+                  "alt": "One Piece downloader screenshot"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "discord-bots",
+          "visible": true,
+          "name": "Discord Bots",
+          "color": "#5865a8",
+          "tech": [
+            "Python",
+            "Discord"
+          ],
+          "desc": "Discord bots for manga chapter downloads, Steam screenshot sharing, game turn tracking, and sentiment-based replies.",
+          "url": "https://github.com/chrisbrasington?tab=repositories&q=discord",
+          "url_label": "GitHub",
+          "url_style": "visit",
+          "shots": [],
+          "cards": [
+            {
+              "id": "one-piece",
+              "visible": true,
+              "title": "One Piece Downloader Bot",
+              "tech": [
+                "Python",
+                "Discord"
+              ],
+              "desc": "Downloads the latest One Piece chapter. Bot commands support the latest chapter or a chapter number/URL.",
+              "url": "https://github.com/chrisbrasington/onepiece_dl",
+              "url_label": "Source on GitHub",
+              "image": "onepiece"
+            },
+            {
+              "id": "screenshot",
+              "visible": true,
+              "title": "Screenshot Bot",
+              "tech": [
+                "Discord"
+              ],
+              "desc": "Uploads screenshots via steam API.",
+              "url": "https://github.com/chrisbrasington/screenshot-bot",
+              "url_label": "Source on GitHub",
+              "image": "screenshotbot1",
+              "alt": "Screenshot Bot Steam integration"
+            },
+            {
+              "id": "game-turn",
+              "visible": true,
+              "title": "Discord Game Turn Bot",
+              "tech": [
+                "Python",
+                "Discord"
+              ],
+              "desc": "Used to manage a game of telephone.",
+              "url": "https://github.com/chrisbrasington/discord-game-turn-bot",
+              "url_label": "Source on GitHub",
+              "image": "gamebot1",
+              "alt": "Discord Game Turn Bot conversation"
+            },
+            {
+              "id": "deep-rock-event",
+              "visible": false,
+              "title": "Discord Event Bot",
+              "tech": [
+                "Python",
+                "Discord"
+              ],
+              "desc": "Obsolete, but still responds to “rock and stone”.",
+              "url": "https://github.com/chrisbrasington/discord-deep-rock-event-bot",
+              "url_label": "Source on GitHub"
+            },
+            {
+              "id": "sonic",
+              "visible": true,
+              "title": "Sonic Bot",
+              "tech": [
+                "Python",
+                "Discord"
+              ],
+              "desc": "Uses VADER sentiment analysis to respond with positive, negative, or neutral sentiment.",
+              "url": "https://github.com/chrisbrasington/sonic-bot",
+              "url_label": "Source on GitHub",
+              "image": "sonic2"
+            }
+          ]
+        },
+        {
+          "id": "gaming",
+          "visible": true,
+          "name": "Gaming Scripts",
+          "color": "#6651a3",
+          "tech": [
+            "Python"
+          ],
+          "shots": [],
+          "cards": [
+            {
+              "id": "morrowind-mod-tracker",
+              "visible": true,
+              "title": "Morrowind Mod Tracker",
+              "tech": [
+                "Python"
+              ],
+              "desc": "Reads a mod directory and produces Markdown.",
+              "url": "https://github.com/chrisbrasington/morrowind-mod-tracker",
+              "url_label": "Source on GitHub",
+              "image": "morrowind",
+              "alt": "Morrowind Mod Tracker documentation",
+              "color": "#6651a3",
+              "url_style": "source",
+              "shots": [
+                {
+                  "src": "morrowind",
+                  "alt": "Morrowind Mod Tracker documentation"
+                }
+              ]
+            },
+            {
+              "id": "launch-modifier",
+              "visible": false,
+              "title": "Launch Modifier",
+              "tech": [
+                "Python"
+              ],
+              "desc": "Launches OpenMW or OpenRCT (RollerCoaster Tycoon) while remaining compatible with Steam game-time recording.",
+              "url": "https://github.com/chrisbrasington/morrowind_launcher",
+              "url_label": "Source on GitHub",
+              "color": "#6651a3",
+              "url_style": "source"
+            },
+            {
+              "id": "3ds-save-sync",
+              "visible": true,
+              "title": "3DS Save Sync",
+              "tech": [
+                "Python"
+              ],
+              "desc": "Synchronizes Checkpoint saves between two 3DS systems.",
+              "url": "https://github.com/chrisbrasington/3ds-save-sync",
+              "url_label": "Source on GitHub",
+              "image": "3dssavesync",
+              "alt": "3DS save synchronization output",
+              "color": "#6651a3",
+              "url_style": "source",
+              "shots": [
+                {
+                  "src": "3dssavesync",
+                  "alt": "3DS save synchronization output"
+                }
+              ]
+            },
+            {
+              "id": "leap-motion-swipe-detection",
+              "visible": false,
+              "title": "Leap Motion Swipe Detection",
+              "desc": "Swipe detection using Leap Motion.",
+              "color": "#6651a3"
+            },
+            {
+              "id": "steam-icon-fix",
+              "visible": false,
+              "title": "Steam Icon Fix",
+              "tech": [
+                "Python"
+              ],
+              "desc": "Parses Steam's icon cache.",
+              "url": "https://github.com/chrisbrasington/steam-icon-fix-linux",
+              "url_label": "Source on GitHub",
+              "image": "steamiconfix1",
+              "alt": "Steam icon menu",
+              "color": "#6651a3",
+              "url_style": "source",
+              "shots": [
+                {
+                  "src": "steamiconfix1",
+                  "alt": "Steam icon menu"
+                }
+              ]
+            },
+            {
+              "id": "disgaea-macro-generator",
+              "visible": true,
+              "title": "Disgaea Macro Generator",
+              "tech": [
+                "AutoHotkey",
+                "Windows"
+              ],
+              "desc": "A Windows-only macro generator for Disgaea.",
+              "url": "https://github.com/chrisbrasington/disgaea-macro-generator",
+              "url_label": "Source on GitHub",
+              "color": "#6651a3",
+              "url_style": "source",
+              "image": "./assets/shots/disgaea.mp4",
+              "alt": "Disgaea battle with the macro selecting targets automatically"
+            },
+            {
+              "id": "final-fantasy-pr-auto-battler",
+              "visible": true,
+              "title": "Final Fantasy PR Auto-Battler",
+              "tech": [
+                "AutoHotkey",
+                "Windows"
+              ],
+              "desc": "A Windows-only auto-battler with battle detection.",
+              "url": "https://github.com/chrisbrasington/final-fantasy-auto-auto-battle",
+              "url_label": "Source on GitHub",
+              "image": "ffauto1",
+              "alt": "Final Fantasy Pixel Remaster auto-battler",
+              "color": "#6651a3",
+              "url_style": "source",
+              "shots": [
+                {
+                  "src": "ffauto1",
+                  "alt": "Final Fantasy Pixel Remaster auto-battler"
+                }
+              ]
+            },
+            {
+              "id": "switch-capture-script",
+              "visible": true,
+              "title": "Switch Capture Script",
+              "tech": [
+                "Python",
+                "mpv",
+                "PulseAudio"
+              ],
+              "desc": "Captures Nintendo Switch video through mpv while routing audio using a PulseAudio loopback.",
+              "url": "https://github.com/chrisbrasington/nintendoswitch-card-capture",
+              "url_label": "Source on GitHub",
+              "image": "switch1",
+              "alt": "Nintendo Switch home screen capture",
+              "color": "#6651a3",
+              "url_style": "source",
+              "shots": [
+                {
+                  "src": "switch1",
+                  "alt": "Nintendo Switch home screen capture"
+                }
+              ]
+            },
+            {
+              "id": "bestset",
+              "visible": true,
+              "title": "BestSet",
+              "tech": [
+                "Python"
+              ],
+              "desc": "Creates a best set of ROMs by searching multiple folders and copying cleaned filenames into a directory organized by game system.",
+              "url": "https://github.com/chrisbrasington/bestset",
+              "url_label": "Source on GitHub",
+              "color": "#6651a3",
+              "url_style": "source"
+            },
+            {
+              "id": "psp-psx-save-sync-and-converter",
+              "visible": true,
+              "title": "PSP/PSX Save Sync and Converter",
+              "tech": [
+                "Python"
+              ],
+              "desc": "Supports two save formats and conversion/movement between PSP hardware and emulators.",
+              "url": "https://github.com/chrisbrasington/psp_psx_save_sync",
+              "url_label": "Source on GitHub",
+              "color": "#6651a3",
+              "url_style": "source"
+            },
+            {
+              "id": "steam-deck-image-pull",
+              "visible": true,
+              "title": "Steam Deck Image Pull",
+              "tech": [
+                "Python"
+              ],
+              "desc": "Pulls the Steam Deck screenshot folder to a PC.",
+              "url": "https://github.com/chrisbrasington/steamdeck-screenshot-pull",
+              "url_label": "Source on GitHub",
+              "color": "#6651a3",
+              "url_style": "source"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "personal",
+      "title": "Personal",
+      "visible": false,
+      "tabs": [
+        {
+          "id": "launcher-wip",
+          "visible": true,
+          "name": "Launcher (WIP)",
+          "color": "#62445f",
+          "tech": [
+            "Android"
+          ],
+          "desc": "Minimalist launcher and media player.",
+          "cards": [],
+          "shots": [
+            {
+              "src": "launcher1",
+              "alt": "Minimalist launcher screen"
+            },
+            {
+              "src": "launcher2",
+              "alt": "Minimalist launcher alternate theme"
+            },
+            {
+              "src": "launcher3",
+              "alt": "Minimalist launcher alternate background"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fitness",
+      "title": "Fitness",
+      "visible": false,
+      "tabs": [
+        {
+          "id": "obsidian-workout-and-habitsync-visualizer",
+          "visible": true,
+          "name": "Obsidian Workout and HabitSync Visualizer",
+          "color": "#287b4b",
+          "tech": [
+            "Python",
+            "JavaScript"
+          ],
+          "desc": "A calendar visualizer for workout and meal tracking, reading data from Markdown or HabitSync.",
+          "url": "https://github.com/chrisbrasington/obsidian-workout-and-habitsync-visualizer",
+          "url_label": "Source on GitHub",
+          "url_style": "source",
+          "cards": [],
+          "shots": [
+            {
+              "src": "health3",
+              "alt": "Meal tracking interface"
+            },
+            {
+              "src": "health4",
+              "alt": "Workout and habit calendar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "utility",
+      "title": "Utility",
+      "visible": false,
+      "tabs": [
+        {
+          "id": "epub-search",
+          "visible": true,
+          "name": "EPUB Search",
+          "color": "#526b86",
+          "tech": [
+            "Python"
+          ],
+          "desc": "Find words within books. Search for multiple words in EPUB files in a directory and display contextual paragraphs and locations.",
+          "url": "https://github.com/chrisbrasington/epub_search",
+          "url_label": "Source on GitHub",
+          "url_style": "source",
+          "cards": [],
+          "shots": []
+        },
+        {
+          "id": "obsidian-image-cache-script",
+          "visible": true,
+          "name": "Obsidian Image Cache Script",
+          "color": "#526b86",
+          "tech": [
+            "Python"
+          ],
+          "desc": "Scan Markdown files for image metadata and download images to .cache for performance and/or long-term survivability.",
+          "url": "https://github.com/chrisbrasington/obsidian-image-cache",
+          "url_label": "Source on GitHub",
+          "url_style": "source",
+          "cards": [],
+          "shots": []
+        },
+        {
+          "id": "mangadex-covers-downloader",
+          "visible": true,
+          "name": "MangaDex Covers Downloader",
+          "color": "#526b86",
+          "tech": [
+            "Python"
+          ],
+          "desc": "Generate cover images from MangaDex URLs.",
+          "url": "https://github.com/chrisbrasington/mangadex-covers",
+          "url_label": "Source on GitHub",
+          "url_style": "source",
+          "cards": [],
+          "shots": [
+            {
+              "src": "dandadan",
+              "alt": "MangaDex cover image collection"
+            }
+          ]
+        },
+        {
+          "id": "kobo-to-obsidian-import",
+          "visible": true,
+          "name": "Kobo to Obsidian Import",
+          "color": "#526b86",
+          "tech": [
+            "Python"
+          ],
+          "desc": "Export Kobo reading highlights as Markdown.",
+          "url": "https://github.com/chrisbrasington/kobo-to-obsidian-import",
+          "url_label": "Source on GitHub",
+          "url_style": "source",
+          "cards": [],
+          "shots": [
+            {
+              "src": "kobo-markdown",
+              "alt": "Kobo highlights imported into Obsidian"
+            }
+          ]
+        },
+        {
+          "id": "book-scanner",
+          "visible": true,
+          "name": "Book Scanner",
+          "color": "#526b86",
+          "tech": [
+            "Python"
+          ],
+          "desc": "A barcode scanner that scans books into a database or CSV.",
+          "url": "https://github.com/chrisbrasington/book-scanner",
+          "url_label": "Source on GitHub",
+          "url_style": "source",
+          "cards": [],
+          "shots": [
+            {
+              "src": "bookscan",
+              "alt": "Book scanner output"
+            }
+          ]
+        },
+        {
+          "id": "image-organizer",
+          "visible": true,
+          "name": "Image Organizer",
+          "color": "#526b86",
+          "tech": [
+            "Python"
+          ],
+          "desc": "A command-line tool for sorting images into folders.",
+          "url": "https://github.com/chrisbrasington/image-organizer",
+          "url_label": "Source on GitHub",
+          "url_style": "source",
+          "cards": [],
+          "shots": [
+            {
+              "src": "imagesort",
+              "alt": "Image Organizer in use"
+            }
+          ]
+        },
+        {
+          "id": "obsidian-tagger",
+          "visible": true,
+          "name": "Obsidian Tagger",
+          "color": "#526b86",
+          "tech": [
+            "Python"
+          ],
+          "desc": "Automatically apply tags to a folder of Obsidian notes.",
+          "url": "https://github.com/chrisbrasington/obsidian-tagger",
+          "url_label": "Source on GitHub",
+          "url_style": "source",
+          "cards": [],
+          "shots": []
+        },
+        {
+          "id": "discord-canary-updater",
+          "visible": true,
+          "name": "Discord Canary Updater",
+          "color": "#526b86",
+          "tech": [
+            "Shell"
+          ],
+          "desc": "Automates updating Discord Canary on Debian-based systems.",
+          "url": "https://github.com/chrisbrasington/discord-canary-updater",
+          "url_label": "Source on GitHub",
+          "url_style": "source",
+          "cards": [],
+          "shots": []
+        },
+        {
+          "id": "obsidian-sort",
+          "visible": true,
+          "name": "Obsidian Sort",
+          "color": "#526b86",
+          "tech": [
+            "Python"
+          ],
+          "desc": "Manages sort metadata values for Obsidian notes.",
+          "url": "https://github.com/chrisbrasington/obsidian-sort",
+          "url_label": "Source on GitHub",
+          "url_style": "source",
+          "cards": [],
+          "shots": []
+        },
+        {
+          "id": "obsidian-cover-url-updater",
+          "visible": true,
+          "name": "Obsidian Cover URL Updater",
+          "color": "#526b86",
+          "tech": [
+            "Python"
+          ],
+          "desc": "Allows cover URLs to be updated when images cannot be found online.",
+          "url": "https://github.com/chrisbrasington/markdown-coverimage-fixer",
+          "url_label": "Source on GitHub",
+          "url_style": "source",
+          "cards": [],
+          "shots": [
+            {
+              "src": "coverurlfixer",
+              "alt": "Obsidian cover URL updater"
+            }
+          ]
+        },
+        {
+          "id": "garmin-data-parse-to-obsidian-chart",
+          "visible": true,
+          "name": "Garmin Data Parse to Obsidian Chart",
+          "color": "#526b86",
+          "tech": [
+            "Python"
+          ],
+          "desc": "Converts Garmin sleep or activity data into Dataview.",
+          "url": "https://github.com/chrisbrasington/garmin",
+          "url_label": "Source on GitHub",
+          "url_style": "source",
+          "cards": [],
+          "shots": []
+        },
+        {
+          "id": "obsidian-search",
+          "visible": true,
+          "name": "Obsidian Search",
+          "color": "#526b86",
+          "tech": [
+            "Python"
+          ],
+          "desc": "A command-line utility for searching Obsidian vault content.",
+          "url": "https://github.com/chrisbrasington/obsidiansearch",
+          "url_label": "Source on GitHub",
+          "url_style": "source",
+          "cards": [],
+          "shots": [
+            {
+              "src": "obsearch",
+              "alt": "Obsidian Search terminal output"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Security",
+      "visible": false,
+      "tabs": [
+        {
+          "id": "ssh-attempt-log-analyzer",
+          "visible": true,
+          "name": "SSH Attempt Log Analyzer",
+          "color": "#7a4b42",
+          "tech": [
+            "Python"
+          ],
+          "desc": "Analyzes SSH login attempt logs, including auth.log files.",
+          "url": "https://github.com/chrisbrasington/ssh-attempts",
+          "url_label": "Source on GitHub",
+          "url_style": "source",
+          "cards": [],
+          "shots": []
+        }
+      ]
+    },
+    {
+      "id": "misc",
+      "title": "Misc",
+      "visible": false,
+      "tabs": [
+        {
+          "id": "washer-dryer-pushover-status-monitor",
+          "visible": true,
+          "name": "Washer/Dryer Pushover Status Monitor",
+          "color": "#526b86",
+          "tech": [
+            "ESP8266"
+          ],
+          "desc": "Sends a notification when the washer or dryer finishes running.",
+          "url": "https://github.com/chrisbrasington/washer-dryer-pushover-status-monitor-ESP8266",
+          "url_label": "Source on GitHub",
+          "url_style": "source",
+          "cards": [],
+          "shots": []
+        }
+      ]
+    },
+    {
+      "id": "dotfiles",
+      "title": "DotFiles (Sway)",
+      "visible": false,
+      "tabs": [
+        {
+          "id": "dotfiles",
+          "visible": true,
+          "name": "Dotfiles",
+          "color": "#31566f",
+          "tech": [
+            "Sway"
+          ],
+          "desc": "Sway desktop configuration and dotfiles.",
+          "url": "https://github.com/chrisbrasington/dotfiles",
+          "url_label": "Source on GitHub",
+          "url_style": "source",
+          "cards": [],
+          "shots": [
+            {
+              "src": "dotfiles",
+              "alt": "Sway desktop configuration"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "title": "Music Theory",
+      "visible": false,
+      "tabs": [
+        {
+          "id": "ruby-music-theory",
+          "visible": true,
+          "name": "Ruby Music Theory",
+          "color": "#765b39",
+          "tech": [
+            "Ruby"
+          ],
+          "url": "https://github.com/chrisbrasington/ruby-music-theory",
+          "url_label": "Source on GitHub",
+          "url_style": "source",
+          "cards": [],
+          "shots": []
+        },
+        {
+          "id": "arduino-midi-led",
+          "visible": true,
+          "name": "Arduino MIDI LED",
+          "color": "#765b39",
+          "tech": [
+            "Arduino"
+          ],
+          "url": "https://github.com/chrisbrasington/arduino-piano",
+          "url_label": "Source on GitHub",
+          "url_style": "source",
+          "cards": [],
+          "shots": []
+        },
+        {
+          "id": "euterpea-studies",
+          "visible": true,
+          "name": "Euterpea Studies",
+          "color": "#765b39",
+          "tech": [
+            "Haskell"
+          ],
+          "url": "https://github.com/chrisbrasington/Euterpea-Study",
+          "url_label": "Source on GitHub",
+          "url_style": "source",
+          "cards": [],
+          "shots": []
+        }
+      ]
+    }
+  ],
+  "site": {
+    "intro": "Professional Software Engineer and Homelab enthusiast."
+  }
+}
