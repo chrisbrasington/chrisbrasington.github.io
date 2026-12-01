@@ -141,15 +141,20 @@ a.gallery__item { cursor: zoom-in; }
     animation: lightbox-in .2s var(--ease);
 }
 .lightbox[hidden] { display: none; }
+.lightbox { --maxh: calc(100vh - 96px - var(--cap, 0px) - 2px); }
 .lightbox__img {
-    max-width: 100%; max-height: calc(100vh - 96px - var(--cap, 0px) - 2px);
+    max-width: 100%; max-height: var(--maxh);
     object-fit: contain;
-    cursor: zoom-in;
+    cursor: auto;
 }
-.lightbox__video { cursor: auto; }
+/* site.js sets --w and --r from the image's real size, so the box has its final size
+   at once and doesn't grow when the full-size file replaces the thumbnail */
+img.lightbox__img[style*="--w"] {
+    width: min(var(--w), calc(var(--maxh) * var(--r)));
+    aspect-ratio: var(--r);
+    height: auto; max-height: none;
+}
 .lightbox__img[hidden] { display: none; }
-.lightbox.is-zoomed { place-items: start; justify-content: start; }
-.lightbox.is-zoomed .lightbox__img { max-width: none; max-height: none; cursor: zoom-out; }
 .lightbox__close {
     position: fixed; top: 12px; right: 12px; z-index: 1;
     width: 40px; height: 40px; border: 0; border-radius: 50%;
@@ -196,7 +201,6 @@ a.gallery__item { cursor: zoom-in; }
 .lightbox__links a { font-size: .9375rem; font-weight: 600; text-underline-offset: 4px; }
 .lightbox__links .visit { padding: 7px 14px 8px; }
 .lightbox__caption a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 4px; }
-.lightbox.is-zoomed :is(.lightbox__stage, .lightbox__frame) { max-width: none; }
 @keyframes lightbox-in { from { opacity: 0; } }
 
 /* ---------- 5. Two panes: list on the left, preview on the right ---------- */
@@ -271,7 +275,7 @@ a.gallery__item { cursor: zoom-in; }
     }
     .is-active .plate { display: flex; }
     .lightbox { inset: 0 0 0 var(--split); padding: clamp(56px, 7vh, 84px) var(--pad) var(--pad); }
-    .lightbox__img { max-height: calc(100vh - clamp(56px, 7vh, 84px) - var(--pad) - var(--cap, 0px) - 2px); }
+    .lightbox { --maxh: calc(100vh - clamp(56px, 7vh, 84px) - var(--pad) - var(--cap, 0px) - 2px); }
     .desc { max-width: 34ch; font-size: clamp(1.375rem, 1.95vw, 2rem); line-height: 1.26; font-weight: 540; letter-spacing: -.016em; }
     .stack { margin-top: clamp(10px, 1.6vh, 16px); font-size: clamp(.9375rem, 1vw, 1.0625rem); }
     .links { margin-top: clamp(18px, 2.8vh, 30px); }

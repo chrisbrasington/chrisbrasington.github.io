@@ -115,6 +115,16 @@
             // then swap in the full-size file when it has downloaded (if still on this item)
             const thumb = link.querySelector('img');
             boxImg.alt = thumb?.alt || '';
+            // Size the box from the full image's dimensions (the thumbnail's width/height
+            // attributes) so it doesn't start small and grow when the full file arrives
+            const w = +thumb?.getAttribute('width'), h = +thumb?.getAttribute('height');
+            if (w && h) {
+                boxImg.style.setProperty('--w', w + 'px');
+                boxImg.style.setProperty('--r', w / h);
+            } else {
+                boxImg.style.removeProperty('--w');
+                boxImg.style.removeProperty('--r');
+            }
             boxImg.src = thumb?.currentSrc || link.href;
             if (boxImg.src !== link.href) {
                 const full = new Image();
@@ -125,7 +135,6 @@
         setCaption(link);
         box.classList.toggle('has-nav', zoomItems.length > 1);  // arrows only when there is more than one
         boxCount.textContent = zoomItems.length > 1 ? `${zoomAt + 1} / ${zoomItems.length}` : '';
-        box.classList.remove('is-zoomed');
         box.scrollTo(0, 0);
     };
     const openZoom = link => {
@@ -152,14 +161,13 @@
         e.preventDefault();
         openZoom(link);
     });
-    // Click the image to toggle fit / actual size; clicks on the video are for its controls;
+    // Clicks on the image do nothing and clicks on the video are for its controls;
     // click anywhere else (except the caption) to close
     box.addEventListener('click', e => {
         if (boxCaption.contains(e.target)) return;
         const nav = e.target.closest('.lightbox__nav');
         if (nav) { showZoom(zoomAt + +nav.dataset.step); return; }
-        if (e.target === boxImg) box.classList.toggle('is-zoomed');
-        else if (e.target !== boxVideo) closeZoom();
+        if (e.target !== boxImg && e.target !== boxVideo) closeZoom();
     });
 
     const place = () => {
