@@ -130,8 +130,8 @@ a.gallery__item { cursor: zoom-in; }
     display: grid; place-items: center; align-content: center;
     padding: 56px 24px 40px;
     overflow: auto;
-    background: rgb(10 12 16 / 90%);
-    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    /* the project's own colour, a shade deeper, so the lighter card on top reads as a second tone */
+    background: linear-gradient(rgb(0 0 0 / 22%), rgb(0 0 0 / 22%)), var(--pc, var(--c));
     cursor: zoom-out;
     animation: lightbox-in .2s var(--ease);
 }
@@ -153,11 +153,29 @@ a.gallery__item { cursor: zoom-in; }
 }
 .lightbox__close:hover { background: rgb(255 255 255 / 26%); }
 .lightbox__close:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+/* the arrows sit beside the card, centred on it */
+.lightbox__stage { display: grid; grid-template-columns: minmax(0, max-content); align-items: center; gap: 12px; max-width: 100%; }
+.lightbox.has-nav .lightbox__stage { grid-template-columns: 44px minmax(0, max-content) 44px; }
+.lightbox__nav {
+    display: none; place-items: center;
+    width: 44px; height: 44px; padding: 0 0 4px; border: 0; border-radius: 50%;
+    background: rgb(255 255 255 / 14%); color: #fff;
+    font: 400 2.25rem/1 system-ui, sans-serif; cursor: pointer;
+}
+.lightbox.has-nav .lightbox__nav { display: grid; }
+.lightbox__nav:hover { background: rgb(255 255 255 / 26%); }
+.lightbox__nav:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@media (max-width: 559px) {
+    .lightbox { padding-inline: 8px; }
+    .lightbox.has-nav .lightbox__stage { grid-template-columns: 36px minmax(0, max-content) 36px; gap: 6px; }
+    .lightbox__nav { width: 36px; height: 36px; font-size: 1.875rem; }
+}
 .lightbox__count { position: fixed; bottom: 12px; right: 20px; color: rgb(255 255 255 / 75%); font-size: .875rem; }
 .lightbox__count:empty { display: none; }
 .lightbox__frame {
     --pi: #fff;
     display: grid; justify-items: stretch;
+    min-width: min(100%, 360px);  /* the caption never collapses to a sliver while media loads */
     max-width: 100%;
     overflow: hidden;
     border: 1px solid var(--tint-line);
@@ -173,7 +191,7 @@ a.gallery__item { cursor: zoom-in; }
 .lightbox__links a { font-size: .9375rem; font-weight: 600; text-underline-offset: 4px; }
 .lightbox__links .visit { padding: 7px 14px 8px; }
 .lightbox__caption a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 4px; }
-.lightbox.is-zoomed .lightbox__frame { max-width: none; }
+.lightbox.is-zoomed :is(.lightbox__stage, .lightbox__frame) { max-width: none; }
 @keyframes lightbox-in { from { opacity: 0; } }
 
 /* ---------- 5. Two panes: list on the left, preview on the right ---------- */
@@ -195,7 +213,14 @@ a.gallery__item { cursor: zoom-in; }
     .intro__text { margin-top: clamp(12px, 1.8vh, 20px); font-size: clamp(.9375rem, 1.05vw, 1.125rem); }
     .project-group > h3 { padding: clamp(14px, 2.8vh, 32px) 0 clamp(4px, .8vh, 10px); }
     footer { margin-top: auto; padding: clamp(16px, 2.6vh, 32px) 24px clamp(18px, 3vh, 36px) 0; }
-    .js .hint { display: block; margin-top: 4px; font-size: .875rem; color: var(--quiet); }
+    .js .hint { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 4px; font-size: .875rem; color: var(--quiet); }
+    .hint span { display: inline-flex; align-items: center; gap: 4px; }
+    .hint__mouse { width: 14px; height: 20px; fill: none; stroke: var(--ink); stroke-width: 1.5; }
+    .hint kbd {
+        display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 4px;
+        border: 1px solid currentColor; border-bottom-width: 2px; border-radius: 5px;
+        font: 600 .75rem/1 system-ui, sans-serif; color: var(--ink);
+    }
     .fine { margin-top: 4px; }
 
     .stage { position: fixed; inset: 0 0 0 var(--split); background: var(--c); transition: background-color .35s var(--ease); }

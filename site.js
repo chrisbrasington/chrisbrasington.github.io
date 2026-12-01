@@ -35,10 +35,14 @@
     box.setAttribute('aria-modal', 'true');
     box.setAttribute('aria-label', 'Enlarged media');
     box.innerHTML = '<button class="lightbox__close" type="button" aria-label="Close">&times;</button>'
+        + '<div class="lightbox__stage">'
+        + '<button class="lightbox__nav" type="button" aria-label="Previous" data-step="-1">&lsaquo;</button>'
         + '<div class="lightbox__frame">'
         + '<img class="lightbox__img" alt="">'
         + '<video class="lightbox__img lightbox__video" controls muted loop playsinline hidden></video>'
         + '<div class="lightbox__caption card__body"></div>'
+        + '</div>'
+        + '<button class="lightbox__nav" type="button" aria-label="Next" data-step="1">&rsaquo;</button>'
         + '</div>'
         + '<p class="lightbox__count" aria-live="polite"></p>';
     document.body.append(box);
@@ -97,10 +101,19 @@
             boxVideo.play().catch(() => {});
         } else {
             stopVideo();
-            boxImg.src = link.href;
-            boxImg.alt = link.querySelector('img')?.alt || '';
+            // Show the thumbnail the page already loaded so the card has its size at once,
+            // then swap in the full-size file when it has downloaded (if still on this item)
+            const thumb = link.querySelector('img');
+            boxImg.alt = thumb?.alt || '';
+            boxImg.src = thumb?.currentSrc || link.href;
+            if (boxImg.src !== link.href) {
+                const full = new Image();
+                full.onload = () => { if (zoomItems[zoomAt] === link && !box.hidden) boxImg.src = full.src; };
+                full.src = link.href;
+            }
         }
         setCaption(link);
+        box.classList.toggle('has-nav', zoomItems.length > 1);  // arrows only when there is more than one
         boxCount.textContent = zoomItems.length > 1 ? `${zoomAt + 1} / ${zoomItems.length}` : '';
         box.classList.remove('is-zoomed');
         box.scrollTo(0, 0);
@@ -130,6 +143,8 @@
     // click anywhere else (except the caption) to close
     box.addEventListener('click', e => {
         if (boxCaption.contains(e.target)) return;
+        const nav = e.target.closest('.lightbox__nav');
+        if (nav) { showZoom(zoomAt + +nav.dataset.step); return; }
         if (e.target === boxImg) box.classList.toggle('is-zoomed');
         else if (e.target !== boxVideo) closeZoom();
     });
@@ -176,7 +191,15 @@
     });
 
     addEventListener('keydown', e => {
+        const updown = { ArrowDown: 1, j: 1, ArrowUp: -1, k: -1 }[e.key];
         if (!box.hidden) {
+            // Up / down leave the lightbox and move to the next or previous project
+            if (updown && twoPane.matches && !(e.ctrlKey || e.metaKey || e.altKey || e.shiftKey)) {
+                e.preventDefault();
+                closeZoom();
+                (rows[active + updown] || rows[active]).focus();
+                return;
+            }
             const action = { Escape: closeZoom, ArrowLeft: () => showZoom(zoomAt - 1), ArrowRight: () => showZoom(zoomAt + 1) }[e.key];
             if (action) { e.preventDefault(); action(); }
             if (e.key === 'Tab') {  // keep focus inside: the close button and the caption's links
@@ -188,9 +211,15 @@
             return;
         }
         if (!twoPane.matches || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
-        const step = { ArrowDown: 1, j: 1, ArrowUp: -1, k: -1 }[e.key];
-        if (!step) return;
         const onRow = rows.includes(document.activeElement);
+        // Right opens the selected project's first image or card enlarged
+        if ((e.key === 'ArrowRight' || e.key === 'l') && (onRow || document.activeElement === document.body || projects[active].contains(document.activeElement))) {
+            const first = projects[active].querySelector('[data-zoom]');
+            if (first) { e.preventDefault(); openZoom(first); }
+            return;
+        }
+        const step = updown;
+        if (!step) return;
         const next = onRow ? active + step : active + (document.activeElement === document.body ? step : 0);
         if (!rows[next]) return;
         e.preventDefault();
