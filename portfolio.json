@@ -682,7 +682,7 @@
         {
           "id": "book-scanner",
           "visible": true,
-          "name": "Book Scanner",
+          "name": "Book Barcode Scanner",
           "color": "#526b86",
           "tech": [
             "Python"
