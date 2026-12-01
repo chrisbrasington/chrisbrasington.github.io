@@ -395,6 +395,17 @@
     "animated": false,
     "encoding": "lossy"
   },
+  "screenbotqueen": {
+    "source": "screenbotqueen.png",
+    "width": 708,
+    "height": 470,
+    "widths": [
+      400,
+      708
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
   "screenshotbot1": {
     "source": "screenshotbot1.png",
     "width": 584,

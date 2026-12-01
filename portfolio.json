@@ -190,14 +190,6 @@
             {
               "src": "./assets/shots/blog.webm",
               "alt": "Photography blog walkthrough"
-            },
-            {
-              "src": "blog2",
-              "alt": "Photography blog gallery view"
-            },
-            {
-              "src": "blog3",
-              "alt": "Photography blog post view"
             }
           ]
         },
@@ -252,10 +244,6 @@
             {
               "src": "sky1",
               "alt": "Denver Sky Image multi-camera view"
-            },
-            {
-              "src": "skybrowse",
-              "alt": "Browse"
             }
           ]
         },
@@ -284,14 +272,7 @@
               "alt": "Minimalist launcher alternate background"
             }
           ]
-        }
-      ]
-    },
-    {
-      "id": "apps",
-      "title": "Apps",
-      "visible": true,
-      "tabs": [
+        },
         {
           "id": "youtube-zero",
           "visible": true,
@@ -309,7 +290,7 @@
             "Android WebView",
             "Gradle"
           ],
-          "desc": "A self-hosted, algorithm-free, subscription-only YouTube web app. After a video is watched, it disappears. Instances can act as casting screens or remote controls, transfer streams between devices, and use Bluetooth beacons to detect the nearest screen to a phone.",
+          "desc": "A self-hosted YouTube app based on subscriptions only, with no algorithm or recommendations. Videos disappear after being watched. Instances can act as casting screens or remote controls, transfer videos between devices, and use Bluetooth to find the nearest screen to your phone.",
           "url": "https://github.com/chrisbrasington/youtube-zero",
           "url_label": "Source on GitHub",
           "url_style": "source",
@@ -317,26 +298,25 @@
           "shots": [
             {
               "src": "ytz1",
-              "alt": "YouTube Zero browsing interface"
-            },
-            {
-              "src": "ytz2",
-              "alt": "YouTube Zero video action screen"
-            },
-            {
-              "src": "ytz3",
-              "alt": "YouTube Zero playback screen"
+              "alt": ""
             },
             {
               "src": "retro",
-              "alt": "Retro CRT"
+              "alt": ""
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "apps",
+      "title": "Apps & Scripts",
+      "visible": true,
+      "tabs": [
         {
           "id": "manga",
           "visible": true,
-          "name": "Manga",
+          "name": "Manga Readers",
           "color": "#356b58",
           "tech": [
             "Python",
@@ -459,7 +439,7 @@
               "desc": "Uploads screenshots via steam API.",
               "url": "https://github.com/chrisbrasington/screenshot-bot",
               "url_label": "Source on GitHub",
-              "image": "screenshotbot1",
+              "image": "screenbotqueen",
               "alt": "Screenshot Bot Steam integration"
             },
             {
