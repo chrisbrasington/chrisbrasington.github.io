@@ -64,7 +64,8 @@ footer { padding: 40px 0 32px; }
 .social svg { width: 18px; height: 18px; fill: currentColor; }
 .hint { display: none; }
 .fine { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 8px; font-size: .875rem; color: var(--quiet); }
-.fine a { text-underline-offset: 3px; }
+.fine a { padding: 0; text-underline-offset: 3px; }  /* no button padding inside these text lines */
+.fine + .fine { margin-top: 2px; }
 .fine a:hover { color: var(--ink); }
 .fine__icon { width: 14px; height: 14px; fill: currentColor; flex: none; }
 
