@@ -125,6 +125,9 @@ a.gallery__item { cursor: zoom-in; }
 .card__link:hover { text-decoration-thickness: 2px; }
 .card__media { cursor: zoom-in; }
 [data-zoom] { -webkit-tap-highlight-color: transparent; }  /* no grey flash on tap (mobile) */
+/* Uncached images fade in once loaded (site.js adds .is-loading) */
+:is(.card__media, .gallery__item) img { transition: opacity .35s var(--ease); }
+:is(.card__media, .gallery__item) img.is-loading { opacity: 0; }
 
 /* ---------- 4e. Lightbox: enlarged card or gallery image (covers the preview pane only, see section 5) ---------- */
 .lightbox {

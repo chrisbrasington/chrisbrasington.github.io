@@ -21,6 +21,16 @@
         desc ? desc.after(stack) : p.querySelector('.plate').prepend(stack);
     });
 
+    // Images that aren't cached yet stay hidden until fully loaded, then fade in,
+    // instead of painting in pieces. Cached ones are already complete and show at once.
+    document.querySelectorAll('.card__media img, .gallery__item img').forEach(img => {
+        if (img.complete) return;
+        img.classList.add('is-loading');
+        const done = () => img.classList.remove('is-loading');
+        img.addEventListener('load', () => img.decode().catch(() => {}).then(done), { once: true });
+        img.addEventListener('error', done, { once: true });
+    });
+
     const rows = projects.map(p => p.querySelector('.row'));
     const list = document.querySelector('.projects');
     const cursor = document.querySelector('.cursor');
