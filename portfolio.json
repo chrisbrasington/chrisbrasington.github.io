@@ -67,7 +67,7 @@
                 "C#",
                 "Python"
               ],
-              "desc": "Enterprise CI/CD devops for zero-downtime deployments and automation testing.",
+              "desc": "Enterprise CI/CD devops for azure and on-prem allowing zero-downtime deployments and automation testing.",
               "image": "cicd",
               "alt": "CI/CD"
             },
