@@ -35,14 +35,53 @@
     box.setAttribute('aria-modal', 'true');
     box.setAttribute('aria-label', 'Enlarged media');
     box.innerHTML = '<button class="lightbox__close" type="button" aria-label="Close">&times;</button>'
+        + '<div class="lightbox__frame">'
         + '<img class="lightbox__img" alt="">'
         + '<video class="lightbox__img lightbox__video" controls muted loop playsinline hidden></video>'
+        + '<div class="lightbox__caption card__body"></div>'
+        + '</div>'
         + '<p class="lightbox__count" aria-live="polite"></p>';
     document.body.append(box);
     const boxImg = box.querySelector('img.lightbox__img');
     const boxVideo = box.querySelector('.lightbox__video');
     const stopVideo = () => { boxVideo.pause(); boxVideo.removeAttribute('src'); boxVideo.load(); };
     const boxCount = box.querySelector('.lightbox__count');
+    const boxCaption = box.querySelector('.lightbox__caption');
+    // The image's max height leaves room for the caption below it
+    new ResizeObserver(() => box.style.setProperty('--cap', boxCaption.offsetHeight + 'px')).observe(boxCaption);
+
+    // Caption under the enlarged media, styled like a card body in the project's colour:
+    // a card's own title, tags, text and link, or for a gallery image, the project's
+    // name, full tag list, description and links
+    const add = (tag, cls, content) => {
+        if (!content) return;
+        const el = document.createElement(tag);
+        el.className = cls;
+        typeof content === 'string' ? (el.textContent = content) : el.append(...content);
+        boxCaption.append(el);
+    };
+    const clones = (root, sel) => [...root.querySelectorAll(sel)].map(a => a.cloneNode(true));
+    const setCaption = link => {
+        boxCaption.replaceChildren();
+        const card = link.closest('.card');
+        const project = link.closest('.project');
+        if (project) box.style.setProperty('--pc', project.style.getPropertyValue('--pc'));
+        if (card) {
+            add('h4', 'card__title', card.querySelector('.card__title')?.textContent);
+            add('p', 'card__tech', card.querySelector('.card__tech')?.textContent);
+            add('p', 'card__desc', card.querySelector('.card__desc')?.textContent);
+            const a = clones(card, '.card__link');
+            if (a.length) add('p', 'lightbox__links', a);
+        } else if (project) {
+            const tech = project.querySelector('.row .tech');
+            add('h4', 'card__title', project.querySelector('.name')?.textContent);
+            add('p', 'card__tech', tech && (tech.title ? tech.title.split(', ').join(' · ') : tech.textContent));
+            add('p', 'card__desc', project.querySelector('.plate > .desc')?.textContent);
+            const a = clones(project, '.plate > .links a');
+            if (a.length) add('p', 'lightbox__links', a);
+        }
+        boxCaption.hidden = !boxCaption.childElementCount;
+    };
     let zoomItems = [], zoomAt = 0, opener = null;
 
     const showZoom = i => {
@@ -61,6 +100,7 @@
             boxImg.src = link.href;
             boxImg.alt = link.querySelector('img')?.alt || '';
         }
+        setCaption(link);
         boxCount.textContent = zoomItems.length > 1 ? `${zoomAt + 1} / ${zoomItems.length}` : '';
         box.classList.remove('is-zoomed');
         box.scrollTo(0, 0);
@@ -87,8 +127,9 @@
         openZoom(link);
     });
     // Click the image to toggle fit / actual size; clicks on the video are for its controls;
-    // click anywhere else to close
+    // click anywhere else (except the caption) to close
     box.addEventListener('click', e => {
+        if (boxCaption.contains(e.target)) return;
         if (e.target === boxImg) box.classList.toggle('is-zoomed');
         else if (e.target !== boxVideo) closeZoom();
     });
@@ -138,7 +179,12 @@
         if (!box.hidden) {
             const action = { Escape: closeZoom, ArrowLeft: () => showZoom(zoomAt - 1), ArrowRight: () => showZoom(zoomAt + 1) }[e.key];
             if (action) { e.preventDefault(); action(); }
-            if (e.key === 'Tab') { e.preventDefault(); box.querySelector('.lightbox__close').focus(); }  // keep focus inside
+            if (e.key === 'Tab') {  // keep focus inside: the close button and the caption's links
+                const stops = [...box.querySelectorAll('button, a[href]')];
+                const at = stops.indexOf(document.activeElement);
+                e.preventDefault();
+                stops[(at + (e.shiftKey ? -1 : 1) + stops.length) % stops.length].focus();
+            }
             return;
         }
         if (!twoPane.matches || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;

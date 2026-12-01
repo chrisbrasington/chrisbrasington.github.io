@@ -127,7 +127,7 @@ a.gallery__item { cursor: zoom-in; }
 /* ---------- 4e. Lightbox: enlarged card or gallery image (covers the preview pane only, see section 5) ---------- */
 .lightbox {
     position: fixed; inset: 0; z-index: 10;
-    display: grid; place-items: center;
+    display: grid; place-items: center; align-content: center;
     padding: 56px 24px 40px;
     overflow: auto;
     background: rgb(10 12 16 / 90%);
@@ -137,15 +137,13 @@ a.gallery__item { cursor: zoom-in; }
 }
 .lightbox[hidden] { display: none; }
 .lightbox__img {
-    max-width: 100%; max-height: calc(100vh - 96px);
+    max-width: 100%; max-height: calc(100vh - 96px - var(--cap, 0px) - 2px);
     object-fit: contain;
-    border-radius: var(--radius);
-    box-shadow: 0 12px 48px rgb(0 0 0 / 45%);
     cursor: zoom-in;
 }
 .lightbox__video { cursor: auto; }
 .lightbox__img[hidden] { display: none; }
-.lightbox.is-zoomed { place-items: start; }
+.lightbox.is-zoomed { place-items: start; justify-content: start; }
 .lightbox.is-zoomed .lightbox__img { max-width: none; max-height: none; cursor: zoom-out; }
 .lightbox__close {
     position: fixed; top: 12px; right: 12px; z-index: 1;
@@ -157,6 +155,25 @@ a.gallery__item { cursor: zoom-in; }
 .lightbox__close:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .lightbox__count { position: fixed; bottom: 12px; right: 20px; color: rgb(255 255 255 / 75%); font-size: .875rem; }
 .lightbox__count:empty { display: none; }
+.lightbox__frame {
+    --pi: #fff;
+    display: grid; justify-items: stretch;
+    max-width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--tint-line);
+    border-radius: calc(var(--radius) + 4px);
+    background: linear-gradient(var(--tint), var(--tint)), var(--pc, #1f62c9);
+    color: var(--pi);
+    box-shadow: 0 12px 48px rgb(0 0 0 / 45%);
+}
+.lightbox__img { justify-self: center; }
+.lightbox__caption { contain: inline-size; cursor: auto; }  /* the image sets the frame's width; the text wraps to it */
+.lightbox__caption[hidden] { display: none; }
+.lightbox__links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: auto; padding-top: 8px; }
+.lightbox__links a { font-size: .9375rem; font-weight: 600; text-underline-offset: 4px; }
+.lightbox__links .visit { padding: 7px 14px 8px; }
+.lightbox__caption a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 4px; }
+.lightbox.is-zoomed .lightbox__frame { max-width: none; }
 @keyframes lightbox-in { from { opacity: 0; } }
 
 /* ---------- 5. Two panes: list on the left, preview on the right ---------- */
@@ -224,7 +241,7 @@ a.gallery__item { cursor: zoom-in; }
     }
     .is-active .plate { display: flex; }
     .lightbox { inset: 0 0 0 var(--split); padding: clamp(56px, 7vh, 84px) var(--pad) var(--pad); }
-    .lightbox__img { max-height: calc(100vh - clamp(56px, 7vh, 84px) - var(--pad)); }
+    .lightbox__img { max-height: calc(100vh - clamp(56px, 7vh, 84px) - var(--pad) - var(--cap, 0px) - 2px); }
     .desc { max-width: 34ch; font-size: clamp(1.375rem, 1.95vw, 2rem); line-height: 1.26; font-weight: 540; letter-spacing: -.016em; }
     .stack { margin-top: clamp(10px, 1.6vh, 16px); font-size: clamp(.9375rem, 1vw, 1.0625rem); }
     .links { margin-top: clamp(18px, 2.8vh, 30px); }
