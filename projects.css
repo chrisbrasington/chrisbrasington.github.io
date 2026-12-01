@@ -296,6 +296,12 @@ a.gallery__item { cursor: zoom-in; }
     .plate--group .card__link { padding-top: 2px; font-size: .875rem; }
     .cards { align-content: start; overflow: hidden auto; padding-bottom: 4px; gap: clamp(14px, 1.6vw, 24px); scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 45%) transparent; }
 
+    /* justified cards from the page script: exact box per card, image at a set height */
+    .cards.is-laid { display: block; position: relative; overflow: hidden; padding: 0; }
+    .cards.is-laid .card { position: absolute; }
+    .cards.is-laid .card__media { aspect-ratio: auto; height: var(--mh); flex: none; }
+    .cards.is-laid .card__media :is(img, video) { object-position: center; }
+
     .is-active :is(.gallery__item, .card) :is(img, video) { animation: arrive .45s var(--ease); }
     @keyframes arrive { from { transform: translateX(36px); } }
 

@@ -310,6 +310,99 @@
             el.style.cssText = `left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px`;
         });
     };
+    // Cards: the same idea in rows only, since each card's text sits under its image.
+    // Each row fills the width edge to edge, cards sized by their image's shape (clamped,
+    // and never narrower than readable text). Squeezing a row only shortens its images
+    // (a light top/bottom crop), so card widths and text heights stay fixed.
+    const CARD_MIN_W = 200, CARD_R = [1.2, 2.4], TEXT_ONLY_R = 1.3, CARD_BALANCE = 0.4, MAX_CROP = 0.45;
+    const clearCards = c => {
+        c.classList.remove('is-laid');
+        [...c.children].forEach(el => el.removeAttribute('style'));
+    };
+    const fitCards = c => {
+        const cards = [...c.children], n = cards.length;
+        if (!twoPane.matches || !n || n > 8) return clearCards(c);
+        const W = c.clientWidth, H = c.clientHeight;
+        if (!W || !H) return;
+        const gap = parseFloat(getComputedStyle(c).columnGap) || 0;
+        const dims = cards.map(card => {
+            const media = card.querySelector('.card__media');
+            if (!media) return { r: TEXT_ONLY_R, h: Infinity, img: false };
+            const d = sizeOf(media);
+            return { r: Math.min(Math.max(d.r, CARD_R[0]), CARD_R[1]), h: d.h, img: true };
+        });
+        // hidden text-only copies of each card, for measuring text height at a given width
+        const probes = cards.map(card => {
+            const p = card.cloneNode(true);
+            p.querySelector('.card__media')?.remove();
+            p.removeAttribute('style');
+            p.style.cssText = 'position:absolute;visibility:hidden;left:0;top:0';
+            p.setAttribute('aria-hidden', 'true');
+            c.appendChild(p);
+            return p;
+        });
+        const textH = (i, w) => { probes[i].style.width = w + 'px'; return probes[i].offsetHeight; };
+        // one row: image height that fills the width (cards below CARD_MIN_W are held at it),
+        // capped at the images' own pixels; then card widths and the tallest text
+        const rowCache = new Map();
+        const rowOf = g => {
+            const key = g.join(',');
+            if (rowCache.has(key)) return rowCache.get(key);
+            const avail = W - gap * (g.length - 1);
+            let h = avail / g.reduce((t, i) => t + dims[i].r, 0);
+            for (let pass = 0; pass < 4; pass++) {
+                const held = g.filter(i => h * dims[i].r < CARD_MIN_W);
+                const free = g.filter(i => h * dims[i].r >= CARD_MIN_W);
+                if (!free.length) break;
+                h = (avail - CARD_MIN_W * held.length) / free.reduce((t, i) => t + dims[i].r, 0);
+            }
+            h = Math.min(h, ...g.map(i => dims[i].h));
+            const ws = g.map(i => Math.max(h * dims[i].r, CARD_MIN_W));
+            const fitsW = ws.reduce((t, w) => t + w, 0) <= avail + 0.5;
+            const img = g.some(i => dims[i].img);
+            const r = fitsW && { ws, h: img ? h : 0, t: Math.max(...g.map((i, j) => textH(i, ws[j]))) };
+            rowCache.set(key, r);
+            return r;
+        };
+        let best = null;
+        for (const groups of splits(n)) {
+            const rows = groups.map(rowOf);
+            if (rows.some(r => !r)) continue;
+            const text = rows.reduce((t, r) => t + r.t, 0) + gap * (groups.length - 1);
+            for (let keep = 0; keep < groups.length; keep++) {
+                // top `keep` rows keep full images; the rest shorten together to fit
+                const fixed = rows.slice(0, keep).reduce((t, r) => t + r.h, 0);
+                const rest = rows.slice(keep).reduce((t, r) => t + r.h, 0);
+                const k = rest ? Math.min(1, (H - text - fixed) / rest) : (H - text - fixed >= 0 ? 1 : -1);
+                if (k < 1 - MAX_CROP) continue;
+                const shown = rows.map((r, gi) => r.h * (gi < keep ? 1 : k));
+                const hs = shown.filter(h => h > 0);
+                if (hs.length && (Math.min(...hs) < 90 || Math.min(...hs) < CARD_BALANCE * Math.max(...hs))) continue;
+                let area = 0;
+                rows.forEach((r, gi) => groups[gi].forEach((i, j) => {
+                    if (dims[i].img) area += r.ws[j] * shown[gi] * LEAD ** i;
+                }));
+                if (!best || area > best.area * 1.001) best = { area, rows, shown, groups };
+                if (k >= 1) break;  // nothing to squeeze, so keeping more rows changes nothing
+            }
+        }
+        probes.forEach(p => p.remove());
+        if (!best) return clearCards(c);
+        c.classList.add('is-laid');
+        let y = 0;
+        best.rows.forEach((r, gi) => {
+            let x = 0;
+            const mh = best.shown[gi];
+            best.groups[gi].forEach((i, j) => {
+                cards[i].style.cssText = `left:${x}px;top:${y}px;width:${r.ws[j]}px;height:${mh + r.t}px;--mh:${mh}px`;
+                x += r.ws[j] + gap;
+            });
+            y += mh + r.t + gap;
+        });
+    };
+    const cardsWatch = new ResizeObserver(entries => entries.forEach(e => fitCards(e.target)));
+    document.querySelectorAll('.cards').forEach(c => cardsWatch.observe(c));
+
     // Fires when a preview opens (display:none -> visible) and on every resize
     const galleryWatch = new ResizeObserver(entries => entries.forEach(e => fitGallery(e.target)));
     document.querySelectorAll('.gallery').forEach(g => {
