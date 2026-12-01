@@ -219,6 +219,14 @@
             {
               "src": "./assets/shots/blog.webm",
               "alt": "Photography blog walkthrough"
+            },
+            {
+              "src": "blog2",
+              "alt": ""
+            },
+            {
+              "src": "blog3",
+              "alt": ""
             }
           ]
         },
