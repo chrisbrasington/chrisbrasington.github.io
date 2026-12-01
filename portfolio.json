@@ -57,6 +57,21 @@
               "url_label": "learning.dmns.org"
             },
             {
+              "id": "enterprise-ci-cd",
+              "visible": true,
+              "title": "Enterprise CI/CD",
+              "tech": [
+                "Azure",
+                "YAML",
+                "Powershell",
+                "C#",
+                "Python"
+              ],
+              "desc": "Enterprise CI/CD devops for zero-downtime deployments and automation testing.",
+              "image": "cicd",
+              "alt": "CI/CD"
+            },
+            {
               "id": "ticketing-kiosks",
               "visible": true,
               "title": "Ticketing Kiosks",
@@ -65,7 +80,7 @@
               "tech": [
                 "C#"
               ],
-              "desc": "On-site ticket sales and visitor entry, with SMS ticket delivery."
+              "desc": "On-site ticket sales and visitor entry, with verifone card capture and SMS ticket delivery."
             },
             {
               "id": "member-app",
@@ -82,7 +97,7 @@
             {
               "id": "curiosity-cruiser",
               "visible": true,
-              "title": "Discovery Station",
+              "title": "Curiosity Cruiser",
               "image": "dmnscruiser1",
               "alt": "Curiosity Cruiser parked in City Park",
               "tech": [
@@ -91,8 +106,8 @@
                 "Unity"
               ],
               "desc": "A roving science outreach program.",
-              "url": "https://www.dmns.org/programs-and-events/discovery-station/",
-              "url_label": "Discovery Station"
+              "url": "https://www.cbsnews.com/colorado/news/curiosity-cruiser-museum-wheels-kids-colorado/",
+              "url_label": "\"Curiosity Cruiser\" is a museum on wheels for kids in Colorado"
             }
           ],
           "shots": []

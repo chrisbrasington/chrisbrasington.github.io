@@ -58,6 +58,17 @@
     "animated": false,
     "encoding": "lossless/lossy"
   },
+  "cicd": {
+    "source": "cicd.png",
+    "width": 814,
+    "height": 435,
+    "widths": [
+      400,
+      814
+    ],
+    "animated": false,
+    "encoding": "lossless/lossy"
+  },
   "citypark": {
     "source": "citypark.png",
     "width": 1920,
