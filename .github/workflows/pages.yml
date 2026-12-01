@@ -23,6 +23,11 @@ jobs:
       # The homepage is now index.html, generated locally by portfolio.py, so the old
       # index.md -> _data/projects.json step (scripts/generate_projects.py) no longer runs.
 
+      # Stamp content hashes onto projects.css / site.js (?v=...) so Cloudflare and browsers
+      # fetch edits right away, even if index.html wasn't rebuilt locally after a hand edit.
+      - name: Stamp asset versions
+        run: python3 stamp_assets.py
+
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.3"

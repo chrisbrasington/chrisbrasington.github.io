@@ -10,6 +10,9 @@ Run with no arguments for interactive menus.
 
 Every change rewrites portfolio.json and then rebuilds index.html (skip with --no-build).
 Hidden items stay in the JSON but are left out of the page.
+Every build also stamps content hashes onto projects.css and site.js (?v=...) so
+caches pick up edits right away. After editing either file by hand, run
+`python portfolio.py build` (or `python stamp_assets.py`) before committing.
 
 Images: pass a file path (image add, or image= on a card) and it is converted to
 responsive WebP by images.py, then stored by name. See: python images.py -h
@@ -38,6 +41,7 @@ import sys
 from pathlib import Path
 
 import images
+import stamp_assets
 
 ROOT = Path(__file__).resolve().parent
 DATA_FILE = ROOT / 'portfolio.json'
@@ -292,6 +296,7 @@ def build(store: Store, page: Path = PAGE_FILE) -> bool:
     new = src
     for name, render in REGIONS.items():
         new = replace_region(new, name, render(store.data))
+    new = stamp_assets.stamp(new)   # projects.css?v=<hash>, site.js?v=<hash> (cache busting)
     if new == src:
         return False
     page.write_text(new, encoding='utf-8', newline='\n')
@@ -664,7 +669,7 @@ def make_parser():
     s.add_argument('target', nargs='?', help='add: image path · rm/move/alt: 1-based index')
     s.add_argument('--alt'); s.add_argument('--at', type=int); s.add_argument('--to', type=int)
 
-    sub.add_parser('build', help='regenerate index.html from portfolio.json')
+    sub.add_parser('build', help='regenerate index.html from portfolio.json and re-stamp asset versions')
     return p
 
 
