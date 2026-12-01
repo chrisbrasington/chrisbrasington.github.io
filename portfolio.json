@@ -305,6 +305,36 @@
               "alt": "Minimalist launcher alternate background"
             }
           ]
+        },
+        {
+          "id": "obsidian",
+          "visible": true,
+          "name": "Obsidian",
+          "color": "#4a1f96",
+          "cards": [],
+          "shots": [
+            {
+              "src": "obsidianreading1",
+              "alt": ""
+            },
+            {
+              "src": "obsidianreading2",
+              "alt": ""
+            },
+            {
+              "src": "obsidiangaming1",
+              "alt": ""
+            },
+            {
+              "src": "obsidiangaming2",
+              "alt": ""
+            }
+          ],
+          "tech": [
+            "Javascript"
+          ],
+          "desc": "Personal tracking scripts for reading and gaming along with screensaver. Work-in-progress for sharing outside personal vault (may consider making a plugin).",
+          "url": "https://obsidian.md/"
         }
       ]
     },

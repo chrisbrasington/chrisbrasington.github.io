@@ -348,6 +348,53 @@
     "animated": false,
     "encoding": "lossless/lossy"
   },
+  "obsidiangaming1": {
+    "source": "obsidiangaming1.png",
+    "width": 1195,
+    "height": 322,
+    "widths": [
+      400,
+      800,
+      1195
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
+  "obsidiangaming2": {
+    "source": "obsidiangaming2.png",
+    "width": 1920,
+    "height": 1080,
+    "widths": [
+      400,
+      800,
+      1200,
+      1920
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
+  "obsidianreading1": {
+    "source": "obsidianreading1.png",
+    "width": 758,
+    "height": 381,
+    "widths": [
+      400,
+      758
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
+  "obsidianreading2": {
+    "source": "obsidianreading2.png",
+    "width": 559,
+    "height": 366,
+    "widths": [
+      400,
+      559
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
   "onepiece": {
     "source": "onepiece.png",
     "width": 697,
