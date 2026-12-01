@@ -342,7 +342,7 @@
     };
     const fitCards = c => {
         const cards = [...c.children], n = cards.length;
-        if (!twoPane.matches || !n || n > 8) return clearCards(c);
+        if (!twoPane.matches || !n || n > 10) return clearCards(c);
         const W = c.clientWidth, H = c.clientHeight;
         if (!W || !H) return;
         const gap = parseFloat(getComputedStyle(c).columnGap) || 0;

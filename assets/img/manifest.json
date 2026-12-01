@@ -560,6 +560,18 @@
     "animated": false,
     "encoding": "lossy"
   },
+  "trash": {
+    "source": "trash.jpg",
+    "width": 1280,
+    "height": 720,
+    "widths": [
+      400,
+      800,
+      1280
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
   "ytz1": {
     "source": "ytz1.png",
     "width": 1904,

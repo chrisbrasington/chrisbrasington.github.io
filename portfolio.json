@@ -684,6 +684,19 @@
               ]
             },
             {
+              "id": "trash-fan-control",
+              "visible": true,
+              "title": "trash-fan-control",
+              "tech": [
+                "Linux",
+                "Shell"
+              ],
+              "desc": "Linux fan control for Mac Pro 6,1 (Late 2013)",
+              "url": "https://github.com/chrisbrasington/trash-fan-control",
+              "url_label": "Source on GitHub",
+              "image": "trash"
+            },
+            {
               "id": "switch-capture-script",
               "visible": true,
               "title": "Switch Capture Script",
@@ -707,19 +720,6 @@
               ]
             },
             {
-              "id": "bestset",
-              "visible": true,
-              "title": "BestSet",
-              "tech": [
-                "Python"
-              ],
-              "desc": "Creates a best set of ROMs by searching multiple folders and copying cleaned filenames into a directory organized by game system.",
-              "url": "https://github.com/chrisbrasington/bestset",
-              "url_label": "Source on GitHub",
-              "color": "#6651a3",
-              "url_style": "source"
-            },
-            {
               "id": "psp-psx-save-sync-and-converter",
               "visible": true,
               "title": "PSP/PSX Save Sync and Converter",
@@ -732,6 +732,19 @@
               "color": "#6651a3",
               "url_style": "source",
               "image": "psp"
+            },
+            {
+              "id": "bestset",
+              "visible": true,
+              "title": "BestSet",
+              "tech": [
+                "Python"
+              ],
+              "desc": "Creates a best set of ROMs by searching multiple folders and copying cleaned filenames into a directory organized by game system.",
+              "url": "https://github.com/chrisbrasington/bestset",
+              "url_label": "Source on GitHub",
+              "color": "#6651a3",
+              "url_style": "source"
             },
             {
               "id": "steam-deck-image-pull",
