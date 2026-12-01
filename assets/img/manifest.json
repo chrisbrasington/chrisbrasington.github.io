@@ -372,6 +372,17 @@
     "animated": false,
     "encoding": "lossless/lossy"
   },
+  "psp": {
+    "source": "psp",
+    "width": 786,
+    "height": 785,
+    "widths": [
+      400,
+      786
+    ],
+    "animated": false,
+    "encoding": "lossless/lossy"
+  },
   "retro": {
     "source": "retro.jpg",
     "width": 983,

@@ -265,9 +265,10 @@
           "name": "Android Launcher (WIP)",
           "color": "#62445f",
           "tech": [
-            "Android"
+            "Android",
+            "Kotlin"
           ],
-          "desc": "Minimalist launcher and media player.",
+          "desc": "Minimalist launcher and media player. Background color hue changes to playing album art and rest timer blocks app usage.",
           "cards": [],
           "shots": [
             {
@@ -680,7 +681,8 @@
               "url": "https://github.com/chrisbrasington/psp_psx_save_sync",
               "url_label": "Source on GitHub",
               "color": "#6651a3",
-              "url_style": "source"
+              "url_style": "source",
+              "image": "psp"
             },
             {
               "id": "steam-deck-image-pull",
