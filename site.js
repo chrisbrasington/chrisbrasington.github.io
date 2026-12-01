@@ -123,14 +123,17 @@
         opener = link;
         showZoom(zoomItems.indexOf(link));
         box.hidden = false;
-        box.querySelector('.lightbox__close').focus();
+        // Focus moves only on desktop: on touch screens returning focus to the opener
+        // draws a focus ring around the card or image after the lightbox closes
+        if (twoPane.matches) box.querySelector('.lightbox__close').focus();
     };
     const closeZoom = () => {
         if (box.hidden) return;
         box.hidden = true;
         boxImg.removeAttribute('src');
         stopVideo();
-        opener?.focus({ preventScroll: true });
+        if (twoPane.matches) opener?.focus({ preventScroll: true });
+        else document.activeElement?.blur();
     };
 
     document.addEventListener('click', e => {

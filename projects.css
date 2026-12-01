@@ -124,6 +124,7 @@ a.gallery__item { cursor: zoom-in; }
 .card__link { margin-top: auto; padding-top: 6px; font-size: .9375rem; font-weight: 600; text-underline-offset: 4px; }
 .card__link:hover { text-decoration-thickness: 2px; }
 .card__media { cursor: zoom-in; }
+[data-zoom] { -webkit-tap-highlight-color: transparent; }  /* no grey flash on tap (mobile) */
 
 /* ---------- 4e. Lightbox: enlarged card or gallery image (covers the preview pane only, see section 5) ---------- */
 .lightbox {
