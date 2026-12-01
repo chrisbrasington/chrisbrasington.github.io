@@ -258,6 +258,31 @@
               "alt": "Browse"
             }
           ]
+        },
+        {
+          "id": "launcher-wip",
+          "visible": true,
+          "name": "Android Launcher (WIP)",
+          "color": "#62445f",
+          "tech": [
+            "Android"
+          ],
+          "desc": "Minimalist launcher and media player.",
+          "cards": [],
+          "shots": [
+            {
+              "src": "launcher1",
+              "alt": "Minimalist launcher screen"
+            },
+            {
+              "src": "launcher2",
+              "alt": "Minimalist launcher alternate theme"
+            },
+            {
+              "src": "launcher3",
+              "alt": "Minimalist launcher alternate background"
+            }
+          ]
         }
       ]
     },
@@ -371,6 +396,27 @@
                   "alt": "One Piece downloader screenshot"
                 }
               ]
+            },
+            {
+              "id": "mangadex-covers-downloader",
+              "visible": true,
+              "title": "MangaDex Covers Downloader",
+              "color": "#526b86",
+              "tech": [
+                "Python"
+              ],
+              "desc": "Generate cover images from MangaDex URLs.",
+              "url": "https://github.com/chrisbrasington/mangadex-covers",
+              "url_label": "Source on GitHub",
+              "url_style": "source",
+              "cards": [],
+              "shots": [
+                {
+                  "src": "dandadan",
+                  "alt": "MangaDex cover image collection"
+                }
+              ],
+              "image": "dandadan"
             }
           ]
         },
@@ -650,36 +696,24 @@
               "url_style": "source"
             }
           ]
-        }
-      ]
-    },
-    {
-      "id": "personal",
-      "title": "Personal",
-      "visible": false,
-      "tabs": [
+        },
         {
-          "id": "launcher-wip",
+          "id": "book-scanner",
           "visible": true,
-          "name": "Launcher (WIP)",
-          "color": "#62445f",
+          "name": "Book Scanner",
+          "color": "#526b86",
           "tech": [
-            "Android"
+            "Python"
           ],
-          "desc": "Minimalist launcher and media player.",
+          "desc": "A barcode scanner that scans books into a database or CSV. Uses Open Library and Google Books API.",
+          "url": "https://github.com/chrisbrasington/book-scanner",
+          "url_label": "Source on GitHub",
+          "url_style": "source",
           "cards": [],
           "shots": [
             {
-              "src": "launcher1",
-              "alt": "Minimalist launcher screen"
-            },
-            {
-              "src": "launcher2",
-              "alt": "Minimalist launcher alternate theme"
-            },
-            {
-              "src": "launcher3",
-              "alt": "Minimalist launcher alternate background"
+              "src": "bookscan",
+              "alt": "Book scanner output"
             }
           ]
         }
@@ -753,26 +787,6 @@
           "shots": []
         },
         {
-          "id": "mangadex-covers-downloader",
-          "visible": true,
-          "name": "MangaDex Covers Downloader",
-          "color": "#526b86",
-          "tech": [
-            "Python"
-          ],
-          "desc": "Generate cover images from MangaDex URLs.",
-          "url": "https://github.com/chrisbrasington/mangadex-covers",
-          "url_label": "Source on GitHub",
-          "url_style": "source",
-          "cards": [],
-          "shots": [
-            {
-              "src": "dandadan",
-              "alt": "MangaDex cover image collection"
-            }
-          ]
-        },
-        {
           "id": "kobo-to-obsidian-import",
           "visible": true,
           "name": "Kobo to Obsidian Import",
@@ -789,26 +803,6 @@
             {
               "src": "kobo-markdown",
               "alt": "Kobo highlights imported into Obsidian"
-            }
-          ]
-        },
-        {
-          "id": "book-scanner",
-          "visible": true,
-          "name": "Book Scanner",
-          "color": "#526b86",
-          "tech": [
-            "Python"
-          ],
-          "desc": "A barcode scanner that scans books into a database or CSV.",
-          "url": "https://github.com/chrisbrasington/book-scanner",
-          "url_label": "Source on GitHub",
-          "url_style": "source",
-          "cards": [],
-          "shots": [
-            {
-              "src": "bookscan",
-              "alt": "Book scanner output"
             }
           ]
         },
