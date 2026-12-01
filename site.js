@@ -192,7 +192,13 @@
 
     const wrap = i => (i + rows.length) % rows.length;  // the list loops: past the last row is the first
     addEventListener('keydown', e => {
-        const updown = { ArrowDown: 1, j: 1, ArrowUp: -1, k: -1 }[e.key];
+        // Arrow keys, plus WASD and j/k/l
+        const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+        const updown = { ArrowDown: 1, s: 1, j: 1, ArrowUp: -1, w: -1, k: -1 }[key];
+        const right = key === 'ArrowRight' || key === 'd' || key === 'l';
+        const left = key === 'ArrowLeft' || key === 'a';
+        // Enter opens the link that goes with what is showing, in a new tab
+        const openLink = a => { if (!a) return false; e.preventDefault(); window.open(a.href, '_blank', 'noopener'); return true; };
         if (!box.hidden) {
             // Up / down leave the lightbox and move to the next or previous project
             if (updown && twoPane.matches && !(e.ctrlKey || e.metaKey || e.altKey || e.shiftKey)) {
@@ -201,8 +207,9 @@
                 rows[wrap(active + updown)].focus();
                 return;
             }
-            const action = { Escape: closeZoom, ArrowLeft: () => showZoom(zoomAt - 1), ArrowRight: () => showZoom(zoomAt + 1) }[e.key];
-            if (action) { e.preventDefault(); action(); }
+            if (e.key === 'Enter' && !e.target.closest('a, .lightbox__nav')) { openLink(boxCaption.querySelector('a[href]')); return; }
+            const action = e.key === 'Escape' ? closeZoom : left ? () => showZoom(zoomAt - 1) : right ? () => showZoom(zoomAt + 1) : null;
+            if (action && !(e.ctrlKey || e.metaKey || e.altKey)) { e.preventDefault(); action(); }
             if (e.key === 'Tab') {  // keep focus inside: the close button and the caption's links
                 const stops = [...box.querySelectorAll('button, a[href]')];
                 const at = stops.indexOf(document.activeElement);
@@ -214,7 +221,8 @@
         if (!twoPane.matches || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
         const onRow = rows.includes(document.activeElement);
         // Right opens the selected project's first image or card enlarged
-        if ((e.key === 'ArrowRight' || e.key === 'l') && (onRow || document.activeElement === document.body || projects[active].contains(document.activeElement))) {
+        if (e.key === 'Enter' && onRow && openLink(projects[active].querySelector('.plate > .links a[href]'))) return;
+        if (right && (onRow || document.activeElement === document.body || projects[active].contains(document.activeElement))) {
             const first = projects[active].querySelector('[data-zoom]');
             if (first) { e.preventDefault(); openZoom(first); }
             return;
