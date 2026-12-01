@@ -234,28 +234,81 @@
         rows[next].focus();
     });
 
-    // Gallery: try every column count and keep the one that draws the images largest.
-    // Rows split the height evenly; each image is scaled to fit its cell without cropping.
-    const ratioOf = item => {
+    // Gallery: justified showcase layout. Try every in-order split of the images into rows
+    // (and into columns); size each row/column so its images fill it edge to edge at their
+    // own aspect ratio, scale the whole layout to fit the pane, and keep the one that draws
+    // the images largest. Items are then positioned absolutely, never cropped.
+    // native size of the largest source, in CSS px for this screen (never draw an image past it)
+    const sizeOf = item => {
         const m = item.querySelector('img, video');
         const w = +m.getAttribute('width') || m.videoWidth, h = +m.getAttribute('height') || m.videoHeight;
-        return w && h ? w / h : 16 / 9;
+        const dpr = Math.min(Math.max(devicePixelRatio || 1, 1), 1.5);
+        return w && h ? { r: w / h, w: w / dpr, h: h / dpr } : { r: 16 / 9, w: Infinity, h: Infinity };
+    };
+    const LEAD = 0.85;  // each later image counts this much less, so the first ones get the room
+    // every way to cut [0..n) into consecutive, non-empty groups
+    const splits = n => {
+        const out = [];
+        for (let mask = 0; mask < 1 << (n - 1); mask++) {
+            const groups = [[0]];
+            for (let i = 1; i < n; i++) (mask >> (i - 1)) & 1 ? groups.push([i]) : groups.at(-1).push(i);
+            out.push(groups);
+        }
+        return out;
+    };
+    // lay groups out as rows across width W (or, transposed, columns down height H).
+    // Groups before `keep` stay full size; the rest shrink together to fit what's left.
+    const pack = (groups, dims, W, H, gap, vertical, keep) => {
+        const main = vertical ? H : W, cross = vertical ? W : H;
+        const r = i => vertical ? 1 / dims[i].r : dims[i].r;      // main-axis length per unit of cross size
+        const cap = i => vertical ? dims[i].w : dims[i].h;        // largest cross size before upscaling
+        const sizes = groups.map(g => Math.min(
+            (main - gap * (g.length - 1)) / g.reduce((t, i) => t + r(i), 0),
+            ...g.map(cap)));
+        const fixed = sizes.slice(0, keep).reduce((t, x) => t + x, 0);
+        const rest = sizes.slice(keep).reduce((t, x) => t + x, 0);
+        const room = cross - gap * (groups.length - 1) - fixed;
+        if (room <= 0 || (keep === groups.length && room < 0)) return null;
+        const k = rest ? Math.min(1, room / rest) : 1;
+        const boxes = [];
+        let c = 0;
+        groups.forEach((g, gi) => {
+            const size = sizes[gi] * (gi < keep ? 1 : k);
+            let m = 0;
+            g.forEach(i => {
+                const len = size * r(i);
+                boxes[i] = vertical ? { x: c, y: m, w: size, h: len } : { x: m, y: c, w: len, h: size };
+                m += len + gap;
+            });
+            c += size + gap;
+        });
+        // nothing thumbnail-sized: every image keeps a readable short side
+        const floor = Math.max(80, 0.18 * Math.min(W, H));
+        if (boxes.some(b => Math.min(b.w, b.h) < floor)) return null;
+        return { boxes, area: boxes.reduce((t, b, i) => t + b.w * b.h * LEAD ** i, 0) };
+    };
+    const clearGallery = g => {
+        g.classList.remove('is-laid');
+        [...g.children].forEach(el => el.removeAttribute('style'));
     };
     const fitGallery = g => {
         const items = [...g.children], n = items.length;
+        if (!twoPane.matches || !n) return clearGallery(g);
         const W = g.clientWidth, H = g.clientHeight;
-        if (!twoPane.matches || !n || !W || !H) return;
+        if (!W || !H) return;
         const gap = parseFloat(getComputedStyle(g).columnGap) || 0;
-        const ratios = items.map(ratioOf);
-        let best = 1, bestArea = 0;
-        for (let cols = 1; cols <= n; cols++) {
-            const rows = Math.ceil(n / cols);
-            const w = (W - gap * (cols - 1)) / cols, h = (H - gap * (rows - 1)) / rows;
-            if (w <= 0 || h <= 0) continue;
-            const area = ratios.reduce((sum, r) => sum + (w / h > r ? h * h * r : w * w / r), 0);
-            if (area > bestArea) { bestArea = area; best = cols; }
+        const dims = items.map(sizeOf);
+        let best = null;
+        for (const groups of splits(n)) for (const vertical of [false, true]) for (let keep = 0; keep < (vertical ? 1 : groups.length); keep++) {
+            const p = pack(groups, dims, W, H, gap, vertical, keep);
+            if (p && (!best || p.area > best.area * 1.001)) best = p;
         }
-        g.style.setProperty('--cols', best);
+        if (!best) return clearGallery(g);
+        g.classList.add('is-laid');
+        items.forEach((el, i) => {
+            const b = best.boxes[i];
+            el.style.cssText = `left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px`;
+        });
     };
     // Fires when a preview opens (display:none -> visible) and on every resize
     const galleryWatch = new ResizeObserver(entries => entries.forEach(e => fitGallery(e.target)));
