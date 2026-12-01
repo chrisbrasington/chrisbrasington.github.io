@@ -19,7 +19,7 @@
           ],
           "desc": "Guest-facing software for the museum: online ticketing, school bookings, on-site kiosks, member app, and roving science outreach program.",
           "url": "https://www.dmns.org/",
-          "url_label": "dmns.org",
+          "url_label": "DMNS.org",
           "url_style": "visit",
           "cards": [
             {
@@ -127,6 +127,20 @@
               "url_label": "mitek-us.com"
             },
             {
+              "id": "mitek-modular-r-d",
+              "visible": true,
+              "title": "MiTek Modular R&D",
+              "tech": [
+                "C#",
+                "Blazor",
+                "Python"
+              ],
+              "desc": "Research & Development for MiTek Modular Commercial Construction",
+              "url": "https://mitekmodular.com/",
+              "url_label": "mitekmodular.com",
+              "image": "modular12"
+            },
+            {
               "id": "mezzanine",
               "visible": true,
               "title": "Mezzanine",
@@ -229,8 +243,8 @@
           ],
           "desc": "Automated camera image capture and timelapse generation for an interactive kiosk, synchronized with astronomical sunrise and sunset times.",
           "url": "https://github.com/chrisbrasington/denver-skyimage",
-          "url_label": "GitHub",
-          "url_style": "visit",
+          "url_label": "Source on GitHub",
+          "url_style": "source",
           "cards": [],
           "shots": [
             {
@@ -334,7 +348,8 @@
             "Javascript"
           ],
           "desc": "Personal tracking scripts for reading and gaming along with screensaver. Work-in-progress for sharing outside personal vault (may consider making a plugin).",
-          "url": "https://obsidian.md/"
+          "url": "https://obsidian.md/",
+          "url_label": "obsidian.md"
         }
       ]
     },
@@ -429,7 +444,8 @@
               ],
               "image": "dandadan"
             }
-          ]
+          ],
+          "desc": "Reading manga on web and eink."
         },
         {
           "id": "discord-bots",
@@ -442,8 +458,8 @@
           ],
           "desc": "Discord bots for manga chapter downloads, Steam screenshot sharing, game turn tracking, and sentiment-based replies.",
           "url": "https://github.com/chrisbrasington?tab=repositories&q=discord",
-          "url_label": "GitHub",
-          "url_style": "visit",
+          "url_label": "Source on GitHub",
+          "url_style": "source",
           "shots": [],
           "cards": [
             {
@@ -707,7 +723,8 @@
               "color": "#6651a3",
               "url_style": "source"
             }
-          ]
+          ],
+          "desc": "Various gaming related scripting."
         },
         {
           "id": "book-scanner",

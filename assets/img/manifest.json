@@ -325,6 +325,19 @@
     "animated": false,
     "encoding": "lossy"
   },
+  "modular12": {
+    "source": "modular12.jpg",
+    "width": 1920,
+    "height": 1080,
+    "widths": [
+      400,
+      800,
+      1200,
+      1920
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
   "morrowind": {
     "source": "morrowind.png",
     "width": 1239,
