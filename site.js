@@ -190,6 +190,7 @@
         projects[i].addEventListener('focusin', () => i !== active && select(i));
     });
 
+    const wrap = i => (i + rows.length) % rows.length;  // the list loops: past the last row is the first
     addEventListener('keydown', e => {
         const updown = { ArrowDown: 1, j: 1, ArrowUp: -1, k: -1 }[e.key];
         if (!box.hidden) {
@@ -197,7 +198,7 @@
             if (updown && twoPane.matches && !(e.ctrlKey || e.metaKey || e.altKey || e.shiftKey)) {
                 e.preventDefault();
                 closeZoom();
-                (rows[active + updown] || rows[active]).focus();
+                rows[wrap(active + updown)].focus();
                 return;
             }
             const action = { Escape: closeZoom, ArrowLeft: () => showZoom(zoomAt - 1), ArrowRight: () => showZoom(zoomAt + 1) }[e.key];
@@ -220,8 +221,7 @@
         }
         const step = updown;
         if (!step) return;
-        const next = onRow ? active + step : active + (document.activeElement === document.body ? step : 0);
-        if (!rows[next]) return;
+        const next = wrap(onRow ? active + step : active + (document.activeElement === document.body ? step : 0));
         e.preventDefault();
         rows[next].focus();
     });
