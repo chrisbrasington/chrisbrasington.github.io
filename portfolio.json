@@ -100,7 +100,7 @@
         {
           "id": "mitek",
           "visible": true,
-          "name": "MiTek",
+          "name": "MiTek Industries",
           "color": "#253b52",
           "tech": [
             "C#",
@@ -221,7 +221,7 @@
         {
           "id": "denver-sky-image",
           "visible": true,
-          "name": "Denver Sky Image",
+          "name": "Denver Sky Timelapse",
           "color": "#235b42",
           "tech": [
             "Python",
@@ -244,32 +244,6 @@
             {
               "src": "sky1",
               "alt": "Denver Sky Image multi-camera view"
-            }
-          ]
-        },
-        {
-          "id": "launcher-wip",
-          "visible": true,
-          "name": "Android Launcher (WIP)",
-          "color": "#62445f",
-          "tech": [
-            "Android",
-            "Kotlin"
-          ],
-          "desc": "Minimalist launcher and media player. Background color hue changes to playing album art and rest timer blocks app usage.",
-          "cards": [],
-          "shots": [
-            {
-              "src": "launcher1",
-              "alt": "Minimalist launcher screen"
-            },
-            {
-              "src": "launcher2",
-              "alt": "Minimalist launcher alternate theme"
-            },
-            {
-              "src": "launcher3",
-              "alt": "Minimalist launcher alternate background"
             }
           ]
         },
@@ -303,6 +277,32 @@
             {
               "src": "retro",
               "alt": ""
+            }
+          ]
+        },
+        {
+          "id": "launcher-wip",
+          "visible": true,
+          "name": "Android Launcher (WIP)",
+          "color": "#62445f",
+          "tech": [
+            "Android",
+            "Kotlin"
+          ],
+          "desc": "Minimalist launcher and media player. Background color hue changes to playing album art and rest timer blocks app usage.",
+          "cards": [],
+          "shots": [
+            {
+              "src": "launcher1",
+              "alt": "Minimalist launcher screen"
+            },
+            {
+              "src": "launcher2",
+              "alt": "Minimalist launcher alternate theme"
+            },
+            {
+              "src": "launcher3",
+              "alt": "Minimalist launcher alternate background"
             }
           ]
         }
