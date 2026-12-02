@@ -159,6 +159,7 @@
         const link = e.target.closest('[data-zoom]');
         if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return;  // modified clicks open the file
         e.preventDefault();
+        if (!twoPane.matches) return;  // single-pane (mobile): tapping an image does nothing
         openZoom(link);
     });
     // Clicks on the image do nothing and clicks on the video are for its controls;
