@@ -373,6 +373,26 @@
           "desc": "Personal tracking scripts for reading and gaming along with screensaver. Work-in-progress for sharing outside personal vault (may consider making a plugin).",
           "url": "https://obsidian.md/",
           "url_label": "obsidian.md"
+        },
+        {
+          "id": "nextfest-tracker",
+          "visible": true,
+          "name": "NextFest Demo Tracker",
+          "color": "#454b55",
+          "cards": [],
+          "shots": [
+            {
+              "src": "nextfest-blog",
+              "alt": ""
+            }
+          ],
+          "tech": [
+            "Python"
+          ],
+          "desc": "GitHub pages, markdown driven nextfest-game demo tracker",
+          "url": "https://nextfest.chrisincode.com/",
+          "url_label": "nextfest.chrisincode.com",
+          "url_style": "visit"
         }
       ]
     },

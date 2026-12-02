@@ -361,6 +361,31 @@
     "animated": false,
     "encoding": "lossless/lossy"
   },
+  "nextfest": {
+    "source": "nextfest.png",
+    "width": 1310,
+    "height": 958,
+    "widths": [
+      400,
+      800,
+      1310
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
+  "nextfest-blog": {
+    "source": "nextfest-blog.png",
+    "width": 1800,
+    "height": 920,
+    "widths": [
+      400,
+      800,
+      1200,
+      1800
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
   "obsearch": {
     "source": "obsearch.png",
     "width": 852,
