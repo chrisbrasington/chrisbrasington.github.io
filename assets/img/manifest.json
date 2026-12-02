@@ -386,6 +386,19 @@
     "animated": false,
     "encoding": "lossy"
   },
+  "nextfest-retro": {
+    "source": "nextfest-retro.png",
+    "width": 1800,
+    "height": 920,
+    "widths": [
+      400,
+      800,
+      1200,
+      1800
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
   "obsearch": {
     "source": "obsearch.png",
     "width": 852,
