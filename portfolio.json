@@ -397,6 +397,33 @@
       ]
     },
     {
+      "id": "blog",
+      "visible": true,
+      "title": "Blog",
+      "tabs": [
+        {
+          "id": "blog-chrisincode-com",
+          "visible": true,
+          "name": "chrisincode//blog",
+          "color": "#5E6271FF",
+          "cards": [],
+          "shots": [
+            {
+              "src": "blog",
+              "alt": "Blog preview"
+            }
+          ],
+          "tech": [
+            "Python",
+            "Github Pages"
+          ],
+          "url": "https://blog.chrisincode.com/",
+          "url_label": "blog.chrisincode.com",
+          "url_style": "visit"
+        }
+      ]
+    },
+    {
       "id": "apps",
       "title": "Apps & Scripts",
       "visible": true,

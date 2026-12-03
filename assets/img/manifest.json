@@ -21,6 +21,17 @@
     "animated": false,
     "encoding": "lossy"
   },
+  "blog": {
+    "source": "blog.png",
+    "width": 826,
+    "height": 646,
+    "widths": [
+      400,
+      826
+    ],
+    "animated": false,
+    "encoding": "lossless/lossy"
+  },
   "blog2": {
     "source": "blog2.png",
     "width": 1940,
