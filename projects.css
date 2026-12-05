@@ -101,7 +101,7 @@ a.gallery__item { cursor: zoom-in; }
 
 /* ---------- 4c'. Reading: the pin beside the name, and its wall of covers (index.html region from books.py data) ---------- */
 .intro { position: relative; }
-.reading__pin { position: relative; display: inline-flex; align-items: center; gap: 4px; color: var(--ink); text-decoration: none;
+.reading__pin { display: inline-flex; align-items: center; gap: 4px; color: var(--ink); text-decoration: none;
     transition: background-color .3s, color .3s; }
 .reading__book { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
     transition: transform .3s var(--ease); }
@@ -113,7 +113,13 @@ a.gallery__item { cursor: zoom-in; }
 
 /* phones and touch screens: the pin sits on its own row under the intro and switches the content
    between the project list and the book wall (site.js toggles .reading-mobile) */
-.reading { grid-column: 1 / -1; grid-row: 3; margin-top: 18px; }
+.reading { grid-column: 1 / -1; grid-row: 3; }
+/* off: the pin rides on the "Professional Projects" heading line, right-aligned (44px = that heading's top padding,
+   then centred on its ~21px text line). On: the list is hidden, so the pin drops back into the flow above the wall */
+.reading__pin { position: absolute; right: 0; top: calc(100% + 44px + 10px - 17px); }
+.reading-mobile .reading { margin-top: 18px; display: flex; flex-direction: column; align-items: flex-end; }   /* pin stays on the right */
+.reading-mobile .reading .plate { align-self: stretch; }
+.reading-mobile .reading__pin { position: relative; right: auto; top: auto; }
 .reading-mobile main.projects { display: none; }
 .reading-mobile .reading__pin { padding: 6px 12px 6px 10px; border-radius: 99px; background: var(--pc); color: #fff; }
 .reading-mobile .reading__note { color: inherit; }
@@ -387,7 +393,7 @@ img.lightbox__img[style*="--w"] {
     /* reading: the pin sits in a third column beside the name, the note curls down into the book */
     .intro { grid-template-columns: auto 1fr auto; }
     .reading { --to-edge: 24px; position: relative; grid-column: 3; grid-row: 1; align-self: center; margin-top: 0; }   /* --to-edge: .intro's right padding */
-    .reading__pin { position: relative; top: auto; display: grid; grid-template-columns: 1fr auto; grid-template-areas: "note note" "arrow book";
+    .reading__pin { position: relative; top: auto; right: auto; display: grid; grid-template-columns: 1fr auto; grid-template-areas: "note note" "arrow book";
         align-items: center; gap: 0 2px; padding: 4px 6px 6px; border-radius: 12px;
         transition: background-color .3s var(--ease), color .3s var(--ease); }
     .reading__book { grid-area: book; width: 40px; height: 40px; }
