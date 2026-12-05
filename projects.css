@@ -144,7 +144,7 @@ a.gallery__item { cursor: zoom-in; }
 .tile--year::before { content: attr(data-year); position: absolute; left: 0; bottom: 100%; z-index: 1; margin-bottom: 2px; padding-right: 10px;
     background: var(--pc); white-space: nowrap;   /* the label masks the start of the line */
     font-size: .75rem; line-height: 1; font-weight: 700; letter-spacing: .14em; color: #fff; text-shadow: 0 1px 6px rgb(0 0 0 / 40%); }
-.tile--year::after { content: ''; position: absolute; left: 0; bottom: calc(100% + 7px); width: 200vw; height: 1px;
+.tile--year::after { content: ''; position: absolute; left: 0; bottom: calc(100% + 7px); width: var(--line, 200vw); height: 1px;   /* --line: to the last column (site.js) */
     background: linear-gradient(90deg, rgb(255 255 255 / 55%), rgb(255 255 255 / 18%) 60%); pointer-events: none; }
 /* StoryGraph line above the wall */
 .wall-friend { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: clamp(1.125rem, 1.35vw, 1.5rem); font-weight: 550; opacity: .92; }

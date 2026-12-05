@@ -655,6 +655,10 @@
         };
         next();
     };
+    // a year marker's hairline runs from its cover to the end of the last column, not on into the pane's margin
+    const yearLine = (el, col, cols, cellW, gap) => {
+        if (el.classList.contains('tile--year')) el.style.setProperty('--line', (cols - col) * cellW + (cols - col - 1) * gap + 'px');
+    };
     const fitWall = wall => {
         const pad = getComputedStyle(wall);
         const head = wall.querySelector('.wall-head');   // the StoryGraph line + slider: the wall's first row
@@ -665,11 +669,13 @@
             const tracks = getComputedStyle(wall).gridTemplateColumns.split(' ');
             const cols = tracks.length;
             setSizes(wall, parseFloat(tracks[0]) || 120);
+            const cellW = parseFloat(tracks[0]) || 0, gapX = parseFloat(getComputedStyle(wall).columnGap) || 0;
             let at = 0;
             wall.querySelectorAll('.tile').forEach(el => {
                 const series = el.classList.contains('tile--series');
                 const narrow = series && at % cols === cols - 1;
                 el.classList.toggle('tile--narrow', narrow);
+                yearLine(el, at % cols, cols, cellW, gapX);
                 at += series && !narrow ? 2 : 1;
             });
             return;
@@ -687,11 +693,13 @@
         }
         cols = Math.max(2, Math.min(cols, Math.floor((W + gap) / (coverMin + gap))));
         // keep reading order exact: a series that would start in the last column takes one cell, not two
+        const cellW = (W - gap * (cols - 1)) / cols;
         let at = 0;
         tiles.forEach(el => {
             const series = el.classList.contains('tile--series');
             const narrow = series && at % cols === cols - 1;
             el.classList.toggle('tile--narrow', narrow);
+            yearLine(el, at % cols, cols, cellW, gap);
             at += series && !narrow ? 2 : 1;
         });
         wall.style.setProperty('--row-gap', rowGap + 'px');
