@@ -26,7 +26,7 @@
       "book": "The Shining",
       "author": "Stephen King",
       "when": "Reading now",
-      "desc": ""
+      "desc": "Jack Torrance's new job at the Overlook Hotel is the perfect chance for a fresh start. As the off-season caretaker at the atmospheric old hotel, he'll have plenty of time to spend reconnecting with his family and working on his writing. But as the harsh winter weather sets in, the idyllic location feels ever more remote . . . and more sinister. And the only one to notice the strange and terrible forces gathering…"
     },
     {
       "id": "s-expanse",
@@ -124,7 +124,7 @@
       "book": "The Soldiers of Halla",
       "author": "D.J. MacHale",
       "when": "Finished November 5, 2026",
-      "desc": "",
+      "desc": "In the tenth and final installment of the #1 New York Times bestselling Pendragon series, every question is answered. Every truth is revealed. The final battle has begun. It was all leading up to this moment. Nine books--nine battles for nine territories--have brought Bobby Pendragon to where he is now. At last, Bobby and the rest of the travelers must join forces in an epic war against Saint Dane for not only one…",
       "books": {
         "the-merchant-of-death-dj-machale": {
           "book": "The Merchant of Death",
@@ -184,7 +184,7 @@
           "book": "The Soldiers of Halla",
           "author": "D.J. MacHale",
           "when": "Finished November 5, 2026",
-          "desc": ""
+          "desc": "In the tenth and final installment of the #1 New York Times bestselling Pendragon series, every question is answered. Every truth is revealed. The final battle has begun. It was all leading up to this moment. Nine books--nine battles for nine territories--have brought Bobby Pendragon to where he is now. At last, Bobby and the rest of the travelers must join forces in an epic war against Saint Dane for not only one…"
         }
       }
     },
@@ -208,7 +208,7 @@
       "book": "The Silmarillion",
       "author": "J. R. R. Tolkien",
       "when": "Finished August 30, 2026",
-      "desc": "",
+      "desc": "The forerunner to The Lord of the Rings, The Silmarillion tells the earlier history of Middle-earth, recounting the events of the First and Second Ages, and introducing some of the key characters, such as Galadriel, Elrond, Elendil and the Dark Lord, Sauron. The tales of The Silmarillion are set in an age when Morgoth, the first Dark Lord, dwelt in Middle-earth, and the High Elves made war upon him for the recovery…",
       "books": {
         "the-hobbit-jrr-tolkien": {
           "book": "The Hobbit",
@@ -220,25 +220,25 @@
           "book": "The Fellowship of the Ring (The Lord of the Rings, Book 1)",
           "author": "J. R. R. Tolkien",
           "when": "Finished February 26, 2026",
-          "desc": "Darkness Will Bind Them... watch The Lord of the Rings: The Rings of Power season 2 on Prime Video"
+          "desc": "One Ring to rule them all, One Ring to find them, One Ring to bring them all and in the darkness bind them. In ancient times the Rings of Power were crafted by the Elven-smiths, and Sauron, the Dark Lord, forged the One Ring, filling it with his own power so that he could rule all others. But the One Ring was taken from him, and though he sought it throughout Middle-earth, it remained lost to him. After many ages it…"
         },
         "the-two-towers-jrr-tolkien": {
           "book": "The Two Towers",
           "author": "J. R. R. Tolkien",
           "when": "Finished May 30, 2026",
-          "desc": "Begin your journey into Middle-earth... The inspiration for the upcoming original series on Prime Video, The Lord of the Rings: The Rings of Power. The Two Towers is the second part of J.R.R. Tolkien’s epic adventure The Lord of the Rings. One Ring to rule them all, One Ring to find them, One Ring to bring them all and in the darkness bind them. Frodo and his Companions of the Ring have been beset by danger during…"
+          "desc": "The Two Towers is the second part of J.R.R. Tolkien’s epic adventure The Lord of the Rings. One Ring to rule them all, One Ring to find them, One Ring to bring them all and in the darkness bind them. Frodo and his Companions of the Ring have been beset by danger during their quest to prevent the Ruling Ring from falling into the hands of the Dark Lord by destroying it in the Cracks of Doom. They have lost the…"
         },
         "the-return-of-the-king-the-lord-of-the-rings-book-3-j-r-r-tolkien": {
           "book": "The Return Of The King",
           "author": "J. R. R. Tolkien",
           "when": "Finished August 2, 2026",
-          "desc": "Begin your journey into Middle-earth. The inspiration for the upcoming original series on Prime Video, The Lord of the Rings: The Rings of Power. The Return of the King is the third part of J.R.R. Tolkien’s epic adventure The Lord of the Rings. One Ring to rule them all, One Ring to find them, One Ring to bring them all and in the darkness bind them. The Dark Lord has risen, and as he unleashes hordes of Orcs to…"
+          "desc": "The Return of the King is the third part of J.R.R. Tolkien’s epic adventure The Lord of the Rings. One Ring to rule them all, One Ring to find them, One Ring to bring them all and in the darkness bind them. The Dark Lord has risen, and as he unleashes hordes of Orcs to conquer all Middle-earth, Frodo and Sam struggle deep into his realm in Mordor. To defeat Sauron, the One Ring must be destroyed in the fires of…"
         },
         "the-silmarillion-1977": {
           "book": "The Silmarillion",
           "author": "J. R. R. Tolkien",
           "when": "Finished August 30, 2026",
-          "desc": ""
+          "desc": "The forerunner to The Lord of the Rings, The Silmarillion tells the earlier history of Middle-earth, recounting the events of the First and Second Ages, and introducing some of the key characters, such as Galadriel, Elrond, Elendil and the Dark Lord, Sauron. The tales of The Silmarillion are set in an age when Morgoth, the first Dark Lord, dwelt in Middle-earth, and the High Elves made war upon him for the recovery…"
         },
         "the-children-of-h-rin-j-r-r-tolkien": {
           "book": "The Children Of Húrin",
