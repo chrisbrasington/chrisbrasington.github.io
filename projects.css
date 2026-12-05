@@ -196,6 +196,17 @@ a.gallery__item { cursor: zoom-in; }
 /* a series that would start in the last column folds into one cell instead of leaving a hole */
 .tile--series.tile--narrow { grid-column: span 1; aspect-ratio: 2 / 3; }
 .tile--narrow .tile__fan > :is(img, .tile__light) { --w: 70%; }
+/* looked at (hover, keyboard focus, a tap or swipe on a phone): the squeezed fan grows leftward over its neighbour
+   so every cover is full width again (fan 160% of the cell, each cover 1/1.6 of that = one cell) */
+.tile--narrow .tile__fan { transition: left .3s var(--ease); }
+/* (each keeps its usual transitions, plus width/left for the grow) */
+.tile--narrow .tile__fan > img { transition: transform .35s var(--ease), width .3s var(--ease), left .3s var(--ease); }
+.tile--narrow .tile__fan > img.is-picked { transition: transform .15s var(--ease), translate .18s var(--ease), scale .18s var(--ease), width .3s var(--ease), left .3s var(--ease); }
+.tile--narrow .tile__fan > img.is-tapped { transition: translate .18s var(--ease), scale .18s var(--ease), transform .35s var(--ease), width .3s var(--ease), left .3s var(--ease); }
+.tile--narrow .tile__fan > .tile__light { transition: opacity .3s, transform .15s var(--ease), translate .18s var(--ease), scale .18s var(--ease), width .3s var(--ease), left .3s var(--ease); }
+.tile--narrow:is(:hover, :focus, .is-fanned) { z-index: 3; }
+.tile--narrow:is(:hover, :focus, .is-fanned) .tile__fan { left: -60%; }
+.tile--narrow:is(:hover, :focus, .is-fanned) .tile__fan > :is(img, .tile__light) { --w: calc(100% / 1.6); }
 .tile--narrow .tile__label b { display: none; }
 
 /* hover card beside a cover (placed by site.js) */
