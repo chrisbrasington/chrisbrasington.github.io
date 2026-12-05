@@ -914,18 +914,45 @@
 
     // Phones and touch screens: tapping a cover highlights it and opens a sheet at the bottom with its title,
     // author, when and description, and a More link to its entry on /reading/ (what a tap used to open
-    // straight away). Tapping it again, the ×, or anywhere else closes the sheet.
+    // straight away). A second tap on the same cover shows it large above the sheet; a third tap (on the large
+    // cover or the book), the ×, or a tap anywhere else closes both. Swiping the sheet or the large cover sideways
+    // steps to the next or previous book.
     if (reading) {
         const sheet = Object.assign(document.createElement('div'), { className: 'wall-sheet', hidden: true });
         sheet.setAttribute('role', 'dialog');
         sheet.setAttribute('aria-label', 'Book details');
         document.body.append(sheet);
+        const big = Object.assign(document.createElement('div'), { className: 'wall-big', hidden: true });
+        big.setAttribute('aria-hidden', 'true');   // a bigger copy of a cover; the sheet says what it is
+        const bigImg = Object.assign(document.createElement('img'), { alt: '', decoding: 'async' });
+        big.append(bigImg);
+        document.body.append(big);
         let tapped = null;   // the tapped cover: a single tile, or one cover inside a series fan
-        const closeSheet = () => {
+        // moving: another book replaces this one (a swipe), so the large cover stays up
+        const closeSheet = (moving = false) => {
             sheet.hidden = true;
+            if (!moving) big.hidden = true;
             tapped?.classList.remove('is-tapped');
             tapped?.closest('.tile')?.classList.remove('is-fanned');
             tapped = null;
+        };
+        const imgOf = cover => cover.matches('img') ? cover : cover.querySelector(':scope > img');
+        // the large cover fills the screen above the sheet; srcset and a wide sizes pick the sharpest file
+        const showBig = (cover, dir = 0) => {
+            const img = imgOf(cover);
+            if (!img) return false;
+            bigImg.removeAttribute('srcset');
+            bigImg.src = img.currentSrc || img.src;   // already loaded: shows at once, the sharper one swaps in
+            bigImg.width = img.width; bigImg.height = img.height;
+            bigImg.style.aspectRatio = `${img.getAttribute('width')} / ${img.getAttribute('height')}`;
+            bigImg.sizes = `${Math.round(Math.min(innerWidth * .86, innerHeight * .5))}px`;
+            bigImg.srcset = img.srcset;
+            big.style.bottom = `${sheet.offsetHeight + parseFloat(getComputedStyle(sheet).bottom)}px`;
+            big.hidden = false;
+            big.classList.remove('is-on', 'is-next', 'is-prev');
+            void big.offsetWidth;
+            big.classList.add(dir > 0 ? 'is-next' : dir < 0 ? 'is-prev' : 'is-on');
+            return true;
         };
         const el = (tag, cls, text) => text ? Object.assign(document.createElement(tag), { className: 'wall-sheet__' + cls, textContent: text }) : null;
         const wallEl = reading.querySelector('.wall');
@@ -938,7 +965,7 @@
         // dir: 0 for a tap, 1 / -1 when a swipe brought it in (the sheet slides in from that side)
         const openSheet = (cover, dir = 0) => {
             const tile = cover.closest('.tile');
-            closeSheet();
+            closeSheet(true);
             tapped = cover;
             cover.classList.add('is-tapped');
             // like the arrow keys on desktop: the series being looked at fans out, the one left behind folds up
@@ -950,7 +977,7 @@
             more.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5"/></svg>');
             const close = Object.assign(document.createElement('button'), { className: 'wall-sheet__close', type: 'button', textContent: '×' });
             close.setAttribute('aria-label', 'Close');
-            close.addEventListener('click', closeSheet);
+            close.addEventListener('click', () => closeSheet());
             const actions = Object.assign(document.createElement('div'), { className: 'wall-sheet__actions' });
             actions.append(more, close);
             sheet.replaceChildren(...[el('p', 'kicker', d.series ? `${d.series} · ${d.count}` : ''), el('h4', 'title', d.book),
@@ -959,6 +986,7 @@
             sheet.classList.remove('is-on', 'is-next', 'is-prev');
             void sheet.offsetWidth;   // replay the slide-in for each book
             sheet.classList.add(dir > 0 ? 'is-next' : dir < 0 ? 'is-prev' : 'is-on');
+            if (!big.hidden) { if (!showBig(cover, dir)) big.hidden = true; return; }   // the page is behind it: no scrolling
             // keep the cover in sight above the sheet (it covers the bottom of the screen): a swipe onto another
             // row, or a tap on a cover low on the screen, scrolls just enough. Up and down only: scrollIntoView
             // would also slide the page sideways to fit a fanned cover past the edge, and a clipped edge is fine.
@@ -979,27 +1007,34 @@
             const cover = !fan ? tile
                 : e.target.matches('.tile__fan > img') ? e.target
                 : [...fan.querySelectorAll('img:not(.is-ahead)')].pop() || fan.querySelector('img');
-            if (cover === tapped) closeSheet(); else openSheet(cover);
+            // first tap: details; second: the cover large too; third: close both
+            if (cover !== tapped) openSheet(cover);
+            else if (!big.hidden || !showBig(cover)) closeSheet();
         });
+        big.addEventListener('click', () => closeSheet());
         // swipe the sheet sideways for the next (left) or previous (right) book, like flipping cards
+        // (on the large cover too)
         let touch = null;
-        sheet.addEventListener('touchstart', e => {
-            touch = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
-        }, { passive: true });
-        sheet.addEventListener('touchend', e => {
-            if (!touch || !tapped) return;
-            const dx = e.changedTouches[0].clientX - touch.x, dy = e.changedTouches[0].clientY - touch.y;
-            touch = null;
-            if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;   // a tap or a scroll
-            const list = books(), step = dx < 0 ? 1 : -1;
-            const next = list[list.indexOf(tapped) + step];
-            if (next) openSheet(next, step);
-        }, { passive: true });
+        for (const pad of [sheet, big]) {
+            pad.addEventListener('touchstart', e => {
+                touch = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+            }, { passive: true });
+            pad.addEventListener('touchend', e => {
+                if (!touch || !tapped) return;
+                const dx = e.changedTouches[0].clientX - touch.x, dy = e.changedTouches[0].clientY - touch.y;
+                touch = null;
+                if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;   // a tap or a scroll
+                if (pad === big) e.preventDefault();   // a swipe isn't the tap that closes it (no click follows)
+                const list = books(), step = dx < 0 ? 1 : -1;
+                const next = list[list.indexOf(tapped) + step];
+                if (next) openSheet(next, step);
+            }, { passive: pad !== big });
+        }
         document.addEventListener('click', e => {
-            if (!sheet.hidden && !sheet.contains(e.target) && !e.target.closest('.wall .tile')) closeSheet();
+            if (!sheet.hidden && !sheet.contains(e.target) && !big.contains(e.target) && !e.target.closest('.wall .tile')) closeSheet();
         });
         addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
-        twoPane.addEventListener('change', closeSheet);
+        twoPane.addEventListener('change', () => closeSheet());
         new MutationObserver(() => { if (!document.documentElement.classList.contains('reading-mobile')) closeSheet(); })
             .observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     }
