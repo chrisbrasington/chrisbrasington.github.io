@@ -360,8 +360,8 @@ def render_reading(data: dict) -> str:
         '    ' + EXPAND,
         '    ' + SECRET,
         '    <div class="plate plate--reading">',
-        '        ' + head,
         '        <div class="wall">',
+        '            ' + head,   # first in the wall, so it scrolls away with the covers
         *['    ' + l for l in tiles],
         '        </div>',
         '        <div class="wall-card" hidden aria-hidden="true"></div>',

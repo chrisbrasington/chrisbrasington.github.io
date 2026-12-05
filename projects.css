@@ -150,7 +150,7 @@ a.gallery__item { cursor: zoom-in; }
 .wall-friend { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: clamp(1.125rem, 1.35vw, 1.5rem); font-weight: 550; opacity: .92; }
 .wall-friend a { font-weight: 750; text-underline-offset: 4px; }
 .wall-friend__icon { width: 1.4em; height: 1.4em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.wall-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 32px; margin-bottom: 10px; }
+.wall-head { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 32px; }   /* the wall's first row: scrolls with the covers */
 .reading.is-active .wall-head { animation: tile-in .5s var(--ease) backwards; }
 /* cover size slider: desktop only (phones pick their columns in CSS) */
 .wall-zoom { display: none; align-items: center; gap: 8px; color: var(--pi); opacity: .7; transition: opacity .2s; }
@@ -458,8 +458,7 @@ img.lightbox__img[style*="--w"] {
     /* the wall's scroll box reaches the pane's edges so a fan spreading past the outer columns isn't cut off
        (site.js measures the width inside this padding) */
     .reading .wall { margin-inline: calc(-1 * var(--pad)) calc(10px - var(--pad)); padding-inline: var(--pad);
-        margin-top: -40px; padding-top: 64px; }   /* and 40px up behind the StoryGraph line, so the top row can lift and fan */
-    .reading .wall-head { position: relative; z-index: 2; }   /* stays clickable over the wall's top padding */
+        margin-top: -40px; padding-top: 40px; }   /* and 40px up into the plate's padding, so the top of the wall has room */
     .reading.is-active .plate { display: flex; }
     .reading-wide .reading .plate { padding-top: 22px; }
 

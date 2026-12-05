@@ -656,7 +656,9 @@
     };
     const fitWall = wall => {
         const pad = getComputedStyle(wall);
-        const W = wall.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight), H = wall.clientHeight;
+        const head = wall.querySelector('.wall-head');   // the StoryGraph line + slider: the wall's first row
+        const W = wall.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight),
+              H = wall.clientHeight - parseFloat(pad.paddingTop) - parseFloat(pad.paddingBottom) - (head ? head.offsetHeight : 0);
         if (!W || !wall.clientWidth) return;
         if (!twoPane.matches) {   // phones: CSS picks the columns; only fold a series that would start in the last one
             const tracks = getComputedStyle(wall).gridTemplateColumns.split(' ');

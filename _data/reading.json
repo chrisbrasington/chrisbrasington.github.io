@@ -267,9 +267,11 @@
       "series": "Discworld",
       "count": "7/47",
       "keys": [
+        "guards-guards-terry-pratchett",
+        "the-colour-of-magic-terry-pratchett",
         "the-light-fantastic-terry-pratchett",
-        "reaper-man-terry-pratchett",
         "mort-terry-pratchett",
+        "reaper-man-terry-pratchett",
         "sourcery-terry-pratchett",
         "equal-rites-terry-pratchett"
       ],
@@ -283,23 +285,35 @@
       "when": "Finished May 4, 2026",
       "desc": "Terry Pratchett's profoundly irreverent, bestselling novels have garnered him a revered position in the halls of parody next to the likes of Mark Twain, Kurt Vonnegut, Douglas Adams, and Carl Hiaasen. In Equal Rites, a dying wizard tries to pass on his powers to an eighth son of an eighth son, who is just at that moment being born. The fact that the son is actually a daughter is discovered just a little too late.",
       "books": {
+        "guards-guards-terry-pratchett": {
+          "book": "Guards! Guards!",
+          "author": "Terry Pratchett",
+          "when": "Finished January 1, 2012",
+          "desc": "The eighth Discworld novel — After this, dragons will never be the same again! This is where the dragons went. They lie . . . not dead, not asleep, but . . . dormant. And although the space they occupy isn’t like normal space, nevertheless they are packed in tightly. They could put you in mind of a can of sardines, if you thought sardines were huge and scaly. And presumably, somewhere, there’s a key . . ."
+        },
+        "the-colour-of-magic-terry-pratchett": {
+          "book": "The Colour of Magic",
+          "author": "Terry Pratchett",
+          "when": "Finished August 4, 2015",
+          "desc": "Twoflower was a tourist, the first ever seen on the Discworld. Tourist, Rincewind decided, meant idiot.Somewhere on the frontier between thought and reality exists the Discworld, a parallel time and place which might sound and smell very much like our own, but which looks completely different. It plays by different rules. Certainly it refuses to succumb to the quaint notion that universes are ruled by pure logic and…"
+        },
         "the-light-fantastic-terry-pratchett": {
           "book": "The Light Fantastic",
           "author": "Terry Pratchett",
           "when": "Finished November 30, 2015",
           "desc": "Terry Pratchett's profoundly irreverent novels are consistent number one bestsellers in England, where they have garnered him a revered position in the halls of parody next to Mark Twain, Kurt Vonnegut, Douglas Adams, and Carl Hiaasen. In The Light Fantastic only one individual can save the world from a disastrous collision. Unfortunately, the hero happens to be the singularly inept wizard Rincewind, who was last…"
         },
-        "reaper-man-terry-pratchett": {
-          "book": "Reaper Man",
-          "author": "Terry Pratchett",
-          "when": "Finished July 16, 2016",
-          "desc": "When the Grim Reaper begins to ponder the existential, his Discworld bosses send him off with best wishes and a well-earned gold watch. Death is now having the time of his life, but like every cutback in public service, Death's demise soon leads to chaos and unrest. The 11th novel of Pratchett's Discworld series. (August)"
-        },
         "mort-terry-pratchett": {
           "book": "Mort",
           "author": "Terry Pratchett",
-          "when": "Finished November 2, 2016",
+          "when": "Finished July 16, 2016",
           "desc": "New York Times bestselling author Terry Pratchett makes Death a central character in Mort, his fourth sojourn to Discworld, the fantasy cosmos where even the angel of darkness needs some assistance. Death comes to everyone eventually on Discworld. And now he's come to Mort with an offer the young man can't refuse. (No, literally, can't refuse since being dead isn't exactly compulsory.) Actually, it's a pretty good…"
+        },
+        "reaper-man-terry-pratchett": {
+          "book": "Reaper Man",
+          "author": "Terry Pratchett",
+          "when": "Finished November 2, 2016",
+          "desc": "When the Grim Reaper begins to ponder the existential, his Discworld bosses send him off with best wishes and a well-earned gold watch. Death is now having the time of his life, but like every cutback in public service, Death's demise soon leads to chaos and unrest. The 11th novel of Pratchett's Discworld series. (August)"
         },
         "sourcery-terry-pratchett": {
           "book": "Sourcery",

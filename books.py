@@ -67,7 +67,7 @@ SKIP_TRACKS = {'psychology'}     # reading-plan tracks that are reading lists, n
 COVER_WIDTHS = (200, 400)
 STACK_MAX = 10                   # covers drawn in a stack before "+N"
 WALL_STACK = 5                   # a series tile on the portfolio's reading wall fans at least this many covers
-WALL_FAN_MAX = 10                # ...and at most this many (all reads since SINCE, latest kept)
+WALL_FAN_MAX = 10                # ...and at most this many (every read in the series, latest kept)
 FAN_ALL = False                  # fan every book in the series instead (all read, current, all upcoming dimmed)
 STORYGRAPH_USER = 'yoetrian'
 STORYGRAPH_URL = f'https://app.thestorygraph.com/profile/{STORYGRAPH_USER}'
@@ -741,11 +741,9 @@ def summary(now, done, per_year) -> dict:
             wall.append({'id': f'b-{b.key}', 'title': b.title, 'keys': [b.key], 'reading': e.reading, 'year': year,
                          **about(b)})
         else:
-            # every book of the series read since SINCE, the latest (or the one being read) on top.
-            # Fewer than WALL_STACK: earlier reads fill in behind, then what's next (drawn dimmed).
-            fan = [b for b in e.done + e.current[:1] if b.cover_url and (b.in_window or b in e.current)]
-            older = [b for b in e.done if b.cover_url and b not in fan]
-            fan = older[max(0, len(older) - (WALL_STACK - len(fan))):] + fan if len(fan) < WALL_STACK else fan
+            # every book of the series you've read, whenever (SINCE only decides which series show up),
+            # the latest (or the one being read) on top; past WALL_FAN_MAX the oldest drop off
+            fan = [b for b in e.done + e.current[:1] if b.cover_url]
             read = [b.key for b in fan[-WALL_FAN_MAX:]]
             # always show at least the next book (one past the latest read); short fans fill to WALL_STACK
             ahead = [b.key for b in e.ahead if b.cover_url][:max(1, min(3, WALL_STACK - len(read)))]
