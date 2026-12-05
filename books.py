@@ -605,7 +605,6 @@ class Page:
 <header class="top">
 <a class="home" href="../"><img src="../assets/avatar.webp" width="40" height="40" alt="">Christopher Brasington</a>
 <h1>{title}</h1>
-<p class="lede">Books since {SINCE.year}, newest first. A series shows up once, where I last finished a book in it.</p>
 <p class="friend"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19.5V5.2c2.6-1.3 5.8-1.3 9 .9 3.2-2.2 6.4-2.2 9-.9v14.3c-2.6-1.2-5.8-1.2-9 .9-3.2-2.1-6.4-2.1-9-.9z"/><path d="M12 6.1v14.3"/><path d="M5.5 15l2.2-2.6 2 1.4 2.3-3.3"/></svg>Friend me on StoryGraph <a href="{STORYGRAPH_URL}" target="_blank" rel="noopener noreferrer">@{STORYGRAPH_USER}</a></p>
 </header>
 <main>
