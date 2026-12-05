@@ -450,9 +450,11 @@ img.lightbox__img[style*="--w"] {
         display: grid; place-items: center; position: fixed; z-index: 6; left: var(--split); top: calc(var(--top) + (100vh - var(--top)) / 2);
         width: 26px; height: 84px; translate: -50% -50%; padding: 0; border: 1px solid rgb(255 255 255 / 30%); border-radius: 99px;
         background: var(--c); color: var(--pi); cursor: pointer; box-shadow: 0 6px 18px rgb(0 0 0 / 30%);
-        transition: background-color .2s, border-color .2s, width .2s var(--ease);
+        transition: background-color .2s, border-color .2s, width .2s var(--ease), translate .4s var(--ease), border-radius .4s var(--ease);
     }
-    .reading-wide .reading.is-active .wall-expand { display: none; }   /* expanded: clicking the pin collapses */
+    /* expanded: the handle rides the slide to the left edge and turns into a collapse arrow */
+    .reading-wide .reading.is-active .wall-expand { translate: 0 -50%; border-left: 0; border-radius: 0 99px 99px 0; }
+    .reading-wide .wall-expand svg { transform: rotate(180deg); }
     .wall-expand:hover { width: 32px; border-color: rgb(255 255 255 / 65%); }
     .wall-expand svg { width: 14px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
         transition: transform .45s var(--ease); }

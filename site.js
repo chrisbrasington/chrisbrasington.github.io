@@ -8,8 +8,8 @@
     const reading = document.querySelector('.reading');
     const projects = [...(reading ? [reading] : []), ...document.querySelectorAll('.project')];
     const HOME = reading ? 1 : 0;   // the default selection
-    // Wide reading mode (experimental): the Expand handle on the seam folds the sidebar into a header bar
-    // (name + pin) and gives the wall the full width. Once expanded, only clicking the pin collapses it;
+    // Wide reading mode: clicking the pin (or Enter on it), or the Expand handle on the seam, folds the sidebar into a header bar
+    // (name + pin) and gives the wall the full width. Clicking the pin again collapses it;
     // hovering, arrow keys and Escape don't.
     let wide = false;
     let morphWall = null;   // set up next to fitWall: keeps the covers steady while the sidebar folds
@@ -247,14 +247,13 @@
                 return;
             }
             if (row.href && twoPane.matches) e.preventDefault();
-            // Enter on the pin (a click with no pointer, detail 0) expands or collapses the wall; a mouse click only selects
-            if (projects[i] === reading && twoPane.matches && e.detail === 0) {
+            // the pin: a click (or Enter) expands or collapses the wall
+            if (projects[i] === reading && twoPane.matches) {
                 if (i !== active) select(i);
                 setWide(!wide);
                 return;
             }
             if (i !== active) select(i);
-            else if (projects[i] === reading && wide) setWide(false);   // expanded: clicking the pin is the only way back
         });
         projects[i].addEventListener('focusin', () => i !== active && select(i));
     });
@@ -262,7 +261,7 @@
     if (reading) {
         // leaving the phone layout drops its reading view (it would hide the project list on the desktop)
         twoPane.addEventListener('change', () => document.documentElement.classList.remove('reading-mobile'));
-        reading.querySelector('.wall-expand')?.addEventListener('click', () => setWide(true));
+        reading.querySelector('.wall-expand')?.addEventListener('click', () => setWide(!wide));   // « expands, » collapses
     }
     const wrap = i => (i + rows.length) % rows.length;  // the list loops: past the last row is the first
 
@@ -371,7 +370,7 @@
             return;
         }
         if (reading && moveInWall(e, { left, right, updown })) return;
-        if (wide) { if (updown) e.preventDefault(); return; }   // expanded: stay with the wall (only a pin click collapses)
+        if (wide) { if (updown) e.preventDefault(); return; }   // expanded: stay with the wall (the pin collapses it)
         const onRow = rows.includes(document.activeElement);
         // Right opens the selected project's first image or card enlarged
         if (e.key === 'Enter' && onRow && openLink(projects[active].querySelector('.plate > .links a[href]'))) return;
