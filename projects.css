@@ -226,7 +226,7 @@ a.gallery__item { cursor: zoom-in; }
     box-shadow: 4px 0 14px rgb(0 0 0 / 35%); transition: transform .35s var(--ease); }
 /* spread scales down with the number of covers, so a 47-book fan doesn't fly apart, and up with the cover size
    (--fan, set by site.js: zoomed in, the covers have room to open further) */
-.tile--series:is(:hover, :focus) .tile__fan > :is(img, .tile__light) { transform: translateX(calc((var(--j) - (var(--n) - 1) / 2) * min(8px, 60px / var(--n)) * var(--fan, 1)))
+.tile--series:is(:hover, :focus, .is-fanned) .tile__fan > :is(img, .tile__light) { transform: translateX(calc((var(--j) - (var(--n) - 1) / 2) * min(8px, 60px / var(--n)) * var(--fan, 1)))
     rotate(calc((var(--j) - (var(--n) - 1) / 2) * min(3deg, 24deg / var(--n)))) var(--tilt); }
 .tile--series:hover .tile__fan img:not(.is-ahead):nth-last-child(1 of :not(.is-ahead)),
 .tile--series:hover .tile__fan > .tile__light.is-top { transform: translateY(-4px) scale(1.04) var(--tilt); }

@@ -924,6 +924,7 @@
         const closeSheet = () => {
             sheet.hidden = true;
             tapped?.classList.remove('is-tapped');
+            tapped?.closest('.tile')?.classList.remove('is-fanned');
             tapped = null;
         };
         const el = (tag, cls, text) => text ? Object.assign(document.createElement(tag), { className: 'wall-sheet__' + cls, textContent: text }) : null;
@@ -940,6 +941,10 @@
             closeSheet();
             tapped = cover;
             cover.classList.add('is-tapped');
+            // like the arrow keys on desktop: the series being looked at fans out, the one left behind folds up
+            // (a tap focuses the tile, which fans it too; drop that focus when a swipe moves on)
+            if (document.activeElement?.closest?.('.tile') && !tile.contains(document.activeElement)) document.activeElement.blur();
+            if (cover !== tile) tile.classList.add('is-fanned');
             const d = { ...tile.dataset, ...(cover === tile ? {} : cover.dataset) };
             const more = Object.assign(document.createElement('a'), { className: 'wall-sheet__more', href: tile.href, textContent: 'More' });
             more.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5"/></svg>');
