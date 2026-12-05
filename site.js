@@ -920,7 +920,7 @@
         sheet.setAttribute('role', 'dialog');
         sheet.setAttribute('aria-label', 'Book details');
         document.body.append(sheet);
-        let tapped = null;
+        let tapped = null;   // the tapped cover: a single tile, or one cover inside a series fan
         const closeSheet = () => {
             sheet.hidden = true;
             tapped?.classList.remove('is-tapped');
@@ -932,11 +932,17 @@
             const tile = e.target.closest('.tile');
             if (!tile) return;
             e.preventDefault();
-            if (tile === tapped) { closeSheet(); return; }
+            // in a fan, the cover under the finger (whatever is drawn on top there); a tap on the label or the
+            // gaps means the fan's top cover
+            const fan = tile.querySelector('.tile__fan');
+            const cover = !fan ? tile
+                : e.target.matches('.tile__fan > img') ? e.target
+                : [...fan.querySelectorAll('img:not(.is-ahead)')].pop() || fan.querySelector('img');
+            if (cover === tapped) { closeSheet(); return; }
             closeSheet();
-            tapped = tile;
-            tile.classList.add('is-tapped');
-            const d = tile.dataset;
+            tapped = cover;
+            cover.classList.add('is-tapped');
+            const d = { ...tile.dataset, ...(cover === tile ? {} : cover.dataset) };
             const more = Object.assign(document.createElement('a'), { className: 'wall-sheet__more', href: tile.href, textContent: 'More' });
             more.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5"/></svg>');
             const close = Object.assign(document.createElement('button'), { className: 'wall-sheet__close', type: 'button', textContent: '×' });
