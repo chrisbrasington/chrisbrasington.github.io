@@ -126,6 +126,18 @@ a.gallery__item { cursor: zoom-in; }
 .reading__pin { position: absolute; right: 0; top: calc(100% + 44px + 10px - 17px); }
 .reading-mobile .reading { margin-top: 18px; display: flex; flex-direction: column; align-items: flex-end; }   /* pin stays on the right */
 .reading-mobile .reading .plate { align-self: stretch; }
+/* back to portfolio: the pin's pale twin on the same row, left of it (no new row), centred on the pin's line */
+.reading-mobile .reading { flex-flow: row wrap; justify-content: space-between; align-items: center; }
+.reading-mobile .reading__pin { order: 2; }
+.reading-mobile .reading .wall-back { order: 1; display: inline-flex; align-items: center; gap: 6px; height: 36px;
+    padding: 0 14px 0 10px; border: 0; border-radius: 99px; background: color-mix(in srgb, var(--pc) 9%, var(--paper)); color: var(--ink);
+    font: inherit; cursor: pointer; animation: tile-in .5s .1s var(--ease) backwards; }
+.reading-mobile .wall-back__arrow { order: -1; width: 22px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.reading-mobile .wall-back__note { white-space: nowrap; font-size: .8125rem; font-weight: 560; font-stretch: 88%; font-style: italic; }
+/* on the wall, the pin and its aside step aside: back to portfolio is the only way out shown */
+.reading-mobile .reading__pin, .reading-mobile .reading__secret { display: none !important; }
+.reading-mobile .reading .plate { order: 3; }
+.reading-mobile .reading .plate { flex-basis: calc(100% + 2 * var(--edge)); }   /* full bleed: its negative margins don't widen a flex item */
 .reading-mobile .reading__pin { position: relative; right: auto; top: auto; }
 .reading-mobile main.projects { display: none; }
 .reading-mobile .reading__pin { padding: 6px 12px 6px 10px; border-radius: 99px; background: var(--pc); color: #fff; }
@@ -186,6 +198,12 @@ a.gallery__item { cursor: zoom-in; }
 @media (min-width: 960px) and (hover: hover) { .wall-sheet, .wall-big { display: none !important; } }
 /* phones: covers fanned past the screen edge are clipped, not a reason to let the page pan sideways */
 @media not ((min-width: 960px) and (hover: hover)) { html, body { overflow-x: clip; } }
+/* phones, project list: "what I'm reading" sits above the arrow and book, so the pin is no wider than those two
+   and stays clear of the "Professional Projects" heading on its line */
+@media not ((min-width: 960px) and (hover: hover)) {
+    html:not(.reading-mobile) .reading__note > span { position: absolute; right: 0; bottom: 100%; margin-bottom: 1px;
+        transform: rotate(-4deg); transform-origin: right bottom; }
+}
 
 /* the wall: every entry since books.py's SINCE, newest first; site.js sets --cols so it fills the pane */
 .reading { --pi: #fff; }
