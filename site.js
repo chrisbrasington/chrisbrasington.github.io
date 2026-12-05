@@ -583,8 +583,9 @@
         });
     }
     const fitWall = wall => {
-        const W = wall.clientWidth, H = wall.clientHeight;
-        if (!W) return;
+        const pad = getComputedStyle(wall);
+        const W = wall.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight), H = wall.clientHeight;
+        if (!W || !wall.clientWidth) return;
         if (!twoPane.matches) {   // phones: CSS picks the columns; only fold a series that would start in the last one
             const cols = getComputedStyle(wall).gridTemplateColumns.split(' ').length;
             let at = 0;
@@ -619,6 +620,8 @@
         wall.style.setProperty('--row-gap', rowGap + 'px');
         wall.style.setProperty('--cols', cols);
         wall.style.setProperty('--gap', gap + 'px');
+        // bigger covers fan out further on hover (1 at the default size)
+        wall.style.setProperty('--fan', Math.max(1, ((W - gap * (cols - 1)) / cols / MIN_COVER) ** 1.5).toFixed(2));
     };
     // Expand / collapse: refitting on every frame of the sidebar's slide made the covers jump between column
     // counts, and waiting for the slide to end left a gap. Instead the final layout is measured up front

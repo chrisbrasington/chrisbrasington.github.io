@@ -191,8 +191,9 @@ a.gallery__item { cursor: zoom-in; }
     position: absolute; top: 0; width: var(--w); height: 100%; object-fit: cover; border-radius: 4px;
     left: calc(var(--j) * (100% - var(--w)) / max(var(--n) - 1, 1));
     box-shadow: 4px 0 14px rgb(0 0 0 / 35%); transition: transform .35s var(--ease); }
-/* spread scales down with the number of covers, so a 47-book fan doesn't fly apart */
-.tile--series:is(:hover, :focus) .tile__fan img { transform: translateX(calc((var(--j) - (var(--n) - 1) / 2) * min(8px, 60px / var(--n))))
+/* spread scales down with the number of covers, so a 47-book fan doesn't fly apart, and up with the cover size
+   (--fan, set by site.js: zoomed in, the covers have room to open further) */
+.tile--series:is(:hover, :focus) .tile__fan img { transform: translateX(calc((var(--j) - (var(--n) - 1) / 2) * min(8px, 60px / var(--n)) * var(--fan, 1)))
     rotate(calc((var(--j) - (var(--n) - 1) / 2) * min(3deg, 24deg / var(--n)))); }
 .tile--series:hover .tile__fan img:not(.is-ahead):nth-last-child(1 of :not(.is-ahead)) { transform: translateY(-4px) scale(1.04); }
 .tile__fan { isolation: isolate; }
@@ -448,6 +449,11 @@ img.lightbox__img[style*="--w"] {
     .reading-wide .reading::after { right: calc(-1 * var(--bend));
         -webkit-mask: radial-gradient(circle at 100% 0, #0000 calc(var(--bend) - .5px), #000 var(--bend)); mask: radial-gradient(circle at 100% 0, #0000 calc(var(--bend) - .5px), #000 var(--bend)); }
     .reading .plate { display: none; padding: var(--pad) calc(var(--pad) - 10px) 0 var(--pad); }
+    /* the wall's scroll box reaches the pane's edges so a fan spreading past the outer columns isn't cut off
+       (site.js measures the width inside this padding) */
+    .reading .wall { margin-inline: calc(-1 * var(--pad)) calc(10px - var(--pad)); padding-inline: var(--pad);
+        margin-top: -40px; padding-top: 64px; }   /* and 40px up behind the StoryGraph line, so the top row can lift and fan */
+    .reading .wall-head { position: relative; z-index: 2; }   /* stays clickable over the wall's top padding */
     .reading.is-active .plate { display: flex; }
     .reading-wide .reading .plate { padding-top: 22px; }
 
