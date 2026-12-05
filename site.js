@@ -943,11 +943,15 @@
             if (!img) return false;
             bigImg.removeAttribute('srcset');
             bigImg.src = img.currentSrc || img.src;   // already loaded: shows at once, the sharper one swaps in
-            bigImg.width = img.width; bigImg.height = img.height;
-            bigImg.style.aspectRatio = `${img.getAttribute('width')} / ${img.getAttribute('height')}`;
-            bigImg.sizes = `${Math.round(Math.min(innerWidth * .86, innerHeight * .5))}px`;
+            // fit the space between the top of the screen and the sheet, keeping the cover's shape
+            const bottom = sheet.offsetHeight + parseFloat(getComputedStyle(sheet).bottom);
+            big.style.bottom = `${bottom}px`;
+            const w = +img.getAttribute('width') || 2, h = +img.getAttribute('height') || 3;
+            const k = Math.min((innerWidth - 32) / w, (innerHeight - bottom - 32) / h);
+            bigImg.style.width = `${Math.round(w * k)}px`;
+            bigImg.style.height = `${Math.round(h * k)}px`;
+            bigImg.sizes = bigImg.style.width;
             bigImg.srcset = img.srcset;
-            big.style.bottom = `${sheet.offsetHeight + parseFloat(getComputedStyle(sheet).bottom)}px`;
             big.hidden = false;
             big.classList.remove('is-on', 'is-next', 'is-prev');
             void big.offsetWidth;
