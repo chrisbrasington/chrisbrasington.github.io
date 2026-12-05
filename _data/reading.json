@@ -2,7 +2,13 @@
   "url": "/reading/",
   "years": {
     "2026": 25,
-    "2025": 36
+    "2025": 35,
+    "2024": 7,
+    "2023": 6,
+    "2022": 1,
+    "2021": 3,
+    "2020": 1,
+    "2018": 1
   },
   "storygraph": {
     "user": "yoetrian",
@@ -34,7 +40,9 @@
         "cibola-burn-james-s-a-corey",
         "nemesis-games-james-s-a-corey"
       ],
-      "ahead": [],
+      "ahead": [
+        "babylon-s-ashes-james-s-a-corey"
+      ],
       "reading": true,
       "year": 2026,
       "book": "Nemesis Games",
@@ -92,7 +100,9 @@
         "the-return-of-the-king-the-lord-of-the-rings-book-3-j-r-r-tolkien",
         "the-silmarillion-1977"
       ],
-      "ahead": [],
+      "ahead": [
+        "the-children-of-h-rin-j-r-r-tolkien"
+      ],
       "reading": false,
       "year": 2026,
       "book": "The Silmarillion",
@@ -125,7 +135,9 @@
         "sourcery-terry-pratchett",
         "equal-rites-terry-pratchett"
       ],
-      "ahead": [],
+      "ahead": [
+        "men-at-arms-terry-pratchett"
+      ],
       "reading": false,
       "year": 2026,
       "book": "Equal Rites",
@@ -355,19 +367,6 @@
       "desc": ""
     },
     {
-      "id": "b-paradise-rot-2018",
-      "title": "Paradise Rot",
-      "keys": [
-        "paradise-rot-2018"
-      ],
-      "reading": false,
-      "year": 2025,
-      "book": "Paradise Rot",
-      "author": "Jenny Hval",
-      "when": "Finished August 30, 2025",
-      "desc": ""
-    },
-    {
       "id": "b-from-strength-to-strength-2022",
       "title": "From Strength to Strength",
       "keys": [
@@ -459,13 +458,18 @@
       "series": "Spice And Wolf",
       "count": "8/22",
       "keys": [
+        "spice-and-wolf-vol-1-light-novel-isuna-hasekura",
+        "spice-and-wolf-vol-2-light-novel-isuna-hasekura",
+        "spice-and-wolf-vol-3-light-novel-isuna-hasekura",
         "spice-and-wolf-vol-4-light-novel-isuna-hasekura",
         "spice-and-wolf-vol-5-light-novel-isuna-hasekura",
         "spice-and-wolf-vol-6-light-novel-isuna-hasekura",
         "spice-and-wolf-vol-7-light-novel-isuna-hasekura",
         "spice-and-wolf-vol-8-light-novel-isuna-hasekura"
       ],
-      "ahead": [],
+      "ahead": [
+        "spice-and-wolf-vol-9-light-novel-isuna-hasekura"
+      ],
       "reading": false,
       "year": 2025,
       "book": "Spice and Wolf, Vol. 8 (light novel)",
@@ -615,6 +619,191 @@
       "author": "Nicholas Carr",
       "when": "Finished January 11, 2025",
       "desc": "Finalist for the 2011 Pulitzer Prize in General Nonfiction: “Nicholas Carr has written a Silent Spring for the literary mind.”—Michael Agger, Slate “Is Google making us stupid?” When Nicholas Carr posed that question, in a celebrated Atlantic Monthly cover story, he tapped into a well of anxiety about how the Internet is changing us. He also crystallized one of the most important debates of our time: As we enjoy the…"
+    },
+    {
+      "id": "b-how-to-adhd-jessica-mccabe",
+      "title": "How to ADHD",
+      "keys": [
+        "how-to-adhd-jessica-mccabe"
+      ],
+      "reading": false,
+      "year": 2024,
+      "book": "How to ADHD",
+      "author": "Jessica McCabe",
+      "when": "Finished November 23, 2024",
+      "desc": "In this honest, friendly, and shame-free guide, the creator of the award-winning YouTube channel How to ADHD shares the hard-won insights and practical strategies that have helped her survive, even thrive, in a world not built for her brain. “The world of ADHD has been waiting for this book with bated breath for many years. If there’s a fairy godmother of our lot, it’s Jessica McCabe.”—Edward Hallowell, MD, coauthor…"
+    },
+    {
+      "id": "b-chaos-head-2008",
+      "title": "Chaos;Head",
+      "keys": [
+        "chaos-head-2008"
+      ],
+      "reading": false,
+      "year": 2024,
+      "book": "Chaos;Head",
+      "author": "5pb/Nitroplus",
+      "when": "Finished August 10, 2024",
+      "desc": ""
+    },
+    {
+      "id": "b-the-hitchhiker-s-guide-to-the-galaxy-douglas-adams",
+      "title": "The Hitchhiker's Guide to the Galaxy",
+      "keys": [
+        "the-hitchhiker-s-guide-to-the-galaxy-douglas-adams"
+      ],
+      "reading": false,
+      "year": 2024,
+      "book": "The Hitchhiker's Guide to the Galaxy",
+      "author": "Douglas Adams",
+      "when": "Finished January 9, 2024",
+      "desc": "'One of the greatest achievements in comedy. A work of staggering genius' - David Walliams An international phenomenon and pop-culture classic, The Hitchhiker's Guide to the Galaxy has been a radio show, TV series, novel, stage play, comic book and film. Following the galactic (mis)adventures of Arthur Dent, Hitchhiker’s in its various incarnations has captured the imaginations of curious minds around the world . …"
+    },
+    {
+      "id": "b-building-a-second-brain-tiago-forte",
+      "title": "Building a Second Brain",
+      "keys": [
+        "building-a-second-brain-tiago-forte"
+      ],
+      "reading": false,
+      "year": 2024,
+      "book": "Building a Second Brain",
+      "author": "Tiago Forte",
+      "when": "Finished January 3, 2024",
+      "desc": "“One of my favorite books of the year. It completely reshaped how I think about information and how and why I take notes.” —Daniel Pink, bestselling author of Drive A revolutionary approach to enhancing productivity, creating flow, and vastly increasing your ability to capture, remember, and benefit from the unprecedented amount of information all around us. For the first time in history, we have instantaneous…"
+    },
+    {
+      "id": "b-four-thousand-weeks-oliver-burkeman",
+      "title": "Four Thousand Weeks",
+      "keys": [
+        "four-thousand-weeks-oliver-burkeman"
+      ],
+      "reading": false,
+      "year": 2023,
+      "book": "Four Thousand Weeks",
+      "author": "Oliver Burkeman",
+      "when": "Finished December 15, 2023",
+      "desc": "AN INSTANT NEW YORK TIMES BESTSELLER &quot;Provocative and appealing . . . well worth your extremely limited time.&quot; —Barbara Spindel, The Wall Street Journal The average human lifespan is absurdly, insultingly brief. Assuming you live to be eighty, you have just over four thousand weeks. Nobody needs telling there isn’t enough time. We’re obsessed with our lengthening to-do lists, our overfilled inboxes…"
+    },
+    {
+      "id": "s-s-a-barnes",
+      "title": "S.A. Barnes: Dead Silence",
+      "series": "S.A. Barnes",
+      "count": "1/3",
+      "keys": [
+        "dead-silence"
+      ],
+      "ahead": [
+        "ghost-station-sa-barnes",
+        "cold-eternity-sa-barnes"
+      ],
+      "reading": false,
+      "year": 2023,
+      "book": "Dead Silence",
+      "author": "S.A. Barnes",
+      "when": "Finished December 5, 2023",
+      "desc": "A Best Book of 2022 by the New York Public Library • One of the Best SFF Books of 2022 (Gizmodo) • One of the Best SF Mysteries of 2022 (CrimeReads) • A GoodReads Choice Award finalist for Best Science Fiction! Titanic meets Event Horizon in this SF horror novel in which a woman and her crew board a decades-lost luxury cruiser and find the wreckage of a nightmare that hasn't yet ended. Claire Kovalik is days away…"
+    },
+    {
+      "id": "s-andy-weir",
+      "title": "Andy Weir: Project Hail Mary",
+      "series": "Andy Weir",
+      "count": "2/3",
+      "keys": [
+        "the-martian-andy-weir",
+        "project-hail-mary-andy-weir"
+      ],
+      "ahead": [
+        "artemis-andy-weir"
+      ],
+      "reading": false,
+      "year": 2023,
+      "book": "Project Hail Mary",
+      "author": "Andy Weir",
+      "when": "Finished April 12, 2023",
+      "desc": "#1 NEW YORK TIMES BESTSELLER • From the author of The Martian, a lone astronaut must save the earth from disaster in this “propulsive” (Entertainment Weekly), cinematic thriller full of suspense, humor, and fascinating science—in development as a major motion picture starring Ryan Gosling. HUGO AWARD FINALIST • ONE OF THE YEAR’S BEST BOOKS: Bill Gates, GatesNotes, New York Public Library, Parade, Newsweek, Polygon…"
+    },
+    {
+      "id": "s-an-elderly-lady",
+      "title": "An Elderly Lady: An Elderly Lady Must Not Be Crossed",
+      "series": "An Elderly Lady",
+      "count": "2/2",
+      "keys": [
+        "an-elderly-lady-is-up-to-no-good-helene-tursten",
+        "an-elderly-lady-must-not-be-crossed-helene-tursten"
+      ],
+      "ahead": [],
+      "reading": false,
+      "year": 2023,
+      "book": "An Elderly Lady Must Not Be Crossed",
+      "author": "Helene Tursten",
+      "when": "Finished January 23, 2023",
+      "desc": "Don’t let her age fool you. Maud may be nearly ninety, but if you cross her, this elderly lady is more sinister than sweet. Just when things have finally cooled down for 88-year-old Maud after the disturbing discovery of a dead body in her apartment in Gothenburg, a couple of detectives return to her doorstep. Though Maud dodges their questions with the skill of an Olympic gymnast a fifth of her age, she wonders if…"
+    },
+    {
+      "id": "b-effortless-greg-mckeown",
+      "title": "Effortless",
+      "keys": [
+        "effortless-greg-mckeown"
+      ],
+      "reading": false,
+      "year": 2022,
+      "book": "Effortless",
+      "author": "Greg McKeown",
+      "when": "Finished April 12, 2022",
+      "desc": "NEW YORK TIMES BESTSELLER • A Times (UK) Best Book of the Year • From the author of the million-copy-selling Essentialism comes an empowering guide to achieving your goals. It all starts with a simple principle: Not everything has to be so hard. “In a world beset by burnout, Greg McKeown’s work is essential.”—Daniel H. Pink, author of When, Drive, and To Sell Is Human “At a time when fear, uncertainty, and our…"
+    },
+    {
+      "id": "b-the-twisted-ones-t-kingfisher",
+      "title": "The Twisted Ones",
+      "keys": [
+        "the-twisted-ones-t-kingfisher"
+      ],
+      "reading": false,
+      "year": 2021,
+      "book": "The Twisted Ones",
+      "author": "T. Kingfisher",
+      "when": "Finished April 25, 2021",
+      "desc": "When a young woman clears out her deceased grandmother’s home in rural North Carolina, she finds long-hidden secrets about a strange colony of beings in the woods in this chilling novel that reads like The Blair Witch Project meets The Andy Griffith Show. When Mouse’s dad asks her to clean out her dead grandmother's house, she says yes. After all, how bad could it be? Answer: pretty bad. Grandma was a hoarder, and…"
+    },
+    {
+      "id": "b-the-hollow-places-t-kingfisher",
+      "title": "The Hollow Places",
+      "keys": [
+        "the-hollow-places-t-kingfisher"
+      ],
+      "reading": false,
+      "year": 2021,
+      "book": "The Hollow Places",
+      "author": "T. Kingfisher",
+      "when": "Finished March 18, 2021",
+      "desc": "A young woman discovers a strange portal in her uncle’s house, leading to madness and terror in this gripping new novel from the author of the “innovative, unexpected, and absolutely chilling” (Mira Grant, Nebula Award–winning author) The Twisted Ones. Pray they are hungry. Kara finds the words in the mysterious bunker that she’s discovered behind a hole in the wall of her uncle’s house. Freshly divorced and living…"
+    },
+    {
+      "id": "b-lovecraft-country-matt-ruff",
+      "title": "Lovecraft Country",
+      "keys": [
+        "lovecraft-country-matt-ruff"
+      ],
+      "reading": false,
+      "year": 2020,
+      "book": "Lovecraft Country",
+      "author": "Matt Ruff",
+      "when": "Finished July 6, 2020",
+      "desc": "Now an HBO® Series from J.J. Abrams (Executive Producer of Westworld), Misha Green (Creator of Underground) and Jordan Peele (Director of Get Out) The critically acclaimed cult novelist makes visceral the terrors of life in Jim Crow America and its lingering effects in this brilliant and wondrous work of the imagination that melds historical fiction, pulp noir, and Lovecraftian horror and fantasy. Chicago, 1954…"
+    },
+    {
+      "id": "b-sphere-michael-crichton",
+      "title": "Sphere",
+      "keys": [
+        "sphere-michael-crichton"
+      ],
+      "reading": false,
+      "year": 2018,
+      "book": "Sphere",
+      "author": "Michael Crichton",
+      "when": "Finished March 20, 2018",
+      "desc": "From the author of Jurassic Park, Timeline, and Congo comes a psychological thriller about a group of scientists who investigate a spaceship discovered on the ocean floor. In the middle of the South Pacific, a thousand feet below the surface, a huge vessel is unearthed. Rushed to the scene is a team of American scientists who descend together into the depths to investigate the astonishing discovery. What they find…"
     }
   ]
 }

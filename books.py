@@ -22,6 +22,7 @@ Only frontmatter fields on an allowlist are used; note bodies are never copied o
 
   python books.py               refresh everything (and rebuild index.html)
   python books.py --dry-run     print what the page would show; write nothing
+  python books.py --since 2025  start at another year (default: SINCE below)
   python books.py --vault PATH  vault location (default ~/obsidian or $OBSIDIAN_VAULT)
   python books.py --force-covers   download and re-encode every cover
   python books.py --no-build    skip rebuilding index.html
@@ -56,13 +57,14 @@ COVER_MANIFEST = COVER_DIR / 'manifest.json'
 
 DEFAULT_VAULT = Path(os.environ.get('OBSIDIAN_VAULT', '~/obsidian')).expanduser()
 PLAN_FILE = 'Views/reading-plan.json'
-SINCE = dt.date(2025, 1, 1)
+SINCE = dt.date(2018, 1, 1)       # default start; override per run with --since YEAR
 SKIP_DIRS = {'journal', '.obsidian', '.git', '.trash', '_inbox', '.vault-scripts', 'Views'}
 SKIP_TRACKS = {'psychology'}     # reading-plan tracks that are reading lists, not series (lowercase names)
 COVER_WIDTHS = (200, 400)
 STACK_MAX = 10                   # covers drawn in a stack before "+N"
 WALL_STACK = 5                   # a series tile on the portfolio's reading wall fans at least this many covers
 WALL_FAN_MAX = 10                # ...and at most this many (all reads since SINCE, latest kept)
+FAN_ALL = False                  # fan every book in the series instead (all read, current, all upcoming dimmed)
 STORYGRAPH_USER = 'yoetrian'
 STORYGRAPH_URL = f'https://app.thestorygraph.com/profile/{STORYGRAPH_USER}'
 USER_AGENT = 'Mozilla/5.0 (X11; Linux x86_64) reading-page-builder'
@@ -570,7 +572,7 @@ class Page:
 
         main = '\n'.join(body)
         title = "What I'm reading"
-        desc = 'Books Christopher Brasington has read since 2025, newest first, with series shown as a whole.'
+        desc = f'Books Christopher Brasington has read since {SINCE.year}, newest first, with series shown as a whole.'
         return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -594,7 +596,7 @@ class Page:
 <header class="top">
 <a class="home" href="../"><img src="../assets/avatar.webp" width="40" height="40" alt="">Christopher Brasington</a>
 <h1>{title}</h1>
-<p class="lede">Books since 2025, newest first. A series shows up once, where I last finished a book in it.</p>
+<p class="lede">Books since {SINCE.year}, newest first. A series shows up once, where I last finished a book in it.</p>
 <p class="friend"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19.5V5.2c2.6-1.3 5.8-1.3 9 .9 3.2-2.2 6.4-2.2 9-.9v14.3c-2.6-1.2-5.8-1.2-9 .9-3.2-2.1-6.4-2.1-9-.9z"/><path d="M12 6.1v14.3"/><path d="M5.5 15l2.2-2.6 2 1.4 2.3-3.3"/></svg>Friend me on StoryGraph <a href="{STORYGRAPH_URL}" target="_blank" rel="noopener noreferrer">@{STORYGRAPH_USER}</a></p>
 </header>
 <main>
@@ -640,7 +642,11 @@ def summary(now, done, per_year) -> dict:
             older = [b for b in e.done if b.cover_url and b not in fan]
             fan = older[max(0, len(older) - (WALL_STACK - len(fan))):] + fan if len(fan) < WALL_STACK else fan
             read = [b.key for b in fan[-WALL_FAN_MAX:]]
-            ahead = [b.key for b in e.ahead if b.cover_url][:max(0, min(3, WALL_STACK - len(read)))]
+            # always show at least the next book (one past the latest read); short fans fill to WALL_STACK
+            ahead = [b.key for b in e.ahead if b.cover_url][:max(1, min(3, WALL_STACK - len(read)))]
+            if FAN_ALL:
+                read = [b.key for b in e.done + e.current if b.cover_url]
+                ahead = [b.key for b in e.ahead if b.cover_url]
             wall.append({'id': series_id(e), 'title': f'{e.name}: {e.current[0].title}', 'series': e.name,
                          'count': f'{e.read_count}/{e.total}', 'keys': read, 'ahead': ahead, 'reading': e.reading,
                          'year': year,
@@ -653,9 +659,29 @@ def summary(now, done, per_year) -> dict:
 def run(vault: Path, dry_run=False, force=False, build=True, log=print) -> int:
     if not vault.is_dir():
         raise BookError(f'vault not found: {vault} (use --vault or $OBSIDIAN_VAULT)')
+    home = Path.home()
+    shown_vault = f'~/{vault.relative_to(home)}' if vault.is_relative_to(home) else str(vault)
+    log(f'Vault {shown_vault}')
     books = load_books(vault, log)
+    hide = sum('hide' in b.tags for b in books)
+    dnf = sum('dnf' in b.tags and 'hide' not in b.tags for b in books)
+    log(f'  {len(books)} book notes ({hide} tagged #hide, {dnf} #dnf: left out)')
     series = load_series(vault, books, log)
+    skipped = ', '.join(sorted(n.title() for n in SKIP_TRACKS))
+    log(f'  {len(series)} series from {PLAN_FILE}' + (f' (not grouped: {skipped})' if skipped else ''))
     now, done, per_year = build_entries(books, series)
+
+    entries = now + done
+    groups = [e for e in entries if isinstance(e, Series)]
+    finished = sum(per_year.values())
+    reading = sum(1 for b in books if b.reading and not b.hidden)
+    log(f'Since {SINCE:%Y}: {finished} finished, {reading} reading -> {len(entries)} entries '
+        f'({len(groups)} series, {len(entries) - len(groups)} single)')
+    log('  ' + ' · '.join(f'{y}: {plural(n, "book")}' for y, n in per_year.items()))
+    for g in groups:
+        recent = sum(1 for b in g.members if b.in_window and b.read)
+        where = 'reading now' if g.reading else f'{MONTHS[g.anchor.month - 1][:3]} {g.anchor.year}'
+        log(f'  {g.name}: {g.read_count}/{g.total}, {recent} since {SINCE:%Y}, filed under {where}')
 
     if dry_run:
         def line(e):
@@ -674,13 +700,22 @@ def run(vault: Path, dry_run=False, force=False, build=True, log=print) -> int:
         return 0
 
     covers = Covers()
-    shown = shown_books(now, done)
-    for b in shown:
-        if b.cover_url and (force or not covers.fresh(b)):
-            covers.fetch(b, log)
+    shown = list(dict.fromkeys(shown_books(now, done)))   # unique, in page order
+    todo = [b for b in shown if b.cover_url and (force or not covers.fresh(b))]
+    no_url = [b for b in shown if not b.cover_url]
+    log(f'Covers: {len(shown)} on the page, {len(shown) - len(todo) - len(no_url)} up to date'
+        + (f', downloading {len(todo)}' if todo else ''))
+    failed = 0
+    for n, b in enumerate(todo, 1):
+        log(f'  [{n}/{len(todo)}] {b.title}')
+        failed += not covers.fetch(b, lambda m: log('    ' + m.strip()) if m.lstrip().startswith('!') else None)
+    for b in no_url:
+        log(f'  ! no cover URL in the note: {b.title}')
     keep = {b.key for b in shown if b.cover_url and b.key in covers}
-    covers.prune(keep, log)
+    removed = covers.prune(keep, lambda m: log('  ' + m.strip()))
     covers.save()
+    if failed or removed or no_url:
+        log(f'  {failed} failed, {len(no_url)} without a URL, {removed} removed')
 
     def version(f: Path) -> str:
         return hashlib.sha256(f.read_bytes()).hexdigest()[:8] if f.exists() else '0'
@@ -690,23 +725,26 @@ def run(vault: Path, dry_run=False, force=False, build=True, log=print) -> int:
     SUMMARY_FILE.parent.mkdir(exist_ok=True)
     SUMMARY_FILE.write_text(json.dumps(summary(now, done, per_year), indent=2, ensure_ascii=False) + '\n',
                             encoding='utf-8')
-    log(f'wrote {PAGE_FILE.relative_to(ROOT)} ({len(now)} reading, {len(done)} finished entries, '
-        f'{len(keep)} covers)')
+    log(f'Wrote {PAGE_FILE.relative_to(ROOT)} and {SUMMARY_FILE.relative_to(ROOT)}')
 
     if build:
         import portfolio
         changed = portfolio.build(portfolio.Store(portfolio.DATA_FILE))
-        log('rebuilt index.html' if changed else 'index.html unchanged')
+        log('Rebuilt index.html (homepage reading wall)' if changed else 'index.html already up to date')
     return 0
 
 
 def main(argv=None):
+    global SINCE
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--vault', type=Path, default=DEFAULT_VAULT)
+    p.add_argument('--since', type=int, metavar='YEAR', help=f'first year to show (default {SINCE.year})')
     p.add_argument('--dry-run', action='store_true', help='print the grouped list; write nothing')
     p.add_argument('--force-covers', action='store_true', help='re-download and re-encode every cover')
     p.add_argument('--no-build', action='store_true', help='do not rebuild index.html')
     a = p.parse_args(argv)
+    if a.since:
+        SINCE = dt.date(a.since, 1, 1)
     try:
         return run(a.vault.expanduser(), a.dry_run, a.force_covers, not a.no_build)
     except (BookError, images.ImageError) as e:

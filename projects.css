@@ -308,7 +308,7 @@ img.lightbox__img[style*="--w"] {
     .reading.is-active .reading__note { color: inherit; }
     .reading-on .cursor { opacity: 0; }
 
-    /* the wall: every entry since 2025, newest first; site.js sets --cols so it fills the pane */
+    /* the wall: every entry since books.py's SINCE, newest first; site.js sets --cols so it fills the pane */
     .reading { --pi: #fff; }
     .reading .plate { display: none; padding: var(--pad) calc(var(--pad) - 10px) 0 var(--pad); }
     .reading.is-active .plate { display: flex; }
@@ -359,7 +359,9 @@ img.lightbox__img[style*="--w"] {
         position: absolute; top: 0; width: var(--w); height: 100%; object-fit: cover; border-radius: 4px;
         left: calc(var(--j) * (100% - var(--w)) / max(var(--n) - 1, 1));
         box-shadow: 4px 0 14px rgb(0 0 0 / 35%); transition: transform .35s var(--ease); }
-    .tile--series:hover .tile__fan img { transform: translateX(calc((var(--j) - (var(--n) - 1) / 2) * 8px)) rotate(calc((var(--j) - (var(--n) - 1) / 2) * 3deg)); }
+    /* spread scales down with the number of covers, so a 47-book fan doesn't fly apart */
+    .tile--series:hover .tile__fan img { transform: translateX(calc((var(--j) - (var(--n) - 1) / 2) * min(8px, 60px / var(--n))))
+        rotate(calc((var(--j) - (var(--n) - 1) / 2) * min(3deg, 24deg / var(--n)))); }
     .tile--series:hover .tile__fan img:not(.is-ahead):nth-last-child(1 of :not(.is-ahead)) { transform: translateY(-4px) scale(1.04); }
     .tile__fan { isolation: isolate; }
     .tile__fan img.is-ahead { z-index: calc(-1 * var(--j)); filter: grayscale(.7) brightness(.7); }

@@ -26,6 +26,24 @@
       400
     ]
   },
+  "an-elderly-lady-is-up-to-no-good-helene-tursten": {
+    "url": "https://books.google.com/books/content?id=NyxyDwAAQBAJ&printsec=frontcover&img=1&zoom=2&edge=curl&source=gbs_api",
+    "width": 300,
+    "height": 450,
+    "widths": [
+      200,
+      300
+    ]
+  },
+  "an-elderly-lady-must-not-be-crossed-helene-tursten": {
+    "url": "https://books.google.com/books/content?id=sGlBEAAAQBAJ&printsec=frontcover&img=1&zoom=2&edge=curl&source=gbs_api",
+    "width": 300,
+    "height": 450,
+    "widths": [
+      200,
+      300
+    ]
+  },
   "animal-farm-george-orwell": {
     "url": "https://m.media-amazon.com/images/I/71je3-DsQEL._SL1500_.jpg",
     "width": 400,
@@ -33,6 +51,15 @@
     "widths": [
       200,
       400
+    ]
+  },
+  "artemis-andy-weir": {
+    "url": "https://books.google.com/books/content?id=qqg_DwAAQBAJ&printsec=frontcover&img=1&zoom=2&edge=curl&source=gbs_api",
+    "width": 300,
+    "height": 453,
+    "widths": [
+      200,
+      300
     ]
   },
   "artificial-condition-martha-wells": {
@@ -80,10 +107,28 @@
       400
     ]
   },
+  "building-a-second-brain-tiago-forte": {
+    "url": "https://m.media-amazon.com/images/I/71+IDmZU88L._SL1500_.jpg",
+    "width": 400,
+    "height": 607,
+    "widths": [
+      200,
+      400
+    ]
+  },
   "caliban-s-war-james-s-a-corey": {
     "url": "https://m.media-amazon.com/images/I/91oFDrzhkqL._AC_UY654_QL65_.jpg",
     "width": 400,
     "height": 621,
+    "widths": [
+      200,
+      400
+    ]
+  },
+  "chaos-head-2008": {
+    "url": "https://cdn2.steamgriddb.com/thumb/a867a6fb0e7272f5863e53ceb32623f9.jpg",
+    "width": 400,
+    "height": 187,
     "widths": [
       200,
       400
@@ -114,6 +159,24 @@
     "widths": [
       200,
       400
+    ]
+  },
+  "cold-eternity-sa-barnes": {
+    "url": "https://books.google.com/books/content?id=byQCEQAAQBAJ&printsec=frontcover&img=1&zoom=2&source=gbs_api",
+    "width": 300,
+    "height": 460,
+    "widths": [
+      200,
+      300
+    ]
+  },
+  "dead-silence": {
+    "url": "https://books.google.com/books/content?id=Y9IuEAAAQBAJ&printsec=frontcover&img=1&zoom=2&edge=curl&source=gbs_api",
+    "width": 300,
+    "height": 460,
+    "widths": [
+      200,
+      300
     ]
   },
   "definitely-better-now-ava-robinson": {
@@ -170,6 +233,15 @@
       365
     ]
   },
+  "effortless-greg-mckeown": {
+    "url": "https://books.google.com/books/content?id=AnwmEAAAQBAJ&printsec=frontcover&img=1&zoom=2&edge=curl&source=gbs_api",
+    "width": 300,
+    "height": 464,
+    "widths": [
+      200,
+      300
+    ]
+  },
   "enshittification-cory-doctorow": {
     "url": "https://books.google.com/books/content?id=eyc4EQAAQBAJ&printsec=frontcover&img=1&zoom=2&edge=curl&source=gbs_api",
     "width": 300,
@@ -206,6 +278,15 @@
       364
     ]
   },
+  "four-thousand-weeks-oliver-burkeman": {
+    "url": "https://m.media-amazon.com/images/I/71oW2lehwsL._SL1500_.jpg",
+    "width": 400,
+    "height": 617,
+    "widths": [
+      200,
+      400
+    ]
+  },
   "from-strength-to-strength-2022": {
     "url": "https://m.media-amazon.com/images/I/91L833AOCnL._SL1500_.jpg",
     "width": 400,
@@ -219,6 +300,15 @@
     "url": "https://m.media-amazon.com/images/I/71c69kWBuHL._AC_UY654_QL65_.jpg",
     "width": 400,
     "height": 640,
+    "widths": [
+      200,
+      400
+    ]
+  },
+  "ghost-station-sa-barnes": {
+    "url": "https://m.media-amazon.com/images/I/81-WvuJl4bL._SL1500_.jpg",
+    "width": 400,
+    "height": 618,
     "widths": [
       200,
       400
@@ -258,6 +348,15 @@
     "widths": [
       200,
       365
+    ]
+  },
+  "how-to-adhd-jessica-mccabe": {
+    "url": "https://m.media-amazon.com/images/I/71jGLdBExrL._SL1500_.jpg",
+    "width": 400,
+    "height": 600,
+    "widths": [
+      200,
+      400
     ]
   },
   "how-to-do-nothing-jenny-odell": {
@@ -350,6 +449,15 @@
       400
     ]
   },
+  "lovecraft-country-matt-ruff": {
+    "url": "https://books.google.com/books/content?id=eusQBwAAQBAJ&printsec=frontcover&img=1&zoom=2&edge=curl&source=gbs_api",
+    "width": 300,
+    "height": 451,
+    "widths": [
+      200,
+      300
+    ]
+  },
   "making-money-terry-pratchett": {
     "url": "https://books.google.com/books/content?id=Xi-wAkaTKAcC&printsec=frontcover&img=1&zoom=2&edge=curl&source=gbs_api",
     "width": 300,
@@ -413,15 +521,6 @@
       400
     ]
   },
-  "paradise-rot-2018": {
-    "url": "https://covers.openlibrary.org/b/OLID/OL26977418M-L.jpg",
-    "width": 325,
-    "height": 500,
-    "widths": [
-      200,
-      325
-    ]
-  },
   "persepolis-rising-james-s-a-corey": {
     "url": "https://m.media-amazon.com/images/I/91WmQUaSA6L._SL1500_.jpg",
     "width": 400,
@@ -429,6 +528,15 @@
     "widths": [
       200,
       400
+    ]
+  },
+  "project-hail-mary-andy-weir": {
+    "url": "https://books.google.com/books/content?id=-Ff2DwAAQBAJ&printsec=frontcover&img=1&zoom=2&edge=curl&source=gbs_api",
+    "width": 300,
+    "height": 453,
+    "widths": [
+      200,
+      300
     ]
   },
   "pyramids-terry-pratchett": {
@@ -516,6 +624,15 @@
     "url": "https://books.google.com/books/content?id=b3Wd5oZOxi4C&printsec=frontcover&img=1&zoom=2&edge=curl&source=gbs_api",
     "width": 300,
     "height": 490,
+    "widths": [
+      200,
+      300
+    ]
+  },
+  "sphere-michael-crichton": {
+    "url": "https://books.google.com/books/content?id=t4b69z5hs58C&printsec=frontcover&img=1&zoom=2&edge=curl&source=gbs_api",
+    "width": 300,
+    "height": 493,
     "widths": [
       200,
       300
@@ -773,12 +890,30 @@
       400
     ]
   },
+  "the-hitchhiker-s-guide-to-the-galaxy-douglas-adams": {
+    "url": "https://m.media-amazon.com/images/I/71i2fm1QJQL._SL1500_.jpg",
+    "width": 400,
+    "height": 652,
+    "widths": [
+      200,
+      400
+    ]
+  },
   "the-hobbit-jrr-tolkien": {
     "url": "https://m.media-amazon.com/images/I/31SOk7E9QOL.jpg",
     "width": 175,
     "height": 270,
     "widths": [
       175
+    ]
+  },
+  "the-hollow-places-t-kingfisher": {
+    "url": "https://m.media-amazon.com/images/I/61F9y-sB37L._SL1360_.jpg",
+    "width": 400,
+    "height": 609,
+    "widths": [
+      200,
+      400
     ]
   },
   "the-light-fantastic-terry-pratchett": {
@@ -803,6 +938,15 @@
     "url": "https://m.media-amazon.com/images/I/91hB0fy5ZfL._SL1500_.jpg",
     "width": 400,
     "height": 602,
+    "widths": [
+      200,
+      400
+    ]
+  },
+  "the-martian-andy-weir": {
+    "url": "https://m.media-amazon.com/images/I/71SRkQ-DwZL._SL1500_.jpg",
+    "width": 400,
+    "height": 617,
     "widths": [
       200,
       400
@@ -938,6 +1082,15 @@
     "url": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1661015950i/4415692.jpg",
     "width": 400,
     "height": 604,
+    "widths": [
+      200,
+      400
+    ]
+  },
+  "the-twisted-ones-t-kingfisher": {
+    "url": "https://m.media-amazon.com/images/I/71vPCh-BBzL._SL1360_.jpg",
+    "width": 400,
+    "height": 609,
     "widths": [
       200,
       400
