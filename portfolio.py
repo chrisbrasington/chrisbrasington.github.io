@@ -281,6 +281,12 @@ ARROW = ('<svg class="reading__arrow" viewBox="0 0 64 44" aria-hidden="true">'
          '<path d="M6 6c9-3 24-2 32 6 7 7 9 15 13 25"/><path d="M43.5 31.5 51.5 38l3-10"/></svg>')
 
 
+# Background of the reading wall (and the pin while it's selected). Midnight navy.
+# Also tried: #21443d, a teal taken from the latest cover (it would change with each new book),
+# and #2b2f36, a neutral charcoal.
+READING_COLOR = '#1b2540'
+
+
 def render_reading(data: dict) -> str:
     """The "what I'm reading" pin beside the name, and its preview: a wall of covers.
     Data comes from books.py (_data/reading.json); nothing is drawn until it has run."""
@@ -329,7 +335,7 @@ def render_reading(data: dict) -> str:
     friend = (f'<p class="wall-friend">{BOOK_ICON.replace("reading__book", "wall-friend__icon")}Friend me on StoryGraph '
               f'<a href="{attr(sg["url"])}"{ext(sg["url"])}>@{text(sg["user"])}</a></p>') if sg else ''
     return '\n'.join([
-        '<div class="reading" data-tab="reading" style="--pc:#2b2f36">',
+        f'<div class="reading" data-tab="reading" style="--pc:{READING_COLOR}">',
         f'    <a class="reading__pin" href="{attr(url)}" aria-label="What I\'m reading">{BOOK_ICON}'
         f'<span class="reading__note" aria-hidden="true">{ARROW}<span>what I\'m reading</span></span></a>',
         '    <div class="plate plate--reading">',

@@ -629,8 +629,8 @@ def summary(now, done, per_year) -> dict:
 
     wall = []
     for e in now + done:
-        # the wall groups covers by year; books being read lead the current year's group
-        year = dt.date.today().year if e.reading else e.anchor.year
+        # the wall marks where each year starts; books being read get their own "Currently Reading" marker
+        year = 'Currently Reading' if e.reading else e.anchor.year
         if isinstance(e, Single):
             b = e.book
             wall.append({'id': f'b-{b.key}', 'title': b.title, 'keys': [b.key], 'reading': e.reading, 'year': year,
