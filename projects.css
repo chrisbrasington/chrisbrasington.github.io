@@ -137,7 +137,7 @@ a.gallery__item { cursor: zoom-in; }
 .reading-mobile .wall-card { display: none !important; }
 /* tapped cover: lifted with a white edge (any cover of a fan: it comes out on top), and its details in a sheet at the bottom (site.js) */
 .tile.is-tapped > img { outline: 3px solid #fff; outline-offset: 2px; transform: translateY(-4px) scale(1.04); box-shadow: 0 14px 30px rgb(0 0 0 / 45%); }
-.tile__fan > img.is-tapped { z-index: 20; outline: 3px solid #fff; outline-offset: 2px; translate: 0 -8px; scale: 1.06; filter: none;
+.tile .tile__fan > img.is-tapped {   /* beats .is-ahead (z-index below the fan, dimmed) */ z-index: 20; outline: 3px solid #fff; outline-offset: 2px; translate: 0 -8px; scale: 1.06; filter: none;
     box-shadow: 0 14px 30px rgb(0 0 0 / 50%); transition: translate .18s var(--ease), scale .18s var(--ease); }
 .wall-sheet { position: fixed; z-index: 30; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); max-height: 62vh; overflow: auto;
     padding: 16px 18px 14px; border: 1px solid rgb(255 255 255 / 12%); border-radius: 16px; background: rgb(20 22 27 / 96%); color: #fff;
