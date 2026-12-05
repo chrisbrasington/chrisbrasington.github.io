@@ -960,10 +960,13 @@
             void sheet.offsetWidth;   // replay the slide-in for each book
             sheet.classList.add(dir > 0 ? 'is-next' : dir < 0 ? 'is-prev' : 'is-on');
             // keep the cover in sight above the sheet (it covers the bottom of the screen): a swipe onto another
-            // row, or a tap on a cover low on the screen, scrolls just enough (sizes from layout, so the slide-in doesn't skew them)
-            cover.style.scrollMarginBottom = `${sheet.offsetHeight + parseFloat(getComputedStyle(sheet).bottom) + 16}px`;
-            cover.style.scrollMarginTop = '16px';
-            cover.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            // row, or a tap on a cover low on the screen, scrolls just enough. Up and down only: scrollIntoView
+            // would also slide the page sideways to fit a fanned cover past the edge, and a clipped edge is fine.
+            // (sizes from layout, so the sheet's slide-in doesn't skew them)
+            const r = cover.getBoundingClientRect();
+            const bottom = innerHeight - sheet.offsetHeight - parseFloat(getComputedStyle(sheet).bottom) - 16;
+            const dy = r.top < 16 ? r.top - 16 : r.bottom > bottom ? Math.min(r.bottom - bottom, r.top - 16) : 0;
+            if (dy) scrollBy({ top: dy, behavior: 'smooth' });
         };
         wallEl?.addEventListener('click', e => {
             if (twoPane.matches) return;   // desktop: the hover card shows this, and a click opens /reading/
