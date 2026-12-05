@@ -281,6 +281,14 @@ ARROW = ('<svg class="reading__arrow" viewBox="0 0 40 30" aria-hidden="true">'
          '<path d="M4 1.5c-.8 9 .6 17.5 9.5 19.6 6 1.4 14.5 1 22-.3"/><path d="M30.5 15.6l5.6 5.1-5.9 4.8"/></svg>')
 
 
+# Expand / Collapse for the wide reading mode (site.js): a slim handle on the seam between sidebar and pane.
+# The double chevron points left (pull the wall over the sidebar); site.js flips it once expanded.
+EXPAND = ('<button class="wall-expand" type="button" aria-pressed="false" aria-label="Expand the reading wall" title="Expand">'
+          '<svg viewBox="0 0 16 24" aria-hidden="true"><path d="M9.5 6 4 12l5.5 6"/><path d="M14 6l-5.5 6 5.5 6"/></svg></button>')
+# fades into the header bar while the wall is expanded
+SECRET = '<p class="reading__secret" aria-hidden="true">I really like to read…</p>'
+
+
 # Background of the reading wall (and the pin while it's selected). Midnight navy.
 # Also tried: #21443d, a teal taken from the latest cover (it would change with each new book),
 # and #2b2f36, a neutral charcoal.
@@ -340,6 +348,8 @@ def render_reading(data: dict) -> str:
         f'<div class="reading" data-tab="reading" style="--pc:{READING_COLOR}">',
         f'    <a class="reading__pin" href="{attr(url)}" aria-label="What I\'m reading">{BOOK_ICON}'
         f'<span class="reading__note" aria-hidden="true">{ARROW}<span>what I\'m reading</span></span></a>',
+        '    ' + EXPAND,
+        '    ' + SECRET,
         '    <div class="plate plate--reading">',
         *(['        ' + friend] if friend else []),
         '        <div class="wall">',

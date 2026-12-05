@@ -8,6 +8,22 @@
     const reading = document.querySelector('.reading');
     const projects = [...(reading ? [reading] : []), ...document.querySelectorAll('.project')];
     const HOME = reading ? 1 : 0;   // the default selection
+    // Wide reading mode (experimental): the Expand handle on the seam folds the sidebar into a header bar
+    // (name + pin) and gives the wall the full width. Once expanded, only clicking the pin collapses it;
+    // hovering, arrow keys and Escape don't.
+    let wide = false;
+    const setWide = on => {
+        on = !!on && !!reading && matchMedia('(min-width: 960px) and (hover: hover)').matches;
+        if (on === wide) return;
+        wide = on;
+        document.documentElement.classList.toggle('reading-wide', on);
+        const btn = reading.querySelector('.wall-expand');
+        if (btn) {
+            btn.setAttribute('aria-pressed', on);
+            btn.title = on ? 'Collapse' : 'Expand';
+            btn.setAttribute('aria-label', on ? 'Collapse the reading wall' : 'Expand the reading wall');
+        }
+    };
 
     // Rows show the first few tags; the full stack moves into the preview
     const MAX_TAGS = 2, SEP = ' · ';
@@ -189,6 +205,7 @@
         projects[i].classList.add('is-active');
         document.documentElement.style.setProperty('--c', projects[i].style.getPropertyValue('--pc'));
         document.documentElement.classList.toggle('reading-on', projects[i] === reading);
+        if (projects[i] !== reading) setWide(false);
         place();
         if (writeUrl) setTabInUrl(i === HOME ? null : projects[i].dataset.tab);
     };
@@ -219,10 +236,14 @@
         row.addEventListener('click', e => {
             if (row.href && twoPane.matches) e.preventDefault();
             if (i !== active) select(i);
+            else if (projects[i] === reading && wide) setWide(false);   // expanded: clicking the pin is the only way back
         });
         projects[i].addEventListener('focusin', () => i !== active && select(i));
     });
 
+    if (reading) {
+        reading.querySelector('.wall-expand')?.addEventListener('click', () => setWide(true));
+    }
     const wrap = i => (i + rows.length) % rows.length;  // the list loops: past the last row is the first
 
     // Reading wall keyboard: right from the pin enters the wall (left jumps to its last cover);
@@ -254,6 +275,13 @@
         const at = tiles.indexOf(el);
         if (at < 0) {
             // on the pin (or nothing focused while the wall shows): left/right enter the wall
+            // expanded: any arrow from outside the wall (the Expand handle, the pin, nothing) lands on the first book
+            if (wide && (left || right || updown) && (el === document.body || reading.contains(el))) {
+                e.preventDefault();
+                focusTile(tiles[0]);
+                if (isFan(tiles[0])) wallUI?.enter(tiles[0], false);
+                return true;
+            }
             const onPin = el === pin || (projects[active] === reading && el === document.body);
             if (!onPin || !(left || right)) return false;
             e.preventDefault();
@@ -266,12 +294,21 @@
         if ((left || right) && isFan(el) && wallUI?.step(el, right ? 1 : -1)) { e.preventDefault(); return true; }
         // left/right stay within the row: past its last (or first) cover they go back to the pin
         const sameRow = other => other && Math.abs(other.getBoundingClientRect().top - el.getBoundingClientRect().top) <= 2;
+        if (e.key === 'Escape') { pin.focus(); e.preventDefault(); return true; }
         let next;
-        if (right) next = sameRow(tiles[at + 1]) ? tiles[at + 1] : pin;
+        if (wide) {
+            // expanded: stay in the wall. Left/right wrap around it in reading order, up/down stop at its edges.
+            if (right) next = tiles[(at + 1) % tiles.length];
+            else if (left) next = tiles[(at - 1 + tiles.length) % tiles.length];
+            else if (updown) next = rowStep(tiles, at, updown) ?? el;
+        } else if (right) next = sameRow(tiles[at + 1]) ? tiles[at + 1] : pin;
         else if (left) next = sameRow(tiles[at - 1]) ? tiles[at - 1] : pin;
         else if (updown) next = rowStep(tiles, at, updown) ?? pin;
-        else if (e.key === 'Escape') next = pin;
-        else return false;   // Enter and the rest: the browser's default (follow the link, Tab, ...)
+        if (next === el) { e.preventDefault(); return true; }   // at the wall's edge: stay
+        if (!next) {
+            if (e.key !== 'Escape') return false;   // Enter and the rest: the browser's default (follow the link, Tab, ...)
+            next = pin;
+        }
         e.preventDefault();
         if (next === pin) { pin.focus(); return true; }
         focusTile(next);
@@ -307,6 +344,7 @@
         }
         if (!twoPane.matches || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
         if (reading && moveInWall(e, { left, right, updown })) return;
+        if (wide) { if (updown) e.preventDefault(); return; }   // expanded: stay with the wall (only a pin click collapses)
         const onRow = rows.includes(document.activeElement);
         // Right opens the selected project's first image or card enlarged
         if (e.key === 'Enter' && onRow && openLink(projects[active].querySelector('.plate > .links a[href]'))) return;

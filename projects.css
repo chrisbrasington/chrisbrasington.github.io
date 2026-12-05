@@ -216,10 +216,15 @@ img.lightbox__img[style*="--w"] {
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes card-in { from { opacity: 0; } }
 
+/* --split is registered so the wide reading mode can animate the sidebar width (and every pane that uses it) */
+@property --split { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --top { syntax: '<length>'; inherits: true; initial-value: 0px; }   /* pane top: a header bar in wide reading mode */
+
 /* ---------- 5. Two panes: list on the left, preview on the right ---------- */
 @media (min-width: 960px) and (hover: hover) {
     :root {
-        --split: clamp(470px, 38vw, 640px);
+        --side: clamp(470px, 38vw, 640px);   /* sidebar width */
+        --split: var(--side);                 /* where the preview pane starts (0 in wide reading mode) */
         --gutter: clamp(28px, 3vw, 52px);
         --pad: clamp(36px, 4.2vw, 80px);
         --row: clamp(30px, 4.1vh, 48px);
@@ -227,7 +232,7 @@ img.lightbox__img[style*="--w"] {
     }
 
     /* layout */
-    .side { width: var(--split); min-height: 100vh; display: flex; flex-direction: column; padding-left: var(--gutter); }
+    .side { width: var(--side); min-height: 100vh; display: flex; flex-direction: column; padding-left: var(--gutter); }
     .intro, .project-group > h3, footer { margin-inline: 0; }
     .intro { padding: clamp(20px, 3.4vh, 44px) 24px 0 0; }
     .intro img { width: 64px; height: 64px; }
@@ -245,7 +250,7 @@ img.lightbox__img[style*="--w"] {
     }
     .fine { margin-top: 4px; }
 
-    .stage { position: fixed; inset: 0 0 0 var(--split); background: var(--c); transition: background-color .35s var(--ease); }
+    .stage { position: fixed; inset: var(--top) 0 0 var(--split); background: var(--c); transition: background-color .35s var(--ease); }
 
     /* the selection: a tab that slides along the list and joins the preview */
     main.projects { position: relative; }
@@ -280,14 +285,14 @@ img.lightbox__img[style*="--w"] {
 
     /* preview pane */
     .plate {
-        position: fixed; inset: 0 0 0 var(--split);
+        position: fixed; inset: var(--top) 0 0 var(--split);
         display: none; flex-direction: column;  /* hidden previews don't download lazy images */
         padding: clamp(36px, 7vh, 84px) var(--pad) 0;
         color: var(--pi);
         overflow: hidden;
     }
     .is-active .plate { display: flex; }
-    .lightbox { inset: 0 0 0 var(--split); padding: clamp(56px, 7vh, 84px) var(--pad) var(--pad); }
+    .lightbox { inset: var(--top) 0 0 var(--split); padding: clamp(56px, 7vh, 84px) var(--pad) var(--pad); }
     .lightbox { --maxh: calc(100vh - clamp(56px, 7vh, 84px) - var(--pad) - var(--cap, 0px) - 2px); }
     .desc { max-width: 34ch; font-size: clamp(1.375rem, 1.95vw, 2rem); line-height: 1.26; font-weight: 540; letter-spacing: -.016em; }
     .stack { margin-top: clamp(10px, 1.6vh, 16px); font-size: clamp(.9375rem, 1vw, 1.0625rem); }
@@ -321,6 +326,46 @@ img.lightbox__img[style*="--w"] {
     .reading.is-active .reading__note { color: inherit; }
     .reading-on .cursor { opacity: 0; }
 
+    /* wide reading mode (experimental; the Expand button above the wall): the sidebar folds into a header bar
+       holding the name and the pin, the pin's tab turns to point down into the pane, and the wall takes the full width */
+    :root { transition: --split .6s var(--ease), --top .6s var(--ease); }
+    .reading-wide { --split: 0px; --top: var(--bar); }
+    :root { --bar: 112px; }   /* header bar height in wide reading mode */
+    .side > :is(main, footer), .intro__text { transition: opacity .3s var(--ease), visibility .3s; }
+    .reading-wide .side > :is(main, footer), .reading-wide .intro__text { opacity: 0; visibility: hidden; pointer-events: none; }
+    .reading-wide .intro > img, .reading-wide .intro__text { display: none; }
+    .reading-wide .intro { height: var(--bar); box-sizing: border-box; padding: 14px 0 10px; grid-template-columns: auto auto; justify-content: start;
+        align-items: end; column-gap: 28px; }
+    .reading-wide .intro h1 { grid-column: 1; grid-row: 1; align-self: center; font-size: clamp(1.5rem, 1.9vw, 2rem); }
+    .reading-wide .reading { --to-pane: 10px; grid-column: 2; grid-row: 1; }
+    .reading-wide .reading.is-active .reading__pin { border-radius: 12px 12px 0 0; }
+    .reading-wide .reading__pin::before { left: 0; top: 100%; bottom: auto; width: 100%; height: calc(var(--to-pane) + 1px); }
+    .reading-wide .reading::before, .reading-wide .reading::after { inset: auto; top: calc(100% + var(--to-pane) - var(--bend)); }
+    .reading-wide .reading::before { left: calc(-1 * var(--bend));
+        -webkit-mask: radial-gradient(circle at 0 0, #0000 calc(var(--bend) - .5px), #000 var(--bend)); mask: radial-gradient(circle at 0 0, #0000 calc(var(--bend) - .5px), #000 var(--bend)); }
+    .reading-wide .reading::after { right: calc(-1 * var(--bend));
+        -webkit-mask: radial-gradient(circle at 100% 0, #0000 calc(var(--bend) - .5px), #000 var(--bend)); mask: radial-gradient(circle at 100% 0, #0000 calc(var(--bend) - .5px), #000 var(--bend)); }
+    .reading-wide .reading .plate { padding-top: 22px; }
+
+    /* Expand / Collapse: a vertical handle on the seam between the sidebar and the pane, only with the wall showing */
+    .wall-expand { display: none; }
+    .reading.is-active .wall-expand {
+        display: grid; place-items: center; position: fixed; z-index: 6; left: var(--split); top: calc(var(--top) + (100vh - var(--top)) / 2);
+        width: 26px; height: 84px; translate: -50% -50%; padding: 0; border: 1px solid rgb(255 255 255 / 30%); border-radius: 99px;
+        background: var(--c); color: var(--pi); cursor: pointer; box-shadow: 0 6px 18px rgb(0 0 0 / 30%);
+        transition: background-color .2s, border-color .2s, width .2s var(--ease);
+    }
+    .reading-wide .reading.is-active .wall-expand { display: none; }   /* expanded: clicking the pin collapses */
+    .wall-expand:hover { width: 32px; border-color: rgb(255 255 255 / 65%); }
+    .wall-expand svg { width: 14px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+        transition: transform .45s var(--ease); }
+
+    /* the secret: fades in beside the pin once the wall is expanded */
+    .reading__secret { position: absolute; left: calc(100% + 36px); top: 50%; translate: 0 -50%; white-space: nowrap; pointer-events: none;
+        font-size: clamp(1.125rem, 1.4vw, 1.5rem); font-weight: 450; font-style: italic; font-stretch: 92%; color: var(--quiet);
+        opacity: 0; transform: translateX(-12px); transition: opacity .3s var(--ease), transform .3s var(--ease); }
+    .reading-wide .reading__secret { opacity: 1; transform: none; transition: opacity .9s .55s var(--ease), transform .9s .55s var(--ease); }
+
     /* the wall: every entry since books.py's SINCE, newest first; site.js sets --cols so it fills the pane */
     .reading { --pi: #fff; }
     .reading .plate { display: none; padding: var(--pad) calc(var(--pad) - 10px) 0 var(--pad); }
@@ -337,9 +382,9 @@ img.lightbox__img[style*="--w"] {
     .tile--year::after { content: ''; position: absolute; left: 0; bottom: calc(100% + 7px); width: 200vw; height: 1px;
         background: linear-gradient(90deg, rgb(255 255 255 / 55%), rgb(255 255 255 / 18%) 60%); pointer-events: none; }
     /* StoryGraph line above the wall */
-    .wall-friend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 4px; font-size: .9375rem; font-weight: 500; opacity: .85; }
-    .wall-friend a { font-weight: 700; text-underline-offset: 3px; }
-    .wall-friend__icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .wall-friend { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; font-size: clamp(1.125rem, 1.35vw, 1.5rem); font-weight: 550; opacity: .92; }
+    .wall-friend a { font-weight: 750; text-underline-offset: 4px; }
+    .wall-friend__icon { width: 1.4em; height: 1.4em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
     .reading.is-active .wall-friend { animation: tile-in .5s var(--ease) backwards; }
 
     /* a series that would start in the last column folds into one cell instead of leaving a hole */

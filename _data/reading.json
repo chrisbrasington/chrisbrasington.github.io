@@ -3,7 +3,7 @@
   "years": {
     "2026": 25,
     "2025": 35,
-    "2024": 7,
+    "2024": 6,
     "2023": 6,
     "2022": 1,
     "2021": 3,
@@ -942,19 +942,6 @@
       "author": "Jessica McCabe",
       "when": "Finished November 23, 2024",
       "desc": "In this honest, friendly, and shame-free guide, the creator of the award-winning YouTube channel How to ADHD shares the hard-won insights and practical strategies that have helped her survive, even thrive, in a world not built for her brain. “The world of ADHD has been waiting for this book with bated breath for many years. If there’s a fairy godmother of our lot, it’s Jessica McCabe.”—Edward Hallowell, MD, coauthor…"
-    },
-    {
-      "id": "b-chaos-head-2008",
-      "title": "Chaos;Head",
-      "keys": [
-        "chaos-head-2008"
-      ],
-      "reading": false,
-      "year": 2024,
-      "book": "Chaos;Head",
-      "author": "5pb/Nitroplus",
-      "when": "Finished August 10, 2024",
-      "desc": ""
     },
     {
       "id": "b-the-hitchhiker-s-guide-to-the-galaxy-douglas-adams",
