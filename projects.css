@@ -101,13 +101,101 @@ a.gallery__item { cursor: zoom-in; }
 
 /* ---------- 4c'. Reading: the pin beside the name, and its wall of covers (index.html region from books.py data) ---------- */
 .intro { position: relative; }
-.reading__pin { position: absolute; top: 6px; right: 0; display: flex; align-items: center; gap: 4px; color: var(--ink); text-decoration: none; }
+.reading__pin { position: relative; display: inline-flex; align-items: center; gap: 4px; color: var(--ink); text-decoration: none;
+    transition: background-color .3s, color .3s; }
 .reading__book { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
     transition: transform .3s var(--ease); }
 .reading__pin:hover .reading__book { transform: rotate(-8deg) scale(1.08); }
 .reading__note { order: -1; display: flex; align-items: center; gap: 2px; color: var(--quiet); font-size: .8125rem; font-weight: 560; font-stretch: 88%; font-style: italic; white-space: nowrap; }
 .reading__arrow { order: 1; width: 30px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.reading .plate { display: none; }   /* phones: the pin is a plain link to /reading/ */
+.reading .plate { display: none; }
+.reading__secret, .wall-expand { display: none; }
+
+/* phones and touch screens: the pin sits on its own row under the intro and switches the content
+   between the project list and the book wall (site.js toggles .reading-mobile) */
+.reading { grid-column: 1 / -1; grid-row: 3; margin-top: 18px; }
+.reading-mobile main.projects { display: none; }
+.reading-mobile .reading__pin { padding: 6px 12px 6px 10px; border-radius: 99px; background: var(--pc); color: #fff; }
+.reading-mobile .reading__note { color: inherit; }
+.reading-mobile .reading__secret { display: block; margin-top: 14px; font-size: 1.125rem; font-style: italic; font-stretch: 92%; color: var(--quiet);
+    animation: tile-in .6s .1s var(--ease) backwards; }
+.reading-mobile .reading .plate { display: block; margin: 14px calc(-1 * var(--edge)) 0; padding: 20px var(--edge) 32px; background: var(--pc); color: #fff; }
+.reading-mobile .wall { --gap: 8px; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); row-gap: 26px; padding-top: 22px; }
+.reading-mobile .tile { animation: tile-in .45s var(--ease) backwards; animation-delay: calc(var(--i) * 18ms); }
+.reading-mobile .wall-card { display: none !important; }
+
+/* the wall: every entry since books.py's SINCE, newest first; site.js sets --cols so it fills the pane */
+.reading { --pi: #fff; }
+.reading .plate { display: none; padding: var(--pad) calc(var(--pad) - 10px) 0 var(--pad); }
+.reading.is-active .plate { display: flex; }
+.wall { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(var(--cols, 8), minmax(0, 1fr));
+    align-content: safe center; gap: var(--row-gap, 24px) var(--gap, 10px);
+    overflow-y: auto; overflow-x: hidden; padding: 24px 10px var(--pad) 0; scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 25%) transparent; }
+
+/* a quiet year marker on the first cover of each year: label in the gap above, hairline running right
+   (the covers after it in that row are the same year; the wall clips the line at its edge) */
+.tile--year::before { content: attr(data-year); position: absolute; left: 0; bottom: 100%; z-index: 1; margin-bottom: 2px; padding-right: 10px;
+    background: var(--pc); white-space: nowrap;   /* the label masks the start of the line */
+    font-size: .75rem; line-height: 1; font-weight: 700; letter-spacing: .14em; color: #fff; text-shadow: 0 1px 6px rgb(0 0 0 / 40%); }
+.tile--year::after { content: ''; position: absolute; left: 0; bottom: calc(100% + 7px); width: 200vw; height: 1px;
+    background: linear-gradient(90deg, rgb(255 255 255 / 55%), rgb(255 255 255 / 18%) 60%); pointer-events: none; }
+/* StoryGraph line above the wall */
+.wall-friend { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; font-size: clamp(1.125rem, 1.35vw, 1.5rem); font-weight: 550; opacity: .92; }
+.wall-friend a { font-weight: 750; text-underline-offset: 4px; }
+.wall-friend__icon { width: 1.4em; height: 1.4em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.reading.is-active .wall-friend { animation: tile-in .5s var(--ease) backwards; }
+
+/* a series that would start in the last column folds into one cell instead of leaving a hole */
+.tile--series.tile--narrow { grid-column: span 1; aspect-ratio: 2 / 3; }
+.tile--narrow .tile__fan img { --w: 70%; }
+.tile--narrow .tile__label b { display: none; }
+
+/* hover card beside a cover (placed by site.js) */
+.wall-card { position: absolute; top: 0; left: 0; z-index: 5; width: min(340px, 42%); max-height: calc(100% - 16px); overflow: hidden;
+    padding: 14px 16px 16px; border: 1px solid var(--tint-line); border-radius: calc(var(--radius) + 2px);
+    background: rgb(20 22 27 / 94%); color: var(--pi); box-shadow: 0 16px 44px rgb(0 0 0 / 45%); pointer-events: none; }
+.wall-card.is-on { animation: card-in .22s var(--ease) forwards; }
+.wall-card__kicker { font-size: .75rem; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
+.wall-card__title { font-size: 1.125rem; line-height: 1.25; font-weight: 720; text-wrap: balance; }
+.wall-card__author { margin-top: 2px; font-size: .9375rem; opacity: .85; }
+.wall-card__when { margin-top: 6px; font-size: .8125rem; font-weight: 600; opacity: .7; }
+.wall-card__desc { margin-top: 10px; font-size: .875rem; line-height: 1.45; opacity: .9;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 9; line-clamp: 9; overflow: hidden; }
+.tile { position: relative; display: block; aspect-ratio: 2 / 3; border-radius: 4px; color: var(--pi); text-decoration: none; }
+.tile > img, .tile__none { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; box-shadow: 0 6px 18px rgb(0 0 0 / 30%);
+    transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+.tile__none { display: flex; align-items: flex-end; padding: 6px; background: var(--tint); font-size: .6875rem; line-height: 1.2; font-weight: 600; overflow: hidden; }
+.tile:is(:hover, :focus-visible) { z-index: 2; }
+.tile:focus { outline: none; }
+.tile:focus-visible > img { outline: 3px solid var(--pi); outline-offset: 3px; transform: translateY(-4px) scale(1.06); box-shadow: 0 14px 34px rgb(0 0 0 / 45%); }
+.tile--series:focus-visible .tile__fan img.is-picked { outline: 3px solid var(--pi); outline-offset: 2px; }
+.tile:hover > img { transform: translateY(-4px) scale(1.06); box-shadow: 0 14px 34px rgb(0 0 0 / 45%); }
+.tile.is-reading > img, .tile.is-reading .tile__fan img:nth-last-child(1 of :not(.is-ahead)) { outline: 3px solid var(--pi); outline-offset: 2px; }
+
+/* a series fans its covers across two cells: read ones behind, the latest on top */
+.tile--series { grid-column: span 2; aspect-ratio: 4 / 3; }
+.tile__fan { position: absolute; inset: 0; }
+.tile__fan img { --w: calc((100% - var(--gap, 10px)) / 2);   /* one cell wide */
+    position: absolute; top: 0; width: var(--w); height: 100%; object-fit: cover; border-radius: 4px;
+    left: calc(var(--j) * (100% - var(--w)) / max(var(--n) - 1, 1));
+    box-shadow: 4px 0 14px rgb(0 0 0 / 35%); transition: transform .35s var(--ease); }
+/* spread scales down with the number of covers, so a 47-book fan doesn't fly apart */
+.tile--series:is(:hover, :focus) .tile__fan img { transform: translateX(calc((var(--j) - (var(--n) - 1) / 2) * min(8px, 60px / var(--n))))
+    rotate(calc((var(--j) - (var(--n) - 1) / 2) * min(3deg, 24deg / var(--n)))); }
+.tile--series:hover .tile__fan img:not(.is-ahead):nth-last-child(1 of :not(.is-ahead)) { transform: translateY(-4px) scale(1.04); }
+.tile__fan { isolation: isolate; }
+.tile__fan img.is-ahead { z-index: calc(-1 * var(--j)); filter: grayscale(.7) brightness(.7); }
+/* the cover under the mouse lifts out of the fan (translate/scale stack on top of the hover spread) */
+.tile__fan img.is-picked { z-index: 20; translate: 0 -10px; scale: 1.07; filter: none; box-shadow: 0 14px 30px rgb(0 0 0 / 50%);
+    transition: transform .35s var(--ease), translate .18s var(--ease), scale .18s var(--ease); }
+.tile__label { position: absolute; left: 6px; bottom: 6px; z-index: 1; max-width: calc(100% - 12px); padding: 3px 8px; border-radius: 99px;
+    background: rgb(0 0 0 / 62%); font-size: .75rem; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile__label b { font-weight: 500; opacity: .8; }
+
+/* tiles drop in one after another each time the wall opens */
+.reading.is-active .tile { animation: tile-in .5s var(--ease) backwards; animation-delay: calc(var(--i) * 22ms); }
+
+
 
 /* ---------- 4d. Cards: a grouped project shows one card per sub-project ---------- */
 .cards {
@@ -300,7 +388,7 @@ img.lightbox__img[style*="--w"] {
 
     /* reading: the pin sits in a third column beside the name, the note curls down into the book */
     .intro { grid-template-columns: auto 1fr auto; }
-    .reading { --to-edge: 24px; position: relative; grid-column: 3; grid-row: 1; align-self: center; }   /* --to-edge: .intro's right padding */
+    .reading { --to-edge: 24px; position: relative; grid-column: 3; grid-row: 1; align-self: center; margin-top: 0; }   /* --to-edge: .intro's right padding */
     .reading__pin { position: relative; top: auto; display: grid; grid-template-columns: 1fr auto; grid-template-areas: "note note" "arrow book";
         align-items: center; gap: 0 2px; padding: 4px 6px 6px; border-radius: 12px;
         transition: background-color .3s var(--ease), color .3s var(--ease); }
@@ -361,81 +449,10 @@ img.lightbox__img[style*="--w"] {
         transition: transform .45s var(--ease); }
 
     /* the secret: fades in beside the pin once the wall is expanded */
-    .reading__secret { position: absolute; left: calc(100% + 36px); top: 50%; translate: 0 -50%; white-space: nowrap; pointer-events: none;
+    .reading__secret { display: block; position: absolute; left: calc(100% + 36px); top: 50%; translate: 0 -50%; white-space: nowrap; pointer-events: none;
         font-size: clamp(1.125rem, 1.4vw, 1.5rem); font-weight: 450; font-style: italic; font-stretch: 92%; color: var(--quiet);
         opacity: 0; transform: translateX(-12px); transition: opacity .3s var(--ease), transform .3s var(--ease); }
     .reading-wide .reading__secret { opacity: 1; transform: none; transition: opacity .9s .55s var(--ease), transform .9s .55s var(--ease); }
-
-    /* the wall: every entry since books.py's SINCE, newest first; site.js sets --cols so it fills the pane */
-    .reading { --pi: #fff; }
-    .reading .plate { display: none; padding: var(--pad) calc(var(--pad) - 10px) 0 var(--pad); }
-    .reading.is-active .plate { display: flex; }
-    .wall { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(var(--cols, 8), minmax(0, 1fr));
-        align-content: safe center; gap: var(--row-gap, 24px) var(--gap, 10px);
-        overflow-y: auto; overflow-x: hidden; padding: 24px 10px var(--pad) 0; scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 25%) transparent; }
-
-    /* a quiet year marker on the first cover of each year: label in the gap above, hairline running right
-       (the covers after it in that row are the same year; the wall clips the line at its edge) */
-    .tile--year::before { content: attr(data-year); position: absolute; left: 0; bottom: 100%; z-index: 1; margin-bottom: 2px; padding-right: 10px;
-        background: var(--c); white-space: nowrap;   /* the label masks the start of the line */
-        font-size: .75rem; line-height: 1; font-weight: 700; letter-spacing: .14em; color: #fff; text-shadow: 0 1px 6px rgb(0 0 0 / 40%); }
-    .tile--year::after { content: ''; position: absolute; left: 0; bottom: calc(100% + 7px); width: 200vw; height: 1px;
-        background: linear-gradient(90deg, rgb(255 255 255 / 55%), rgb(255 255 255 / 18%) 60%); pointer-events: none; }
-    /* StoryGraph line above the wall */
-    .wall-friend { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; font-size: clamp(1.125rem, 1.35vw, 1.5rem); font-weight: 550; opacity: .92; }
-    .wall-friend a { font-weight: 750; text-underline-offset: 4px; }
-    .wall-friend__icon { width: 1.4em; height: 1.4em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-    .reading.is-active .wall-friend { animation: tile-in .5s var(--ease) backwards; }
-
-    /* a series that would start in the last column folds into one cell instead of leaving a hole */
-    .tile--series.tile--narrow { grid-column: span 1; aspect-ratio: 2 / 3; }
-    .tile--narrow .tile__fan img { --w: 70%; }
-    .tile--narrow .tile__label b { display: none; }
-
-    /* hover card beside a cover (placed by site.js) */
-    .wall-card { position: absolute; top: 0; left: 0; z-index: 5; width: min(340px, 42%); max-height: calc(100% - 16px); overflow: hidden;
-        padding: 14px 16px 16px; border: 1px solid var(--tint-line); border-radius: calc(var(--radius) + 2px);
-        background: rgb(20 22 27 / 94%); color: var(--pi); box-shadow: 0 16px 44px rgb(0 0 0 / 45%); pointer-events: none; }
-    .wall-card.is-on { animation: card-in .22s var(--ease) forwards; }
-    .wall-card__kicker { font-size: .75rem; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
-    .wall-card__title { font-size: 1.125rem; line-height: 1.25; font-weight: 720; text-wrap: balance; }
-    .wall-card__author { margin-top: 2px; font-size: .9375rem; opacity: .85; }
-    .wall-card__when { margin-top: 6px; font-size: .8125rem; font-weight: 600; opacity: .7; }
-    .wall-card__desc { margin-top: 10px; font-size: .875rem; line-height: 1.45; opacity: .9;
-        display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 9; line-clamp: 9; overflow: hidden; }
-    .tile { position: relative; display: block; aspect-ratio: 2 / 3; border-radius: 4px; color: var(--pi); text-decoration: none; }
-    .tile > img, .tile__none { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; box-shadow: 0 6px 18px rgb(0 0 0 / 30%);
-        transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
-    .tile__none { display: flex; align-items: flex-end; padding: 6px; background: var(--tint); font-size: .6875rem; line-height: 1.2; font-weight: 600; overflow: hidden; }
-    .tile:is(:hover, :focus-visible) { z-index: 2; }
-    .tile:focus { outline: none; }
-    .tile:focus-visible > img { outline: 3px solid var(--pi); outline-offset: 3px; transform: translateY(-4px) scale(1.06); box-shadow: 0 14px 34px rgb(0 0 0 / 45%); }
-    .tile--series:focus-visible .tile__fan img.is-picked { outline: 3px solid var(--pi); outline-offset: 2px; }
-    .tile:hover > img { transform: translateY(-4px) scale(1.06); box-shadow: 0 14px 34px rgb(0 0 0 / 45%); }
-    .tile.is-reading > img, .tile.is-reading .tile__fan img:nth-last-child(1 of :not(.is-ahead)) { outline: 3px solid var(--pi); outline-offset: 2px; }
-
-    /* a series fans its covers across two cells: read ones behind, the latest on top */
-    .tile--series { grid-column: span 2; aspect-ratio: 4 / 3; }
-    .tile__fan { position: absolute; inset: 0; }
-    .tile__fan img { --w: calc((100% - var(--gap, 10px)) / 2);   /* one cell wide */
-        position: absolute; top: 0; width: var(--w); height: 100%; object-fit: cover; border-radius: 4px;
-        left: calc(var(--j) * (100% - var(--w)) / max(var(--n) - 1, 1));
-        box-shadow: 4px 0 14px rgb(0 0 0 / 35%); transition: transform .35s var(--ease); }
-    /* spread scales down with the number of covers, so a 47-book fan doesn't fly apart */
-    .tile--series:is(:hover, :focus) .tile__fan img { transform: translateX(calc((var(--j) - (var(--n) - 1) / 2) * min(8px, 60px / var(--n))))
-        rotate(calc((var(--j) - (var(--n) - 1) / 2) * min(3deg, 24deg / var(--n)))); }
-    .tile--series:hover .tile__fan img:not(.is-ahead):nth-last-child(1 of :not(.is-ahead)) { transform: translateY(-4px) scale(1.04); }
-    .tile__fan { isolation: isolate; }
-    .tile__fan img.is-ahead { z-index: calc(-1 * var(--j)); filter: grayscale(.7) brightness(.7); }
-    /* the cover under the mouse lifts out of the fan (translate/scale stack on top of the hover spread) */
-    .tile__fan img.is-picked { z-index: 20; translate: 0 -10px; scale: 1.07; filter: none; box-shadow: 0 14px 30px rgb(0 0 0 / 50%);
-        transition: transform .35s var(--ease), translate .18s var(--ease), scale .18s var(--ease); }
-    .tile__label { position: absolute; left: 6px; bottom: 6px; z-index: 1; max-width: calc(100% - 12px); padding: 3px 8px; border-radius: 99px;
-        background: rgb(0 0 0 / 62%); font-size: .75rem; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .tile__label b { font-weight: 500; opacity: .8; }
-
-    /* tiles drop in one after another each time the wall opens */
-    .reading.is-active .tile { animation: tile-in .5s var(--ease) backwards; animation-delay: calc(var(--i) * 22ms); }
 
     /* both media containers fill the remaining height */
     .gallery, .cards { flex: 1; min-height: 0; margin-top: clamp(24px, 4vh, 48px); margin-bottom: var(--pad); }

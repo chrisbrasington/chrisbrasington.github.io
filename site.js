@@ -234,6 +234,13 @@
         row.addEventListener('pointerleave', () => clearTimeout(timer));
         // The pin is a link to /reading/ for phones; on the two-pane layout a click only selects it (hover already does)
         row.addEventListener('click', e => {
+            // phones: the pin switches the content between the project list and the book wall
+            if (projects[i] === reading && !twoPane.matches) {
+                e.preventDefault();
+                const on = document.documentElement.classList.toggle('reading-mobile');
+                row.setAttribute('aria-expanded', on);
+                return;
+            }
             if (row.href && twoPane.matches) e.preventDefault();
             if (i !== active) select(i);
             else if (projects[i] === reading && wide) setWide(false);   // expanded: clicking the pin is the only way back
@@ -242,6 +249,8 @@
     });
 
     if (reading) {
+        // leaving the phone layout drops its reading view (it would hide the project list on the desktop)
+        twoPane.addEventListener('change', () => document.documentElement.classList.remove('reading-mobile'));
         reading.querySelector('.wall-expand')?.addEventListener('click', () => setWide(true));
     }
     const wrap = i => (i + rows.length) % rows.length;  // the list loops: past the last row is the first
@@ -547,7 +556,19 @@
     const MIN_COVER = 150;
     const fitWall = wall => {
         const W = wall.clientWidth, H = wall.clientHeight;
-        if (!W || !H) return;
+        if (!W) return;
+        if (!twoPane.matches) {   // phones: CSS picks the columns; only fold a series that would start in the last one
+            const cols = getComputedStyle(wall).gridTemplateColumns.split(' ').length;
+            let at = 0;
+            wall.querySelectorAll('.tile').forEach(el => {
+                const series = el.classList.contains('tile--series');
+                const narrow = series && at % cols === cols - 1;
+                el.classList.toggle('tile--narrow', narrow);
+                at += series && !narrow ? 2 : 1;
+            });
+            return;
+        }
+        if (!H) return;
         const tiles = [...wall.querySelectorAll('.tile')];
         const cells = tiles.reduce((t, el) => t + (el.classList.contains('tile--series') ? 2 : 1), 0);
         const gap = Math.round(Math.min(14, Math.max(6, W / 110)));
