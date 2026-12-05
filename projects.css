@@ -133,7 +133,8 @@ a.gallery__item { cursor: zoom-in; }
 .reading-mobile .reading__secret { display: block; margin-top: 14px; font-size: 1.125rem; font-style: italic; font-stretch: 92%; color: var(--quiet);
     animation: tile-in .6s .1s var(--ease) backwards; }
 .reading-mobile .reading .plate { display: block; margin: 14px calc(-1 * var(--edge)) 0; padding: 20px var(--edge) 32px; background: var(--pc); color: #fff; }
-.reading-mobile .wall { --gap: 8px; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); row-gap: 26px; padding-top: 22px; }
+.reading-mobile .wall { --gap: 8px; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); row-gap: 26px; padding-top: 22px;
+    overflow: visible; }   /* the page scrolls here, not the wall: fans spill out to the screen edge (html clips there) */
 .reading-mobile .wall-card { display: none !important; }
 /* tapped cover: lifted with a white edge (any cover of a fan: it comes out on top), and its details in a sheet at the bottom (site.js) */
 .tile.is-tapped > img { outline: 3px solid #fff; outline-offset: 2px; transform: translateY(-4px) scale(1.04); box-shadow: 0 14px 30px rgb(0 0 0 / 45%); }
@@ -213,6 +214,7 @@ a.gallery__item { cursor: zoom-in; }
     transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
 .tile__none { display: flex; align-items: flex-end; padding: 6px; background: var(--tint); font-size: .6875rem; line-height: 1.2; font-weight: 600; overflow: hidden; }
 .tile:is(:hover, :focus-visible) { z-index: 2; }
+.tile:is(.is-tapped, .is-fanned) { z-index: 3; }   /* phones: the tapped cover (or its fanned series) sits over the neighbouring tiles */
 .tile:focus { outline: none; }
 .tile:focus-visible > img { outline: 3px solid var(--pi); outline-offset: 3px; transform: translateY(-4px) scale(1.06); box-shadow: 0 14px 34px rgb(0 0 0 / 45%); }
 .tile--series:focus-visible .tile__fan img.is-picked { outline: 3px solid var(--pi); outline-offset: 2px; }
