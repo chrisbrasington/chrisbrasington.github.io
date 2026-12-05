@@ -460,7 +460,7 @@ def share_meta(reading, finished, image_version) -> dict:
     titles = [f'{b.title} by {b.author}' if b.author else b.title for b in reading]
     return {
         'title': "What I'm reading — Christopher Brasington",
-        'description': (f'Reading now: {"; ".join(titles)}. ' if titles else '') + f'{finished} books finished since {SINCE.year}.',
+        'description': f'Reading now: {"; ".join(titles)}.' if titles else 'The books I\'ve been reading lately.',
         'url': f'{SITE_URL}/books/',
         'image': f'{SITE_URL}/assets/books/{SHARE_IMAGE.name}?v={image_version}',
         'image_alt': "Covers of the books Christopher is reading now, over a wall of recent reads",
