@@ -954,7 +954,11 @@
             sheet.classList.remove('is-on', 'is-next', 'is-prev');
             void sheet.offsetWidth;   // replay the slide-in for each book
             sheet.classList.add(dir > 0 ? 'is-next' : dir < 0 ? 'is-prev' : 'is-on');
-            if (dir) cover.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            // keep the cover in sight above the sheet (it covers the bottom of the screen): a swipe onto another
+            // row, or a tap on a cover low on the screen, scrolls just enough (sizes from layout, so the slide-in doesn't skew them)
+            cover.style.scrollMarginBottom = `${sheet.offsetHeight + parseFloat(getComputedStyle(sheet).bottom) + 16}px`;
+            cover.style.scrollMarginTop = '16px';
+            cover.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
         };
         wallEl?.addEventListener('click', e => {
             if (twoPane.matches) return;   // desktop: the hover card shows this, and a click opens /reading/
