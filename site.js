@@ -2,7 +2,7 @@
    the lightbox, gallery layout, and on-screen-only video playback.
    Loaded at the end of <body> in index.html, so the page markup already exists when it runs. */
 (() => {
-    document.documentElement.classList.add('js');
+    document.documentElement.classList.add('js');   // also set by a tiny script in <head>, before the first paint
     // The "what I'm reading" pin beside the name is browsed like a project: it sits just above the
     // first one (up from the first project reaches it), but the page still opens on the first project.
     const reading = document.querySelector('.reading');
@@ -57,7 +57,7 @@
     const list = document.querySelector('.projects');
     const cursor = document.querySelector('.cursor');
     const twoPane = matchMedia('(min-width: 960px) and (hover: hover)');
-    let active = 0, timer;
+    let active = HOME, timer;   // index.html marks the first project .is-active already
 
     // Lightbox: card images open enlarged over the preview pane (the list stays usable)
     const box = document.createElement('div');
@@ -582,12 +582,23 @@
             document.querySelectorAll('.wall').forEach(fitWall);
         });
     }
+    // Tell the browser how wide a cover is really drawn, so it loads the 200px file at the default size and
+    // only fetches the 400px one once zoomed in (or on a high-density screen). Rounded up to 20px steps so
+    // dragging the slider doesn't rewrite every image on each pixel; a browser never swaps back to a smaller file.
+    const setSizes = (wall, cell) => {
+        const px = Math.ceil(cell / 20) * 20 + 'px';
+        if (wall.dataset.sizes === px) return;
+        wall.dataset.sizes = px;
+        wall.querySelectorAll('img[srcset]').forEach(img => { img.sizes = px; });
+    };
     const fitWall = wall => {
         const pad = getComputedStyle(wall);
         const W = wall.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight), H = wall.clientHeight;
         if (!W || !wall.clientWidth) return;
         if (!twoPane.matches) {   // phones: CSS picks the columns; only fold a series that would start in the last one
-            const cols = getComputedStyle(wall).gridTemplateColumns.split(' ').length;
+            const tracks = getComputedStyle(wall).gridTemplateColumns.split(' ');
+            const cols = tracks.length;
+            setSizes(wall, parseFloat(tracks[0]) || 120);
             let at = 0;
             wall.querySelectorAll('.tile').forEach(el => {
                 const series = el.classList.contains('tile--series');
@@ -620,6 +631,7 @@
         wall.style.setProperty('--row-gap', rowGap + 'px');
         wall.style.setProperty('--cols', cols);
         wall.style.setProperty('--gap', gap + 'px');
+        setSizes(wall, (W - gap * (cols - 1)) / cols);
         // bigger covers fan out further on hover (1 at the default size)
         wall.style.setProperty('--fan', Math.max(1, ((W - gap * (cols - 1)) / cols / MIN_COVER) ** 1.5).toFixed(2));
     };
@@ -795,5 +807,6 @@
         document.documentElement.classList.add('reading-mobile');
         pin?.setAttribute('aria-expanded', 'true');
     } else if (start !== HOME && !twoPane.matches) projects[start].scrollIntoView({ block: 'start' });  // phones: jump to its band
+    document.documentElement.classList.remove('booting');   // laid out: show the page (see the <head> script)
     requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('ready')));
 })();

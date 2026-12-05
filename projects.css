@@ -13,6 +13,9 @@
     font-display: swap;
 }
 
+/* until site.js has selected a project and placed the tab, show nothing rather than a half-built page */
+.booting body { visibility: hidden; }
+
 :root {
     --paper: #fff;
     --ink: #15181e;

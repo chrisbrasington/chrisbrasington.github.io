@@ -205,7 +205,9 @@ class Renderer:
     def tab(self, t):
         cards = visible(t.get('cards', []))
         # data-tab is the id used in shareable links (?tab=ID)
-        lines = [f'<li class="project" data-tab="{attr(t["id"])}" style="--pc:{attr(t["color"])}">',
+        # the first project starts selected in the HTML, so the first paint (before site.js runs) already shows it
+        active = ' is-active' if self.eager else ''
+        lines = [f'<li class="project{active}" data-tab="{attr(t["id"])}" style="--pc:{attr(t["color"])}">',
                  '    <button class="row" type="button">',
                  f'        <span class="name">{text(t["name"])}</span>']
         if t.get('tech'):
@@ -319,7 +321,8 @@ def render_reading(data: dict) -> str:
         style = f' style="--j:{i}"' if i is not None else ''
         style += f' class="{cls}"' if cls else ''
         style += ''.join(f' data-{k}="{attr(v)}"' for k, v in (info or {}).items() if v)
-        return (f'<img{style} src="{base}-{c["widths"][0]}.webp" srcset="{srcset}" sizes="(min-width: 1600px) 240px, 180px" '
+        # sizes starts at the default cover width; site.js sets the real one as the wall is laid out or zoomed
+        return (f'<img{style} src="{base}-{c["widths"][0]}.webp" srcset="{srcset}" sizes="150px" '
                 f'width="{c["width"]}" height="{c["height"]}" alt="" loading="lazy" decoding="async">')
 
     tiles, year = [], None
