@@ -70,7 +70,7 @@ STORYGRAPH_URL = f'https://app.thestorygraph.com/profile/{STORYGRAPH_USER}'
 USER_AGENT = 'Mozilla/5.0 (X11; Linux x86_64) reading-page-builder'
 SITE_URL = 'https://chrisincode.com'
 SHARE_DIR = ROOT / 'books'        # chrisincode.com/books/: a link preview (Discord, texts) that opens the expanded wall
-SHARE_TARGET = '/?tab=reading&wide=1'
+SHARE_TARGET = '/?tab=reading'      # /books/?wide=1 adds &wide=1 (the expanded wall)
 SHARE_IMAGE = COVER_DIR / 'share.jpg'   # 1200x630 preview: what I'm reading now, over a wall of recent reads
 FONT_FILE = ROOT / 'assets' / 'fonts' / 'mona-sans-latin.woff2'
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
@@ -477,8 +477,8 @@ def share_page(reading, finished, image_version) -> str:
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1b2540">
 <meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url={esc(target)}">
-<script>location.replace({json.dumps(target)})</script>
+<noscript><meta http-equiv="refresh" content="0; url={esc(target)}"></noscript>
+<script>location.replace({json.dumps(target)} + (/[?&]wide=1/.test(location.search) ? '&wide=1' : '') + location.hash)</script>
 </head>
 <body style="background:#1b2540;color:#fff;font:18px system-ui,sans-serif;padding:40px">
 <p><a href="{esc(target)}" style="color:#fff">What I'm reading →</a></p>

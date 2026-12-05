@@ -16,10 +16,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1b2540">
 <meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=/?tab=reading&amp;wide=1">
-<script>location.replace("/?tab=reading&wide=1")</script>
+<noscript><meta http-equiv="refresh" content="0; url=/?tab=reading"></noscript>
+<script>location.replace("/?tab=reading" + (/[?&]wide=1/.test(location.search) ? '&wide=1' : '') + location.hash)</script>
 </head>
 <body style="background:#1b2540;color:#fff;font:18px system-ui,sans-serif;padding:40px">
-<p><a href="/?tab=reading&amp;wide=1" style="color:#fff">What I'm reading →</a></p>
+<p><a href="/?tab=reading" style="color:#fff">What I'm reading →</a></p>
 </body>
 </html>
