@@ -193,8 +193,11 @@
     });
 
     const place = () => {
-        if (projects[active] === reading) return;   // the pin isn't in the list; the cursor hides (see .reading-on)
-        const y = rows[active].getBoundingClientRect().top - list.getBoundingClientRect().top;
+        // The pin isn't in the list, so the hidden cursor (see .reading-on) parks just above the first row:
+        // leaving the pin then slides it down from the top, where the pin is, not from the last row used
+        const y = projects[active] === reading
+            ? rows[HOME].getBoundingClientRect().top - list.getBoundingClientRect().top - cursor.offsetHeight
+            : rows[active].getBoundingClientRect().top - list.getBoundingClientRect().top;
         cursor.style.setProperty('--y', y + 'px');
     };
     const select = i => {
