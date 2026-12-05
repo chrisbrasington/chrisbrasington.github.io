@@ -215,16 +215,69 @@
             timer = setTimeout(() => i !== active && select(i), 70);
         });
         row.addEventListener('pointerleave', () => clearTimeout(timer));
-        // The pin is a link to /reading/: on the two-pane layout the first click shows the wall, the next opens the page
+        // The pin is a link to /reading/ for phones; on the two-pane layout a click only selects it (hover already does)
         row.addEventListener('click', e => {
-            if (i === active) return;
             if (row.href && twoPane.matches) e.preventDefault();
-            select(i);
+            if (i !== active) select(i);
         });
         projects[i].addEventListener('focusin', () => i !== active && select(i));
     });
 
     const wrap = i => (i + rows.length) % rows.length;  // the list loops: past the last row is the first
+
+    // Reading wall keyboard: right from the pin enters the wall (left jumps to its last cover);
+    // left/right step through covers within a row, up/down move by row (nearest cover across).
+    // Stepping past either end of a row, or out of the top/bottom row, goes back to the pin, so it loops.
+    // Escape goes back to the pin; Enter follows the cover's link to /reading/.
+    const pin = reading?.querySelector('.reading__pin');
+    let wallUI = null;   // fan controls, set up with the wall's hover card below
+    const isFan = el => el?.classList?.contains('tile--series');
+    const wallTiles = () => [...reading.querySelectorAll('.wall .tile')];
+    const focusTile = el => {
+        el.focus({ preventScroll: true });
+        el.scrollIntoView({ block: 'nearest' });
+    };
+    const rowStep = (tiles, at, dir) => {
+        const top = el => Math.round(el.getBoundingClientRect().top);
+        const mid = el => { const r = el.getBoundingClientRect(); return r.left + r.width / 2; };
+        const here = top(tiles[at]), x = mid(tiles[at]);
+        const ahead = tiles.filter(el => dir > 0 ? top(el) > here + 2 : top(el) < here - 2);
+        if (!ahead.length) return null;
+        const rowTop = dir > 0 ? Math.min(...ahead.map(top)) : Math.max(...ahead.map(top));
+        return ahead.filter(el => Math.abs(top(el) - rowTop) <= 2)
+            .reduce((a, b) => Math.abs(mid(a) - x) <= Math.abs(mid(b) - x) ? a : b);
+    };
+    const moveInWall = (e, { left, right, updown }) => {
+        const tiles = wallTiles();
+        if (!tiles.length) return false;
+        const el = document.activeElement;
+        const at = tiles.indexOf(el);
+        if (at < 0) {
+            // on the pin (or nothing focused while the wall shows): left/right enter the wall
+            const onPin = el === pin || (projects[active] === reading && el === document.body);
+            if (!onPin || !(left || right)) return false;
+            e.preventDefault();
+            const first = right ? tiles[0] : tiles.at(-1);
+            focusTile(first);
+            if (isFan(first)) wallUI?.enter(first, left);
+            return true;
+        }
+        // inside a series fan, left/right step book by book before moving on
+        if ((left || right) && isFan(el) && wallUI?.step(el, right ? 1 : -1)) { e.preventDefault(); return true; }
+        // left/right stay within the row: past its last (or first) cover they go back to the pin
+        const sameRow = other => other && Math.abs(other.getBoundingClientRect().top - el.getBoundingClientRect().top) <= 2;
+        let next;
+        if (right) next = sameRow(tiles[at + 1]) ? tiles[at + 1] : pin;
+        else if (left) next = sameRow(tiles[at - 1]) ? tiles[at - 1] : pin;
+        else if (updown) next = rowStep(tiles, at, updown) ?? pin;
+        else if (e.key === 'Escape') next = pin;
+        else return false;   // Enter and the rest: the browser's default (follow the link, Tab, ...)
+        e.preventDefault();
+        if (next === pin) { pin.focus(); return true; }
+        focusTile(next);
+        if (isFan(next)) wallUI?.enter(next, left);   // coming in from the right starts at the fan's last book
+        return true;
+    };
     addEventListener('keydown', e => {
         // Arrow keys, plus WASD and j/k/l
         const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
@@ -253,6 +306,7 @@
             return;
         }
         if (!twoPane.matches || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+        if (reading && moveInWall(e, { left, right, updown })) return;
         const onRow = rows.includes(document.activeElement);
         // Right opens the selected project's first image or card enlarged
         if (e.key === 'Enter' && onRow && openLink(projects[active].querySelector('.plate > .links a[href]'))) return;
@@ -497,10 +551,11 @@
         };
         let shown = null;
         const hide = () => { card.hidden = true; card.classList.remove('is-on'); shown = null; };
-        const show = tile => {
-            if (tile === shown) return;
-            shown = tile;
-            const d = tile.dataset;
+        // src: the tile itself, or one cover of a series fan (its own title, author, when, description)
+        const show = (tile, src = tile) => {
+            if (src === shown) return;
+            shown = src;
+            const d = { ...tile.dataset, ...src.dataset };
             const kicker = d.series ? `${d.series} · ${d.count}` : '';
             card.replaceChildren(...[line('kicker', kicker), line('title', d.book), line('author', d.author),
                 line('when', d.when), line('desc', d.desc)].filter(Boolean));
@@ -516,12 +571,69 @@
             void card.offsetWidth;   // restart the fade
             card.classList.add('is-on');
         };
+        // Series fans: the cover under the mouse pops up and the card shows that book
+        let picked = null;
+        const pick = img => {
+            if (img === picked) return;
+            picked?.classList.remove('is-picked');
+            picked = img;
+            img?.classList.add('is-picked');
+        };
+        wall.addEventListener('pointermove', e => {
+            const tile = e.target.closest('.tile');
+            if (!tile) return;
+            if (!tile.classList.contains('tile--series')) { pick(null); show(tile); return; }
+            // the cover that would be on top at this x if nothing were lifted: resting layout (offsetLeft ignores
+            // transforms), read covers stack later-on-top, upcoming ones sit behind them nearest-first
+            const fan = tile.querySelector('.tile__fan');
+            const x = e.clientX - fan.getBoundingClientRect().left;
+            const rank = img => img.classList.contains('is-ahead') ? -(+img.style.getPropertyValue('--j')) : 1000 + +img.style.getPropertyValue('--j');
+            const img = [...fan.querySelectorAll('img')]
+                .filter(im => x >= im.offsetLeft && x < im.offsetLeft + im.offsetWidth)
+                .reduce((a, b) => !a || rank(b) > rank(a) ? b : a, null);
+            pick(img ?? null);
+            show(tile, img && img.dataset.book ? img : tile);
+        });
         wall.addEventListener('pointerover', e => {
             const tile = e.target.closest('.tile');
-            if (tile) show(tile);
+            if (tile && !tile.classList.contains('tile--series')) show(tile);
         });
-        wall.addEventListener('pointerleave', hide);
-        wall.addEventListener('scroll', hide, { passive: true });
+        const fanImgs = tile => [...tile.querySelectorAll('.tile__fan img')];
+        const showPicked = (tile, img) => show(tile, img?.dataset.book ? img : tile);
+        wallUI = {
+            enter(tile, fromEnd) {
+                const imgs = fanImgs(tile);
+                const img = imgs.length ? imgs[fromEnd ? imgs.length - 1 : 0] : null;
+                pick(img);
+                showPicked(tile, img);
+            },
+            step(tile, dir) {
+                const imgs = fanImgs(tile);
+                const at = imgs.indexOf(picked);
+                const next = at < 0 ? null : imgs[at + dir];
+                if (!next) return false;
+                pick(next);
+                showPicked(tile, next);
+                return true;
+            },
+        };
+        wall.addEventListener('pointerout', e => {
+            const tile = e.target.closest('.tile--series');
+            if (tile && !tile.contains(e.relatedTarget)) pick(null);
+        });
+        wall.addEventListener('pointerleave', () => { if (!wall.contains(document.activeElement)) hide(); });
+        wall.addEventListener('focusin', e => {
+            const tile = e.target.closest('.tile');
+            if (tile) { shown = null; show(tile); }
+        });
+        wall.addEventListener('focusout', e => {
+            if (isFan(e.target) && !e.target.contains(e.relatedTarget)) pick(null);
+            if (!wall.contains(e.relatedTarget)) hide();
+        });
+        wall.addEventListener('scroll', () => {
+            const tile = document.activeElement?.closest?.('.tile');
+            if (tile && wall.contains(tile)) { shown = null; showPicked(tile, picked && tile.contains(picked) ? picked : null); } else hide();
+        }, { passive: true });
     });
 
     new ResizeObserver(place).observe(list);

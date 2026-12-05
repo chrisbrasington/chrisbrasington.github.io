@@ -48,7 +48,45 @@
       "book": "Nemesis Games",
       "author": "James S. A. Corey",
       "when": "Reading now",
-      "desc": "The fifth book in the NYT bestselling Expanse series, Nemesis Games drives the crew of the Rocinante apart, and as they struggle to survive, the inner planets fall victim to an enemy's catastrophic plan. Now a Prime Original series. HUGO AWARD WINNER FOR BEST SERIES A thousand worlds have opened, and the greatest land rush in human history has begun. As wave after wave of colonists leave, the power structures of the…"
+      "desc": "The fifth book in the NYT bestselling Expanse series, Nemesis Games drives the crew of the Rocinante apart, and as they struggle to survive, the inner planets fall victim to an enemy's catastrophic plan. Now a Prime Original series. HUGO AWARD WINNER FOR BEST SERIES A thousand worlds have opened, and the greatest land rush in human history has begun. As wave after wave of colonists leave, the power structures of the…",
+      "books": {
+        "leviathan-wakes-james-s-a-corey": {
+          "book": "Leviathan Wakes",
+          "author": "James S. A. Corey",
+          "when": "Finished December 20, 2021",
+          "desc": "From a New York Times bestselling and Hugo award-winning author comes a modern masterwork of science fiction, introducing a captain, his crew, and a detective as they unravel a horrifying solar system wide conspiracy that begins with a single missing girl. Now a Prime Original series. Humanity has colonized the solar system—Mars, the Moon, the Asteroid Belt and beyond—but the stars are still out of our reach. Jim…"
+        },
+        "caliban-s-war-james-s-a-corey": {
+          "book": "Caliban's War",
+          "author": "James S. A. Corey",
+          "when": "Finished November 23, 2023",
+          "desc": "The second book in the NYT bestselling Expanse series, Caliban's War shows a solar system on the brink of war, and the only hope of peace rests on James Holden and the crew of the Rocinante's shoulders. Now a Prime Original series. HUGO AWARD WINNER FOR BEST SERIES We are not alone. On Ganymede, breadbasket of the outer planets, a Martian marine watches as her platoon is slaughtered by a monstrous supersoldier. On…"
+        },
+        "abaddon-s-gate-james-s-a-corey": {
+          "book": "Abaddon's Gate",
+          "author": "James S. A. Corey",
+          "when": "Finished September 7, 2025",
+          "desc": "The third book in the NYT bestselling Expanse series, Abaddon's Gate opens the door to the ruins of an alien gate network, and the crew of the Rocinante may hold the key to unlocking its secrets. Now a Prime Original series. HUGO AWARD WINNER FOR BEST SERIES For generations, the solar system -- Mars, the Moon, the Asteroid Belt -- was humanity's great frontier. Until now. The alien artifact working through its…"
+        },
+        "cibola-burn-james-s-a-corey": {
+          "book": "Cibola Burn",
+          "author": "James S. A. Corey",
+          "when": "Finished December 25, 2025",
+          "desc": "The fourth book in the NYT bestselling Expanse series, Cibola Burn sees the crew of the Rocinante on a new frontier, as the rush to colonize the new planets threatens to outrun law and order and give way to war and chaos. Now a Prime Original series. HUGO AWARD WINNER FOR BEST SERIES Enter a new frontier. \"An empty apartment, a missing family, that's creepy. But this is like finding a military base with no one on…"
+        },
+        "nemesis-games-james-s-a-corey": {
+          "book": "Nemesis Games",
+          "author": "James S. A. Corey",
+          "when": "Reading now",
+          "desc": "The fifth book in the NYT bestselling Expanse series, Nemesis Games drives the crew of the Rocinante apart, and as they struggle to survive, the inner planets fall victim to an enemy's catastrophic plan. Now a Prime Original series. HUGO AWARD WINNER FOR BEST SERIES A thousand worlds have opened, and the greatest land rush in human history has begun. As wave after wave of colonists leave, the power structures of the…"
+        },
+        "babylon-s-ashes-james-s-a-corey": {
+          "book": "Babylon's Ashes",
+          "author": "James S. A. Corey",
+          "when": "Up next",
+          "desc": "The sixth book in the New York Times bestselling Expanse series. NOW A PRIME ORIGINAL SERIES A revolution brewing for generations has begun in fire. It will end in blood. The Free Navy - a violent group of Belters in black-market military ships - has crippled the Earth and begun a campaign of piracy and violence among the outer planets. The colony ships heading for the thousand new worlds on the far side of the…"
+        }
+      }
     },
     {
       "id": "b-the-score-c-thi-nguyen",
@@ -86,7 +124,69 @@
       "book": "The Soldiers of Halla",
       "author": "D.J. MacHale",
       "when": "Finished November 5, 2026",
-      "desc": ""
+      "desc": "",
+      "books": {
+        "the-merchant-of-death-dj-machale": {
+          "book": "The Merchant of Death",
+          "author": "D.J. MacHale",
+          "when": "Finished February 14, 2025",
+          "desc": "Bobby Pendragon is a seemingly normal and somewhat reluctant 14- year-old boy who is swept into an amazing five-year quest."
+        },
+        "the-lost-city-of-faar-d-j-machale": {
+          "book": "The Lost City of Faar",
+          "author": "D. J. MacHale",
+          "when": "Finished January 24, 2026",
+          "desc": "Join Bobby Pendragon once again in his continuing saga of magic and danger. This time he and Uncle Press must stop an underwater war!"
+        },
+        "the-never-war-dj-machale": {
+          "book": "The Never War",
+          "author": "D.J. MacHale",
+          "when": "Finished March 3, 2026",
+          "desc": "The third installment in an epic series of adventures First Earth Fourteen-year-old Bobby Pendragon is a loyal friend, sports star, devoted pet owner -- and Traveler. Along with his uncle Press, Bobby has visited the alternate dimension of Denduron and participated in a civil war. He's also waded through the endangered underwater territory of Cloral. Now Bobby once again finds himself thrust beyond the boundaries of…"
+        },
+        "the-reality-bug-dj-machale": {
+          "book": "The Reality Bug",
+          "author": "D.J. MacHale",
+          "when": "Finished September 5, 2026",
+          "desc": "VIRTUAL REALITY? The territory of Veelox has achieved perfect harmony. Fifteen-year-old Bobby Pendragon arrives on this territory in pursuit of the evil Saint Dane, but all is peaceful on Veelox -- because it's deserted. The inhabitants have discovered a way to enter their own personal dream worlds, where they can be whoever they want, wherever they want. Their bodies lie in stasis while their minds escape to this…"
+        },
+        "black-water-d-j-machale": {
+          "book": "Black Water",
+          "author": "D. J. MacHale",
+          "when": "Finished September 11, 2026",
+          "desc": "Just when Bobby Pendragon thinks he finally understands his purpose as a Traveller he is faced with an impossible choice. Arriving on the beautiful yet primitive territory of Eelong, Bobby finds himself at the bottom of the food chain when he is confronted by the ferocious half-human / half-cat species called Klee. But something is terribly wrong and Bobby soon discovers that the inhabitants of Eelong are in danger…"
+        },
+        "the-rivers-of-zadaa-dj-machale": {
+          "book": "The Rivers of Zadaa",
+          "author": "D.J. MacHale",
+          "when": "Finished September 20, 2026",
+          "desc": "The battle continues. The struggle of good versus evil continues as Bobby Pendragon follows Saint Dane to the territory of Zadaa. Saint Dane's influence has fueled the fire of discontent between two warring tribes: the Rokador and the Batu. This is also the territory where the Traveler Loor lives as a member of the Batu. Together she and Bobby must work to thwart Saint Dane's efforts to destroy Zadaa. But as Bobby…"
+        },
+        "the-quillan-games-dj-machale": {
+          "book": "The Quillan Games",
+          "author": "D.J. MacHale",
+          "when": "Finished October 1, 2026",
+          "desc": "With more questions than answers about Saint Dane, Bobby travels to the territory of Quillan and is forced to play games where only the winner survives."
+        },
+        "the-pilgrims-of-rayne-dj-machale": {
+          "book": "The Pilgrims of Rayne",
+          "author": "D.J. MacHale",
+          "when": "Finished October 11, 2026",
+          "desc": "When Bobby Pendragon first arrives on the tropical world of Ibara, he finds paradise. There is beauty all around and the people of Ibara are blissfully happy. It's not long before Bobby discovers, however, that they are also blissfully...oblivious. The leaders of Ibara are keeping a devastating secret from their people, one that gives Saint Dane all the opportunity he needs to launch his final assault on Halla…"
+        },
+        "raven-rise-dj-machale": {
+          "book": "Raven Rise",
+          "author": "D.J. MacHale",
+          "when": "Finished October 26, 2026",
+          "desc": "The seemingly normal fourteen-year-old Bobby Pendragon is swept into an alternate dimension and becomes a Traveler, and it is up to him to travel from place to place to save not just Earth but the entire universe from the evil Saint Dane."
+        },
+        "the-soldiers-of-halla-dj-machale": {
+          "book": "The Soldiers of Halla",
+          "author": "D.J. MacHale",
+          "when": "Finished November 5, 2026",
+          "desc": ""
+        }
+      }
     },
     {
       "id": "s-tolkien",
@@ -108,7 +208,45 @@
       "book": "The Silmarillion",
       "author": "J. R. R. Tolkien",
       "when": "Finished August 30, 2026",
-      "desc": ""
+      "desc": "",
+      "books": {
+        "the-hobbit-jrr-tolkien": {
+          "book": "The Hobbit",
+          "author": "J. R. R. Tolkien",
+          "when": "Finished February 2, 2026",
+          "desc": "The stirring adventure that begins The Lord of the Rings, the greatest fantasy epic of all time When Thorin Oakenshield and his band of dwarves embark upon a dangerous quest to reclaim the hoard of gold stolen from them by the evil dragon Smaug, Gandalf the wizard suggests an unlikely accomplice: Bilbo Baggins, an unassuming Hobbit dwelling in peaceful Hobbiton. Along the way, the company faces trolls, goblins…"
+        },
+        "the-fellowship-of-the-ring-the-lord-of-the-rings-book-1-j-r-r-tolkien": {
+          "book": "The Fellowship of the Ring (The Lord of the Rings, Book 1)",
+          "author": "J. R. R. Tolkien",
+          "when": "Finished February 26, 2026",
+          "desc": "Darkness Will Bind Them... watch The Lord of the Rings: The Rings of Power season 2 on Prime Video"
+        },
+        "the-two-towers-jrr-tolkien": {
+          "book": "The Two Towers",
+          "author": "J. R. R. Tolkien",
+          "when": "Finished May 30, 2026",
+          "desc": "Begin your journey into Middle-earth... The inspiration for the upcoming original series on Prime Video, The Lord of the Rings: The Rings of Power. The Two Towers is the second part of J.R.R. Tolkien’s epic adventure The Lord of the Rings. One Ring to rule them all, One Ring to find them, One Ring to bring them all and in the darkness bind them. Frodo and his Companions of the Ring have been beset by danger during…"
+        },
+        "the-return-of-the-king-the-lord-of-the-rings-book-3-j-r-r-tolkien": {
+          "book": "The Return Of The King",
+          "author": "J. R. R. Tolkien",
+          "when": "Finished August 2, 2026",
+          "desc": "Begin your journey into Middle-earth. The inspiration for the upcoming original series on Prime Video, The Lord of the Rings: The Rings of Power. The Return of the King is the third part of J.R.R. Tolkien’s epic adventure The Lord of the Rings. One Ring to rule them all, One Ring to find them, One Ring to bring them all and in the darkness bind them. The Dark Lord has risen, and as he unleashes hordes of Orcs to…"
+        },
+        "the-silmarillion-1977": {
+          "book": "The Silmarillion",
+          "author": "J. R. R. Tolkien",
+          "when": "Finished August 30, 2026",
+          "desc": ""
+        },
+        "the-children-of-h-rin-j-r-r-tolkien": {
+          "book": "The Children Of Húrin",
+          "author": "J. R. R. Tolkien",
+          "when": "Up next",
+          "desc": "One of the three 'Great Tales' of the Elder Days, J.R.R. Tolkien's The Children of Húrin takes place in Middle-earth thousands of years before the events of The Hobbit and The Lord of the Rings. The Children of Húrin is the first complete book by Tolkien since the 1977 publication of The Silmarillion. Six thousand years before the One Ring is destroyed, Middle-earth lies under the shadow of the Dark Lord Morgoth…"
+        }
+      }
     },
     {
       "id": "b-the-luminous-dead-caitlin-starling",
@@ -143,7 +281,45 @@
       "book": "Equal Rites",
       "author": "Terry Pratchett",
       "when": "Finished May 4, 2026",
-      "desc": "Terry Pratchett's profoundly irreverent, bestselling novels have garnered him a revered position in the halls of parody next to the likes of Mark Twain, Kurt Vonnegut, Douglas Adams, and Carl Hiaasen. In Equal Rites, a dying wizard tries to pass on his powers to an eighth son of an eighth son, who is just at that moment being born. The fact that the son is actually a daughter is discovered just a little too late."
+      "desc": "Terry Pratchett's profoundly irreverent, bestselling novels have garnered him a revered position in the halls of parody next to the likes of Mark Twain, Kurt Vonnegut, Douglas Adams, and Carl Hiaasen. In Equal Rites, a dying wizard tries to pass on his powers to an eighth son of an eighth son, who is just at that moment being born. The fact that the son is actually a daughter is discovered just a little too late.",
+      "books": {
+        "the-light-fantastic-terry-pratchett": {
+          "book": "The Light Fantastic",
+          "author": "Terry Pratchett",
+          "when": "Finished November 30, 2015",
+          "desc": "Terry Pratchett's profoundly irreverent novels are consistent number one bestsellers in England, where they have garnered him a revered position in the halls of parody next to Mark Twain, Kurt Vonnegut, Douglas Adams, and Carl Hiaasen. In The Light Fantastic only one individual can save the world from a disastrous collision. Unfortunately, the hero happens to be the singularly inept wizard Rincewind, who was last…"
+        },
+        "reaper-man-terry-pratchett": {
+          "book": "Reaper Man",
+          "author": "Terry Pratchett",
+          "when": "Finished July 16, 2016",
+          "desc": "When the Grim Reaper begins to ponder the existential, his Discworld bosses send him off with best wishes and a well-earned gold watch. Death is now having the time of his life, but like every cutback in public service, Death's demise soon leads to chaos and unrest. The 11th novel of Pratchett's Discworld series. (August)"
+        },
+        "mort-terry-pratchett": {
+          "book": "Mort",
+          "author": "Terry Pratchett",
+          "when": "Finished November 2, 2016",
+          "desc": "New York Times bestselling author Terry Pratchett makes Death a central character in Mort, his fourth sojourn to Discworld, the fantasy cosmos where even the angel of darkness needs some assistance. Death comes to everyone eventually on Discworld. And now he's come to Mort with an offer the young man can't refuse. (No, literally, can't refuse since being dead isn't exactly compulsory.) Actually, it's a pretty good…"
+        },
+        "sourcery-terry-pratchett": {
+          "book": "Sourcery",
+          "author": "Terry Pratchett",
+          "when": "Finished March 13, 2026",
+          "desc": "“Delightful. . . logically illogical as only Terry Pratchett can write.”—Anne McCaffrey Will the most unlikely hero in all of Discworld save the universe once again . . . or has his luck finally run out in this wildly funny installment in Sir Terry Pratchett’s internationally bestselling series, a hilarious mix of magic, mayhem, and Luggage. Once upon a time, there was an eighth son of an eighth son who was, of…"
+        },
+        "equal-rites-terry-pratchett": {
+          "book": "Equal Rites",
+          "author": "Terry Pratchett",
+          "when": "Finished May 4, 2026",
+          "desc": "Terry Pratchett's profoundly irreverent, bestselling novels have garnered him a revered position in the halls of parody next to the likes of Mark Twain, Kurt Vonnegut, Douglas Adams, and Carl Hiaasen. In Equal Rites, a dying wizard tries to pass on his powers to an eighth son of an eighth son, who is just at that moment being born. The fact that the son is actually a daughter is discovered just a little too late."
+        },
+        "men-at-arms-terry-pratchett": {
+          "book": "Men At Arms",
+          "author": "Terry Pratchett",
+          "when": "Up next",
+          "desc": "A Young Dwarf's Dream Corporal Carrot has been promoted! He's now in charge of the new recruits guarding Ankh-Morpork, Discworld's greatest city, from Barbarian Tribes, Miscellaneous Marauders, unlicensed Thieves, and such. It's a big job, particularly for an adopted dwarf. But an even bigger job awaits. An ancient document has just revealed that Ankh-Morpork, ruled for decades by Disorganized crime, has a secret…"
+        }
+      }
     },
     {
       "id": "s-dune",
@@ -163,7 +339,33 @@
       "book": "Dune",
       "author": "Frank Herbert",
       "when": "Finished April 22, 2026",
-      "desc": "• DUNE: PART TWO • THE MAJOR MOTION PICTURE Directed by Denis Villeneuve, screenplay by Denis Villeneuve and Jon Spaihts, based on the novel Dune by Frank Herbert • Starring Timothée Chalamet, Zendaya, Rebecca Ferguson, Josh Brolin, Austin Butler, Florence Pugh, Dave Bautista, Christopher Walken, Stephen McKinley Henderson, Léa Seydoux, with Stellan Skarsgård, with Charlotte Rampling, and Javier Bardem A deluxe…"
+      "desc": "• DUNE: PART TWO • THE MAJOR MOTION PICTURE Directed by Denis Villeneuve, screenplay by Denis Villeneuve and Jon Spaihts, based on the novel Dune by Frank Herbert • Starring Timothée Chalamet, Zendaya, Rebecca Ferguson, Josh Brolin, Austin Butler, Florence Pugh, Dave Bautista, Christopher Walken, Stephen McKinley Henderson, Léa Seydoux, with Stellan Skarsgård, with Charlotte Rampling, and Javier Bardem A deluxe…",
+      "books": {
+        "dune-frank-herbert": {
+          "book": "Dune",
+          "author": "Frank Herbert",
+          "when": "Finished April 22, 2026",
+          "desc": "• DUNE: PART TWO • THE MAJOR MOTION PICTURE Directed by Denis Villeneuve, screenplay by Denis Villeneuve and Jon Spaihts, based on the novel Dune by Frank Herbert • Starring Timothée Chalamet, Zendaya, Rebecca Ferguson, Josh Brolin, Austin Butler, Florence Pugh, Dave Bautista, Christopher Walken, Stephen McKinley Henderson, Léa Seydoux, with Stellan Skarsgård, with Charlotte Rampling, and Javier Bardem A deluxe…"
+        },
+        "dune-messiah-frank-herbert": {
+          "book": "Dune Messiah",
+          "author": "Frank Herbert",
+          "when": "Up next",
+          "desc": "The sisterhood of the Bene Gesserit plots to seize control of the galaxy-wide empire of their supernatural leader, while on Arrakis, the Maud'dib, the heir to an unimaginable power, confronts new challenges."
+        },
+        "children-of-dune-frank-herbert": {
+          "book": "Children of Dune",
+          "author": "Frank Herbert",
+          "when": "Not read yet",
+          "desc": "Climactic volume of the Dune trilogy in which an alien society achieves ecological salvation. Copyright © Libri GmbH. All rights reserved."
+        },
+        "god-emperor-of-dune-frank-herbert": {
+          "book": "God Emperor of Dune",
+          "author": "Frank Herbert",
+          "when": "Not read yet",
+          "desc": "Leto II, God Emperor of Dune, trades his humanity for immortality and desperately attempts to save humankind, in spite of a rising rebellion led by Siona who is unaware of her own destined role in preserving the future."
+        }
+      }
     },
     {
       "id": "b-life-in-five-senses-gretchen-rubin",
@@ -208,7 +410,27 @@
       "book": "The Final Empire",
       "author": "Brandon Sanderson",
       "when": "Finished January 26, 2026",
-      "desc": "Now with over 10 million copies sold, The Mistborn Series has the thrills of a heist story, the twistiness of political intrigue, and the epic scale of a landmark fantasy saga. Once, a hero arose to save the world. He failed. Ever since, the world has been a wasteland of ash and mist controlled by the immortal emperor known as the Lord Ruler. But hope survives. A new uprising is forming, one built around the…"
+      "desc": "Now with over 10 million copies sold, The Mistborn Series has the thrills of a heist story, the twistiness of political intrigue, and the epic scale of a landmark fantasy saga. Once, a hero arose to save the world. He failed. Ever since, the world has been a wasteland of ash and mist controlled by the immortal emperor known as the Lord Ruler. But hope survives. A new uprising is forming, one built around the…",
+      "books": {
+        "mistborn-brandon-sanderson": {
+          "book": "The Final Empire",
+          "author": "Brandon Sanderson",
+          "when": "Finished January 26, 2026",
+          "desc": "Now with over 10 million copies sold, The Mistborn Series has the thrills of a heist story, the twistiness of political intrigue, and the epic scale of a landmark fantasy saga. Once, a hero arose to save the world. He failed. Ever since, the world has been a wasteland of ash and mist controlled by the immortal emperor known as the Lord Ruler. But hope survives. A new uprising is forming, one built around the…"
+        },
+        "the-well-of-ascension-brandon-sanderson": {
+          "book": "The Well of Ascension",
+          "author": "Brandon Sanderson",
+          "when": "Up next",
+          "desc": "Now with over 10 million copies sold, The Mistborn Series has the thrills of a heist story, the twistiness of political intrigue, and the epic scale of a landmark fantasy saga. They did the impossible, ending the thousand-year reign of the godlike Lord Ruler. Now Vin, the former street urchin turned powerful Mistborn, and Elend Venture, the idealistic young nobleman who loves her, must build a healthy new society in…"
+        },
+        "the-hero-of-ages-brandon-sanderson": {
+          "book": "The Hero of Ages",
+          "author": "Brandon Sanderson",
+          "when": "Not read yet",
+          "desc": "Now with over 10 million copies sold, The Mistborn Series has the thrills of a heist story, the twistiness of political intrigue, and the epic scale of a landmark fantasy saga. Vin fulfilled the prophecy and released the power gathered in the Well of Ascension. But it was all a trick, and now the godlike being Ruin has been unleashed on the world, bent on its destruction by earthquake and Fire. Having escaped death…"
+        }
+      }
     },
     {
       "id": "b-the-nine-billion-names-of-god-arthur-charles-clarke",
@@ -437,7 +659,39 @@
       "book": "Rogue Protocol",
       "author": "Martha Wells",
       "when": "Finished July 8, 2025",
-      "desc": "Rogue Protocol is the third entry in Martha Wells's Hugo, Nebula, Alex, and Locus Award-winning, New York Times and USA Today bestselling series, The Murderbot Diaries. Starring a human-like android who keeps getting sucked back into adventure after adventure, though it just wants to be left alone, away from humanity and small talk. Who knew being a heartless killing machine would present so many moral dilemmas?…"
+      "desc": "Rogue Protocol is the third entry in Martha Wells's Hugo, Nebula, Alex, and Locus Award-winning, New York Times and USA Today bestselling series, The Murderbot Diaries. Starring a human-like android who keeps getting sucked back into adventure after adventure, though it just wants to be left alone, away from humanity and small talk. Who knew being a heartless killing machine would present so many moral dilemmas?…",
+      "books": {
+        "all-systems-red-martha-wells": {
+          "book": "All Systems Red",
+          "author": "Martha Wells",
+          "when": "Finished February 6, 2025",
+          "desc": "A New York Times and USA Today Bestseller Winner: 2018 Hugo Award for Best Novella Winner: 2018 Nebula Award for Best Novella Winner: 2018 Alex Award Winner: 2018 Locus Award One of the Verge's Best Books of 2017 A murderous android discovers itself in All Systems Red, a tense science fiction adventure by Martha Wells that interrogates the roots of consciousness through Artificial Intelligence. &quot;As a heartless…"
+        },
+        "artificial-condition-martha-wells": {
+          "book": "Artificial Condition",
+          "author": "Martha Wells",
+          "when": "Finished June 30, 2025",
+          "desc": "A USA Today bestseller The \"I love Murderbot!\" —Ann Leckie Artificial Condition is the follow-up to Martha Wells's Hugo, Nebula, Alex, and Locus Award-winning, New York Times bestselling All Systems Red It has a dark past—one in which a number of humans were killed. A past that caused it to christen itself “Murderbot”. But it has only vague memories of the massacre that spawned that title, and it wants to know more…"
+        },
+        "rogue-protocol-martha-wells": {
+          "book": "Rogue Protocol",
+          "author": "Martha Wells",
+          "when": "Finished July 8, 2025",
+          "desc": "Rogue Protocol is the third entry in Martha Wells's Hugo, Nebula, Alex, and Locus Award-winning, New York Times and USA Today bestselling series, The Murderbot Diaries. Starring a human-like android who keeps getting sucked back into adventure after adventure, though it just wants to be left alone, away from humanity and small talk. Who knew being a heartless killing machine would present so many moral dilemmas?…"
+        },
+        "exit-strategy-martha-wells": {
+          "book": "Exit Strategy",
+          "author": "Martha Wells",
+          "when": "Up next",
+          "desc": "Martha Wells returns to her Hugo, Nebula, Alex, and Locus Award-winning, New York Times and USA Today bestselling series, The Murderbot Diaries, in Exit Strategy. Murderbot wasn’t programmed to care. So, its decision to help the only human who ever showed it respect must be a system glitch, right? Having traveled the width of the galaxy to unearth details of its own murderous transgressions, as well as those of the…"
+        },
+        "network-effect-martha-wells": {
+          "book": "Network Effect",
+          "author": "Martha Wells",
+          "when": "Not read yet",
+          "desc": "WINNER of the 2021 Hugo, Nebula and Locus Awards! The first full-length novel in Martha Wells' New York Times and USA Today bestselling Murderbot Diaries series. An Amazon Best of the Year So Far Pick Named a Best of 2020 Pick for NPR | Book Riot | Polygon “I caught myself rereading my favorite parts... and I can’t recommend it enough.” —The New York Times You know that feeling when you’re at work, and you’ve had…"
+        }
+      }
     },
     {
       "id": "b-the-pedestrian-ray-bradbury",
@@ -475,7 +729,63 @@
       "book": "Spice and Wolf, Vol. 8 (light novel)",
       "author": "Isuna Hasekura",
       "when": "Finished May 11, 2025",
-      "desc": "Hearing rumors of a 'leg bone of the wolf' being used as an artifact of the Church to showcase its power, Lawrence and Holo head to the site to gather more information. Holo can't just turn away from what might be a relic of her own kind, after all. Of course, upon arrival, the travelers find that the town is the center of a giant trade dispute! Seems that Col will be getting a lesson in microeconomics!"
+      "desc": "Hearing rumors of a 'leg bone of the wolf' being used as an artifact of the Church to showcase its power, Lawrence and Holo head to the site to gather more information. Holo can't just turn away from what might be a relic of her own kind, after all. Of course, upon arrival, the travelers find that the town is the center of a giant trade dispute! Seems that Col will be getting a lesson in microeconomics!",
+      "books": {
+        "spice-and-wolf-vol-1-light-novel-isuna-hasekura": {
+          "book": "Spice and Wolf, Vol. 1 (light novel)",
+          "author": "Isuna Hasekura",
+          "when": "Finished November 1, 2024",
+          "desc": "The life of a traveling merchant is a lonely one, a fact with which Kraft Lawrence is well acquainted. Wandering from town to town with just his horse, cart, and whatever wares have come his way, the peddler has pretty well settled into his routine-that is, until the night Lawrence finds a wolf goddess asleep in his cart. Taking the form of a fetching girl with wolf ears and a tail, Holo has wearied of tending to…"
+        },
+        "spice-and-wolf-vol-2-light-novel-isuna-hasekura": {
+          "book": "Spice and Wolf, Vol. 2 (light novel)",
+          "author": "Isuna Hasekura",
+          "when": "Finished November 20, 2024",
+          "desc": "Following his good fortune in Pazzio, Lawrence is confident that he is on the path to realizing his dream of becoming a town merchant. One ill-informed business decision, though, leaves him teetering on the brink of bankruptcy and ruin! With no assets to his name - other than the cunning of his fetching traveling companion, Holo the Wisewolf - Lawrence may need to resort to illicit means to put his affairs in order…"
+        },
+        "spice-and-wolf-vol-3-light-novel-isuna-hasekura": {
+          "book": "Spice and Wolf, Vol. 3 (light novel)",
+          "author": "Isuna Hasekura",
+          "when": "Finished December 6, 2024",
+          "desc": "Having narrowly escaped financial ruin, Lawrence turns his attention to helping Holo find her ancient homeland in the North. But how long can a traveling merchant afford to wander the countryside looking for a village that he suspects may have ceased to exist long ago? When a rival merchant sets his sights on Lawrence's beautiful companion, though, can Lawrence truly be confident that Holo will remain by his side?…"
+        },
+        "spice-and-wolf-vol-4-light-novel-isuna-hasekura": {
+          "book": "Spice and Wolf, Vol. 4 (light novel)",
+          "author": "Isuna Hasekura",
+          "when": "Finished January 1, 2025",
+          "desc": "Continuing their journey north, Lawrence and Holo stop in the village of Tereo in hopes of finding a local abbey where they might uncover more information regarding the fate of Holo's ancient home, Yoitsu. Soon after their arrival, though, the companions are caught up in a local dispute between Tereo and the neighboring town of Enberch that could cost Lawrence and Holo both their fortunes and their lives! With the…"
+        },
+        "spice-and-wolf-vol-5-light-novel-isuna-hasekura": {
+          "book": "Spice and Wolf, Vol. 5 (light novel)",
+          "author": "Isuna Hasekura",
+          "when": "Finished January 30, 2025",
+          "desc": "Arriving in the town of Lenos, Lawrence and Holo take a respite from their travels north - but a true businessman never rests! It isn't long before an opportunity for profit presents itself to Lawrence, one that could fulfill his dreams of owning his own establishment. But as always, the promise of great reward carries great risk - and risk is never greater than when one plans to use a wisewolf as collateral! As…"
+        },
+        "spice-and-wolf-vol-6-light-novel-isuna-hasekura": {
+          "book": "Spice and Wolf, Vol. 6 (light novel)",
+          "author": "Isuna Hasekura",
+          "when": "Finished March 7, 2025",
+          "desc": "As Holo and Lawrence begin the final leg of their journey, Lawrence decides to accompany Holo to her ancient home of Yoitsu, if only to forestall their parting just a bit longer. Boarding a ship from the port of Lenos (much to the chagrin of the wisewolf, who is none too fond of water!), the pair's fate becomes entangled with that of a boy named Col, whose tale of his circumstances - combined with the gossip of the…"
+        },
+        "spice-and-wolf-vol-7-light-novel-isuna-hasekura": {
+          "book": "Spice and Wolf, Vol. 7 (light novel)",
+          "author": "Isuna Hasekura",
+          "when": "Finished April 1, 2025",
+          "desc": "In a break from Lawrence and Holo's ongoing adventures, author Isuna Hasekura presents \"Side Colors\", a series of short vignettes focusing on the fans' favorite characters."
+        },
+        "spice-and-wolf-vol-8-light-novel-isuna-hasekura": {
+          "book": "Spice and Wolf, Vol. 8 (light novel)",
+          "author": "Isuna Hasekura",
+          "when": "Finished May 11, 2025",
+          "desc": "Hearing rumors of a 'leg bone of the wolf' being used as an artifact of the Church to showcase its power, Lawrence and Holo head to the site to gather more information. Holo can't just turn away from what might be a relic of her own kind, after all. Of course, upon arrival, the travelers find that the town is the center of a giant trade dispute! Seems that Col will be getting a lesson in microeconomics!"
+        },
+        "spice-and-wolf-vol-9-light-novel-isuna-hasekura": {
+          "book": "Spice and Wolf, Vol. 9 (light novel)",
+          "author": "Isuna Hasekura",
+          "when": "Up next",
+          "desc": "The capture of a narwhal and the ensuing power struggle between the northern and southern districts of Kerube has Lawrence caught in the middle! Backed into a corner by his own trade guild, can the merchant find a way to extricate himself from this delicate situation? And what of the wolf bone from Holo's pack? Can the Wisewolf of Yoitsu manage to keep her rage and frustration in check?"
+        }
+      }
     },
     {
       "id": "b-the-body",
@@ -702,7 +1012,27 @@
       "book": "Dead Silence",
       "author": "S.A. Barnes",
       "when": "Finished December 5, 2023",
-      "desc": "A Best Book of 2022 by the New York Public Library • One of the Best SFF Books of 2022 (Gizmodo) • One of the Best SF Mysteries of 2022 (CrimeReads) • A GoodReads Choice Award finalist for Best Science Fiction! Titanic meets Event Horizon in this SF horror novel in which a woman and her crew board a decades-lost luxury cruiser and find the wreckage of a nightmare that hasn't yet ended. Claire Kovalik is days away…"
+      "desc": "A Best Book of 2022 by the New York Public Library • One of the Best SFF Books of 2022 (Gizmodo) • One of the Best SF Mysteries of 2022 (CrimeReads) • A GoodReads Choice Award finalist for Best Science Fiction! Titanic meets Event Horizon in this SF horror novel in which a woman and her crew board a decades-lost luxury cruiser and find the wreckage of a nightmare that hasn't yet ended. Claire Kovalik is days away…",
+      "books": {
+        "dead-silence": {
+          "book": "Dead Silence",
+          "author": "S.A. Barnes",
+          "when": "Finished December 5, 2023",
+          "desc": "A Best Book of 2022 by the New York Public Library • One of the Best SFF Books of 2022 (Gizmodo) • One of the Best SF Mysteries of 2022 (CrimeReads) • A GoodReads Choice Award finalist for Best Science Fiction! Titanic meets Event Horizon in this SF horror novel in which a woman and her crew board a decades-lost luxury cruiser and find the wreckage of a nightmare that hasn't yet ended. Claire Kovalik is days away…"
+        },
+        "ghost-station-sa-barnes": {
+          "book": "Ghost Station",
+          "author": "S.A. Barnes",
+          "when": "Up next",
+          "desc": "A crew must try to survive on an ancient, abandoned planet in the latest space horror novel from S.A. Barnes, acclaimed author of Dead Silence. An abandoned plant. A hidden past. A deadly danger. Psychologist Dr. Ophelia Bray has dedicated her life to the study and prevention of ERS—the most famous case of which resulted in the brutal murders of twenty-nine people. It's personal to her, and when she's assigned to a…"
+        },
+        "cold-eternity-sa-barnes": {
+          "book": "Cold Eternity",
+          "author": "S.A. Barnes",
+          "when": "Not read yet",
+          "desc": "&quot;You'll want to read this one with the lights on.&quot;—Katee Robert, New York Times bestselling author Cold Eternity is the instant USA Today bestselling space horror from S.A. Barnes, perfect for fans of Severance, where desperation for eternal life leads to a fate worse than death... Halley is on the run from an interplanetary political scandal that has put a huge target on her back. She heads for what seems…"
+        }
+      }
     },
     {
       "id": "s-andy-weir",
@@ -721,7 +1051,27 @@
       "book": "Project Hail Mary",
       "author": "Andy Weir",
       "when": "Finished April 12, 2023",
-      "desc": "#1 NEW YORK TIMES BESTSELLER • From the author of The Martian, a lone astronaut must save the earth from disaster in this “propulsive” (Entertainment Weekly), cinematic thriller full of suspense, humor, and fascinating science—in development as a major motion picture starring Ryan Gosling. HUGO AWARD FINALIST • ONE OF THE YEAR’S BEST BOOKS: Bill Gates, GatesNotes, New York Public Library, Parade, Newsweek, Polygon…"
+      "desc": "#1 NEW YORK TIMES BESTSELLER • From the author of The Martian, a lone astronaut must save the earth from disaster in this “propulsive” (Entertainment Weekly), cinematic thriller full of suspense, humor, and fascinating science—in development as a major motion picture starring Ryan Gosling. HUGO AWARD FINALIST • ONE OF THE YEAR’S BEST BOOKS: Bill Gates, GatesNotes, New York Public Library, Parade, Newsweek, Polygon…",
+      "books": {
+        "the-martian-andy-weir": {
+          "book": "The Martian",
+          "author": "Andy Weir",
+          "when": "Finished November 15, 2015",
+          "desc": "Nominated as one of America’s best-loved novels by PBS’s The Great American Read Six days ago, astronaut Mark Watney became one of the first people to walk on Mars. Now, he's sure he'll be the first person to die there. After a dust storm nearly kills him and forces his crew to evacuate while thinking him dead, Mark finds himself stranded and completely alone with no way to even signal Earth that he’s alive—and even…"
+        },
+        "project-hail-mary-andy-weir": {
+          "book": "Project Hail Mary",
+          "author": "Andy Weir",
+          "when": "Finished April 12, 2023",
+          "desc": "#1 NEW YORK TIMES BESTSELLER • From the author of The Martian, a lone astronaut must save the earth from disaster in this “propulsive” (Entertainment Weekly), cinematic thriller full of suspense, humor, and fascinating science—in development as a major motion picture starring Ryan Gosling. HUGO AWARD FINALIST • ONE OF THE YEAR’S BEST BOOKS: Bill Gates, GatesNotes, New York Public Library, Parade, Newsweek, Polygon…"
+        },
+        "artemis-andy-weir": {
+          "book": "Artemis",
+          "author": "Andy Weir",
+          "when": "Up next",
+          "desc": "The bestselling author of The Martian returns with an irresistible new near-future thriller—a heist story set on the moon. Jasmine Bashara never signed up to be a hero. She just wanted to get rich. Not crazy, eccentric-billionaire rich, like many of the visitors to her hometown of Artemis, humanity’s first and only lunar colony. Just rich enough to move out of her coffin-sized apartment and eat something better than…"
+        }
+      }
     },
     {
       "id": "s-an-elderly-lady",
@@ -738,7 +1088,21 @@
       "book": "An Elderly Lady Must Not Be Crossed",
       "author": "Helene Tursten",
       "when": "Finished January 23, 2023",
-      "desc": "Don’t let her age fool you. Maud may be nearly ninety, but if you cross her, this elderly lady is more sinister than sweet. Just when things have finally cooled down for 88-year-old Maud after the disturbing discovery of a dead body in her apartment in Gothenburg, a couple of detectives return to her doorstep. Though Maud dodges their questions with the skill of an Olympic gymnast a fifth of her age, she wonders if…"
+      "desc": "Don’t let her age fool you. Maud may be nearly ninety, but if you cross her, this elderly lady is more sinister than sweet. Just when things have finally cooled down for 88-year-old Maud after the disturbing discovery of a dead body in her apartment in Gothenburg, a couple of detectives return to her doorstep. Though Maud dodges their questions with the skill of an Olympic gymnast a fifth of her age, she wonders if…",
+      "books": {
+        "an-elderly-lady-is-up-to-no-good-helene-tursten": {
+          "book": "An Elderly Lady Is Up to No Good",
+          "author": "Helene Tursten",
+          "when": "Finished January 23, 2023",
+          "desc": "Maud is an irascible 88-year-old Swedish woman with no family, no friends, and... no qualms about a little murder. This funny, irreverent story collection by Helene Tursten, author of the Irene Huss investigations, features two-never-before translated stories that will keep you laughing all the way to the retirement home. Ever since her darling father's untimely death when she was only eighteen, Maud has lived in…"
+        },
+        "an-elderly-lady-must-not-be-crossed-helene-tursten": {
+          "book": "An Elderly Lady Must Not Be Crossed",
+          "author": "Helene Tursten",
+          "when": "Finished January 23, 2023",
+          "desc": "Don’t let her age fool you. Maud may be nearly ninety, but if you cross her, this elderly lady is more sinister than sweet. Just when things have finally cooled down for 88-year-old Maud after the disturbing discovery of a dead body in her apartment in Gothenburg, a couple of detectives return to her doorstep. Though Maud dodges their questions with the skill of an Olympic gymnast a fifth of her age, she wonders if…"
+        }
+      }
     },
     {
       "id": "b-effortless-greg-mckeown",

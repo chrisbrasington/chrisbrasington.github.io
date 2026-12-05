@@ -153,6 +153,19 @@ footer { padding-top: 48px; padding-bottom: 40px; }
 .stack li:hover img, .stack li:hover .cover-none { transform: translateY(-8px) scale(1.12); box-shadow: 0 12px 26px rgb(0 0 0 / 35%); }
 .stack--ahead ul:hover li img { filter: none; opacity: .95; }
 
+/* hover card for covers in a series stack (reading.js) */
+.peek { position: fixed; z-index: 100; width: min(320px, calc(100vw - 16px)); padding: 14px 16px 16px; pointer-events: none;
+    border: 1px solid var(--line); border-radius: calc(var(--radius) + 2px); background: var(--paper); color: var(--ink);
+    box-shadow: 0 16px 44px rgb(0 0 0 / 22%); }
+.peek.is-on { animation: peek-in .2s var(--ease); }
+.peek__title { font-size: 1.0625rem; line-height: 1.25; font-weight: 720; text-wrap: balance; }
+.peek__author { margin-top: 2px; font-size: .9375rem; color: var(--quiet); }
+.peek__when { margin-top: 6px; font-size: .8125rem; font-weight: 600; color: var(--accent); }
+.peek__desc { margin-top: 10px; font-size: .875rem; line-height: 1.45; color: var(--quiet);
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 9; line-clamp: 9; overflow: hidden; }
+@keyframes peek-in { from { opacity: 0; transform: translateY(4px); } }
+.stack li:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; z-index: 50; }
+
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; animation: none !important; }
 }

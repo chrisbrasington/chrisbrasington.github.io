@@ -18,6 +18,46 @@
         items.forEach(el => seen.observe(el));
     }
 
+    // Peek: hovering (or focusing) a cover in a series stack shows its title, author, date and description
+    const peek = document.createElement('div');
+    peek.className = 'peek';
+    peek.hidden = true;
+    peek.setAttribute('aria-hidden', 'true');
+    document.body.append(peek);
+    let peeked = null;
+    const showPeek = li => {
+        if (li === peeked) return;
+        peeked = li;
+        const d = li.dataset;
+        peek.replaceChildren(...[['title', d.book, 'h4'], ['author', d.author], ['when', d.when], ['desc', d.desc]]
+            .filter(([, text]) => text).map(([cls, text, tag = 'p']) => {
+                const el = document.createElement(tag);
+                el.className = 'peek__' + cls;
+                el.textContent = text;
+                return el;
+            }));
+        peek.hidden = false;
+        // beside the cover (right if it fits, else left), kept inside the window
+        const r = li.getBoundingClientRect(), w = peek.offsetWidth, h = peek.offsetHeight, gap = 14;
+        let x = r.right + gap;
+        if (x + w > innerWidth - 8) x = r.left - gap - w;
+        x = Math.max(8, Math.min(x, innerWidth - w - 8));
+        const y = Math.max(8, Math.min(r.top - 8, innerHeight - h - 8));
+        peek.style.left = x + 'px';
+        peek.style.top = y + 'px';
+        peek.classList.remove('is-on');
+        void peek.offsetWidth;   // restart the fade
+        peek.classList.add('is-on');
+    };
+    const hidePeek = () => { peek.hidden = true; peeked = null; };
+    document.querySelectorAll('.stack li[data-book]').forEach(li => {
+        li.addEventListener('pointerenter', () => showPeek(li));
+        li.addEventListener('pointerleave', hidePeek);
+        li.addEventListener('focus', () => showPeek(li));
+        li.addEventListener('blur', hidePeek);
+    });
+    addEventListener('scroll', hidePeek, { passive: true });
+
     // Tilt: a cover leans toward the pointer and a soft light follows it
     if (still || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     document.querySelectorAll('.book__cover, .series__current-cover').forEach(el => {

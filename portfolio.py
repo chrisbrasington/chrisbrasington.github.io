@@ -276,9 +276,9 @@ class Renderer:
 
 BOOK_ICON = ('<svg class="reading__book" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 5.6C5 4.4 8.6 4.2 12 6.6c3.4-2.4 7-2.2 9.5-1v12.9c-2.5-1.2-6.1-1.4-9.5 1-3.4-2.4-7-2.2-9.5-1z"/>'
              '<path d="M12 6.6v12.9"/></svg>')
-# a hand-drawn curl from the note down into the book icon
-ARROW = ('<svg class="reading__arrow" viewBox="0 0 64 44" aria-hidden="true">'
-         '<path d="M6 6c9-3 24-2 32 6 7 7 9 15 13 25"/><path d="M43.5 31.5 51.5 38l3-10"/></svg>')
+# a hand-drawn line from under the note: down (south), then curving right (east) into the book icon
+ARROW = ('<svg class="reading__arrow" viewBox="0 0 40 30" aria-hidden="true">'
+         '<path d="M4 1.5c-.8 9 .6 17.5 9.5 19.6 6 1.4 14.5 1 22-.3"/><path d="M30.5 15.6l5.6 5.1-5.9 4.8"/></svg>')
 
 
 # Background of the reading wall (and the pin while it's selected). Midnight navy.
@@ -297,7 +297,7 @@ def render_reading(data: dict) -> str:
     covers = json.loads(manifest.read_text(encoding='utf-8')) if manifest.exists() else {}
     url = summary.get('url', '/reading/')
 
-    def cover(key, i=None, cls=''):
+    def cover(key, i=None, cls='', info=None):
         c = covers.get(key)
         if not c:
             return ''
@@ -305,6 +305,7 @@ def render_reading(data: dict) -> str:
         srcset = ', '.join(f'{base}-{w}.webp {w}w' for w in c['widths'])
         style = f' style="--j:{i}"' if i is not None else ''
         style += f' class="{cls}"' if cls else ''
+        style += ''.join(f' data-{k}="{attr(v)}"' for k, v in (info or {}).items() if v)
         return (f'<img{style} src="{base}-{c["widths"][0]}.webp" srcset="{srcset}" sizes="(min-width: 1600px) 240px, 180px" '
                 f'width="{c["width"]}" height="{c["height"]}" alt="" loading="lazy" decoding="async">')
 
@@ -322,7 +323,8 @@ def render_reading(data: dict) -> str:
             # read books left to right with the latest on top; upcoming ones peek out behind it on the right
             ahead = [k for k in t.get('ahead', []) if k in covers]
             fan = [(k, '') for k in keys] + [(k, 'is-ahead') for k in ahead]
-            inner = ''.join(cover(k, j, c) for j, (k, c) in enumerate(fan))
+            per_book = t.get('books', {})
+            inner = ''.join(cover(k, j, c, per_book.get(k)) for j, (k, c) in enumerate(fan))
             inner = (f'<span class="tile__fan" style="--n:{len(fan)}">{inner}</span>'
                      f'<span class="tile__label">{text(t["series"])} <b>{text(t["count"])}</b></span>')
         else:

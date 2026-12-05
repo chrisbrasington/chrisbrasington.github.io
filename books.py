@@ -499,7 +499,16 @@ class Page:
             return ''
         shown = books[-STACK_MAX:] if cls == 'done' else books[:STACK_MAX]
         more = len(books) - len(shown)
-        covers = ''.join(f'<li style="--i:{i}" title="{esc(b.title)}">{self.cover(b, "96px")}</li>'
+        def when(i, b):
+            if cls == 'ahead':
+                return 'Up next' if i == 0 else 'Not read yet'
+            return f'Finished {MONTHS[b.completed.month - 1]} {b.completed.day}, {b.completed.year}' if b.completed else 'Read'
+
+        def info(i, b):   # what reading.js shows in the hover card
+            desc = b.description if len(b.description) <= 420 else b.description[:420].rsplit(' ', 1)[0].rstrip(',;:.') + '…'
+            fields = {'book': b.title, 'author': b.author, 'when': when(i, b), 'desc': desc}
+            return ''.join(f' data-{k}="{esc(v)}"' for k, v in fields.items() if v)
+        covers = ''.join(f'<li style="--i:{i}" tabindex="0" aria-label="{esc(b.title)}"{info(i, b)}>{self.cover(b, "96px")}</li>'
                          for i, b in enumerate(shown))
         extra = f'<span class="stack__more">+{more}</span>' if more else ''
         return (f'<div class="stack stack--{cls}"><p class="stack__label">{label}</p>'
@@ -627,6 +636,7 @@ def summary(now, done, per_year) -> dict:
     def about(b: Book) -> dict:
         return {'book': b.title, 'author': b.author, 'when': when(b), 'desc': blurb(b.description)}
 
+    by_key = {b.key: b for e in now + done for b in ([e.book] if isinstance(e, Single) else e.members)}
     wall = []
     for e in now + done:
         # the wall marks where each year starts; books being read get their own "Currently Reading" marker
@@ -649,8 +659,11 @@ def summary(now, done, per_year) -> dict:
                 ahead = [b.key for b in e.ahead if b.cover_url]
             wall.append({'id': series_id(e), 'title': f'{e.name}: {e.current[0].title}', 'series': e.name,
                          'count': f'{e.read_count}/{e.total}', 'keys': read, 'ahead': ahead, 'reading': e.reading,
-                         'year': year,
-                         **about(e.current[0])})
+                         'year': year, **about(e.current[0]),
+                         # per-cover details, so the hover card can follow the mouse across the fan
+                         'books': {k: about(by_key[k]) for k in read}
+                                  | {k: {**about(by_key[k]), 'when': 'Up next' if i == 0 else 'Not read yet'}
+                                     for i, k in enumerate(ahead)}})
     return {'url': '/reading/', 'years': {str(y): n for y, n in per_year.items()},
             'storygraph': {'user': STORYGRAPH_USER, 'url': STORYGRAPH_URL}, 'wall': wall}
 

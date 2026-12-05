@@ -106,7 +106,7 @@ a.gallery__item { cursor: zoom-in; }
     transition: transform .3s var(--ease); }
 .reading__pin:hover .reading__book { transform: rotate(-8deg) scale(1.08); }
 .reading__note { order: -1; display: flex; align-items: center; gap: 2px; color: var(--quiet); font-size: .8125rem; font-weight: 560; font-stretch: 88%; font-style: italic; white-space: nowrap; }
-.reading__arrow { order: 1; width: 30px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transform: rotate(-20deg) scaleY(-1); }
+.reading__arrow { order: 1; width: 30px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .reading .plate { display: none; }   /* phones: the pin is a plain link to /reading/ */
 
 /* ---------- 4d. Cards: a grouped project shows one card per sub-project ---------- */
@@ -295,16 +295,29 @@ img.lightbox__img[style*="--w"] {
 
     /* reading: the pin sits in a third column beside the name, the note curls down into the book */
     .intro { grid-template-columns: auto 1fr auto; }
-    .reading { grid-column: 3; grid-row: 1; align-self: center; }
-    .reading__pin { position: relative; top: auto; flex-direction: column; align-items: flex-end; gap: 0; padding: 4px 6px 6px; border-radius: 12px;
+    .reading { --to-edge: 24px; position: relative; grid-column: 3; grid-row: 1; align-self: center; }   /* --to-edge: .intro's right padding */
+    .reading__pin { position: relative; top: auto; display: grid; grid-template-columns: 1fr auto; grid-template-areas: "note note" "arrow book";
+        align-items: center; gap: 0 2px; padding: 4px 6px 6px; border-radius: 12px;
         transition: background-color .3s var(--ease), color .3s var(--ease); }
-    .reading__book { width: 40px; height: 40px; }
-    .reading__note { order: -1; flex-direction: column; align-items: flex-start; gap: 0; margin-right: 18px; }
-    .reading__note > span { transform: rotate(-6deg); transform-origin: left bottom; }
-    .reading__arrow { order: 1; width: 34px; height: 24px; margin: -2px 0 -6px 26px; transform: none; }
-    .reading__arrow path { stroke-dasharray: 80; stroke-dashoffset: 80; animation: draw 1.1s .6s var(--ease) forwards; }
+    .reading__book { grid-area: book; width: 40px; height: 40px; }
+    .reading__note { display: contents; }   /* its text and arrow become grid items of the pin */
+    .reading__note > span { grid-area: note; justify-self: start; padding-top: 6px; transform: rotate(-6deg) translateY(3px); transform-origin: left bottom; }
+    .reading__arrow { grid-area: arrow; justify-self: end; width: 40px; height: 30px; margin: 2px 0 0; }
+    .reading__arrow path { stroke-dasharray: 60; stroke-dashoffset: 60; animation: draw 1.1s .6s var(--ease) forwards; }
     .reading__arrow path + path { animation-delay: 1.4s; animation-duration: .4s; }
-    .reading.is-active .reading__pin { background: var(--c); color: var(--pi, #fff); }
+    /* selected: the pin becomes a tab like the list cursor, running to the sidebar edge and curving into the pane */
+    .reading.is-active .reading__pin { background: var(--c); color: var(--pi, #fff); border-radius: 12px 0 0 12px; }
+    .reading__pin::before { content: ''; position: absolute; top: 0; bottom: 0; left: 100%; width: calc(var(--to-edge) + 1px);
+        background: inherit; }
+    .reading::before, .reading::after {
+        content: ''; position: absolute; right: calc(-1 * var(--to-edge) - 1px);
+        width: calc(var(--bend) + 1px); height: calc(var(--bend) + 1px);
+        background: var(--c); opacity: 0; pointer-events: none;
+    }
+    .reading.is-active::before, .reading.is-active::after { opacity: 1; }
+    .reading::before { bottom: calc(100% - 1px); -webkit-mask: radial-gradient(circle at 0 0, #0000 calc(var(--bend) - .5px), #000 var(--bend)); mask: radial-gradient(circle at 0 0, #0000 calc(var(--bend) - .5px), #000 var(--bend)); }
+    .reading::after { top: calc(100% - 1px); -webkit-mask: radial-gradient(circle at 0 100%, #0000 calc(var(--bend) - .5px), #000 var(--bend)); mask: radial-gradient(circle at 0 100%, #0000 calc(var(--bend) - .5px), #000 var(--bend)); }
+    .ready .reading::before, .ready .reading::after, .ready .reading__pin::before { transition: opacity .3s var(--ease), background-color .35s var(--ease); }
     .reading.is-active .reading__note { color: inherit; }
     .reading-on .cursor { opacity: 0; }
 
@@ -349,7 +362,10 @@ img.lightbox__img[style*="--w"] {
     .tile > img, .tile__none { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; box-shadow: 0 6px 18px rgb(0 0 0 / 30%);
         transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
     .tile__none { display: flex; align-items: flex-end; padding: 6px; background: var(--tint); font-size: .6875rem; line-height: 1.2; font-weight: 600; overflow: hidden; }
-    .tile:hover { z-index: 2; }
+    .tile:is(:hover, :focus-visible) { z-index: 2; }
+    .tile:focus { outline: none; }
+    .tile:focus-visible > img { outline: 3px solid var(--pi); outline-offset: 3px; transform: translateY(-4px) scale(1.06); box-shadow: 0 14px 34px rgb(0 0 0 / 45%); }
+    .tile--series:focus-visible .tile__fan img.is-picked { outline: 3px solid var(--pi); outline-offset: 2px; }
     .tile:hover > img { transform: translateY(-4px) scale(1.06); box-shadow: 0 14px 34px rgb(0 0 0 / 45%); }
     .tile.is-reading > img, .tile.is-reading .tile__fan img:nth-last-child(1 of :not(.is-ahead)) { outline: 3px solid var(--pi); outline-offset: 2px; }
 
@@ -361,11 +377,14 @@ img.lightbox__img[style*="--w"] {
         left: calc(var(--j) * (100% - var(--w)) / max(var(--n) - 1, 1));
         box-shadow: 4px 0 14px rgb(0 0 0 / 35%); transition: transform .35s var(--ease); }
     /* spread scales down with the number of covers, so a 47-book fan doesn't fly apart */
-    .tile--series:hover .tile__fan img { transform: translateX(calc((var(--j) - (var(--n) - 1) / 2) * min(8px, 60px / var(--n))))
+    .tile--series:is(:hover, :focus) .tile__fan img { transform: translateX(calc((var(--j) - (var(--n) - 1) / 2) * min(8px, 60px / var(--n))))
         rotate(calc((var(--j) - (var(--n) - 1) / 2) * min(3deg, 24deg / var(--n)))); }
     .tile--series:hover .tile__fan img:not(.is-ahead):nth-last-child(1 of :not(.is-ahead)) { transform: translateY(-4px) scale(1.04); }
     .tile__fan { isolation: isolate; }
     .tile__fan img.is-ahead { z-index: calc(-1 * var(--j)); filter: grayscale(.7) brightness(.7); }
+    /* the cover under the mouse lifts out of the fan (translate/scale stack on top of the hover spread) */
+    .tile__fan img.is-picked { z-index: 20; translate: 0 -10px; scale: 1.07; filter: none; box-shadow: 0 14px 30px rgb(0 0 0 / 50%);
+        transition: transform .35s var(--ease), translate .18s var(--ease), scale .18s var(--ease); }
     .tile__label { position: absolute; left: 6px; bottom: 6px; z-index: 1; max-width: calc(100% - 12px); padding: 3px 8px; border-radius: 99px;
         background: rgb(0 0 0 / 62%); font-size: .75rem; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .tile__label b { font-weight: 500; opacity: .8; }
