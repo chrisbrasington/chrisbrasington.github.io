@@ -395,13 +395,13 @@
       300
     ]
   },
-  "jurassic-park-narrated-by-william-roberts": {
-    "url": "https://books.google.com/books/content?id=I79dV_HQvykC&printsec=frontcover&img=1&zoom=2&edge=curl&source=gbs_api",
-    "width": 300,
-    "height": 494,
+  "jurassic-park-the-lost-world": {
+    "url": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fm.media-amazon.com%2Fimages%2FI%2F81Z5QeuKUpL._SL1391_.jpg&f=1&nofb=1&ipt=7bf8d99227dec5440dab0abe039c2fda781efdc3e1eb08f2f7d8170e481cf1ef&ipo=images",
+    "width": 400,
+    "height": 652,
     "widths": [
       200,
-      300
+      400
     ]
   },
   "leaf-by-niggle-j-r-r-tolkien": {
@@ -564,6 +564,96 @@
     "widths": [
       200,
       400
+    ]
+  },
+  "reborn-as-a-space-mercenary-i-woke-up-piloting-the-strongest-starship-light-novel-vol-10-ryuto-tetsuhiro-nabeshima": {
+    "url": "https://books.google.com/books/content?id=gOMeEQAAQBAJ&printsec=frontcover&img=1&zoom=2&edge=curl&source=gbs_api",
+    "width": 300,
+    "height": 421,
+    "widths": [
+      200,
+      300
+    ]
+  },
+  "reborn-as-a-space-mercenary-i-woke-up-piloting-the-strongest-starship-light-novel-vol-11-ryuto-tetsuhiro-nabeshima": {
+    "url": "https://books.google.com/books/content?id=_sw5EQAAQBAJ&printsec=frontcover&img=1&zoom=2&edge=curl&source=gbs_api",
+    "width": 300,
+    "height": 422,
+    "widths": [
+      200,
+      300
+    ]
+  },
+  "reborn-as-a-space-mercenary-i-woke-up-piloting-the-strongest-starship-light-novel-vol-2-ryuto": {
+    "url": "https://m.media-amazon.com/images/I/91n+cAjr2mL._SL1500_.jpg",
+    "width": 400,
+    "height": 562,
+    "widths": [
+      200,
+      400
+    ]
+  },
+  "reborn-as-a-space-mercenary-i-woke-up-piloting-the-strongest-starship-light-novel-vol-3-ryuto-tetsuhiro-nabeshima": {
+    "url": "https://books.google.com/books/content?id=SG1REAAAQBAJ&printsec=frontcover&img=1&zoom=2&edge=curl&source=gbs_api",
+    "width": 300,
+    "height": 421,
+    "widths": [
+      200,
+      300
+    ]
+  },
+  "reborn-as-a-space-mercenary-i-woke-up-piloting-the-strongest-starship-light-novel-vol-4-ryuto-tetsuhiro-nabeshima": {
+    "url": "https://books.google.com/books/content?id=0AJjEAAAQBAJ&printsec=frontcover&img=1&zoom=2&edge=curl&source=gbs_api",
+    "width": 300,
+    "height": 421,
+    "widths": [
+      200,
+      300
+    ]
+  },
+  "reborn-as-a-space-mercenary-i-woke-up-piloting-the-strongest-starship-light-novel-vol-5-ryuto-tetsuhiro-nabeshima": {
+    "url": "https://books.google.com/books/content?id=-ziGEAAAQBAJ&printsec=frontcover&img=1&zoom=2&edge=curl&source=gbs_api",
+    "width": 300,
+    "height": 421,
+    "widths": [
+      200,
+      300
+    ]
+  },
+  "reborn-as-a-space-mercenary-i-woke-up-piloting-the-strongest-starship-light-novel-vol-6-ryuto-tetsuhiro-nabeshima": {
+    "url": "https://books.google.com/books/content?id=_162EAAAQBAJ&printsec=frontcover&img=1&zoom=2&edge=curl&source=gbs_api",
+    "width": 300,
+    "height": 421,
+    "widths": [
+      200,
+      300
+    ]
+  },
+  "reborn-as-a-space-mercenary-i-woke-up-piloting-the-strongest-starship-light-novel-vol-7-ryuto-tetsuhiro-nabeshima": {
+    "url": "https://books.google.com/books/content?id=877QEAAAQBAJ&printsec=frontcover&img=1&zoom=2&edge=curl&source=gbs_api",
+    "width": 300,
+    "height": 421,
+    "widths": [
+      200,
+      300
+    ]
+  },
+  "reborn-as-a-space-mercenary-i-woke-up-piloting-the-strongest-starship-light-novel-vol-8-ryuto-tetsuhiro-nabeshima": {
+    "url": "https://books.google.com/books/content?id=8dDuEAAAQBAJ&printsec=frontcover&img=1&zoom=2&edge=curl&source=gbs_api",
+    "width": 300,
+    "height": 421,
+    "widths": [
+      200,
+      300
+    ]
+  },
+  "reborn-as-a-space-mercenary-i-woke-up-piloting-the-strongest-starship-light-novel-vol-9-ryuto-tetsuhiro-nabeshima": {
+    "url": "https://books.google.com/books/content?id=NwQHEQAAQBAJ&printsec=frontcover&img=1&zoom=2&edge=curl&source=gbs_api",
+    "width": 300,
+    "height": 421,
+    "widths": [
+      200,
+      300
     ]
   },
   "river-of-teeth-sarah-gailey": {

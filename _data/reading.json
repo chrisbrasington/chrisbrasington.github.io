@@ -2,7 +2,7 @@
   "url": "/reading/",
   "years": {
     "2026": 25,
-    "2025": 35,
+    "2025": 34,
     "2024": 6,
     "2023": 6,
     "2022": 1,
@@ -15,19 +15,6 @@
     "url": "https://app.thestorygraph.com/profile/yoetrian"
   },
   "wall": [
-    {
-      "id": "b-the-shining-stephen-king",
-      "title": "The Shining",
-      "keys": [
-        "the-shining-stephen-king"
-      ],
-      "reading": true,
-      "year": "Currently Reading",
-      "book": "The Shining",
-      "author": "Stephen King",
-      "when": "Reading now",
-      "desc": ""
-    },
     {
       "id": "s-expanse",
       "title": "Expanse: Nemesis Games",
@@ -100,6 +87,19 @@
       "author": "C. Thi Nguyen",
       "when": "Reading now",
       "desc": "“Mind-expanding . . . The Score is so exuberant and readable that the depth and seriousness of its insights almost sneak up on you.” —Jennifer Szalai, The New York Times “Brilliant and wildly original . . . The Score is socially attentive, historically literate and imbued with sensual glee.” —Becca Rothfeld, The Washington Post “I give this excellent book five stars.” —Stuart Jeffries, Financial Times A philosophy…"
+    },
+    {
+      "id": "b-the-shining-stephen-king",
+      "title": "The Shining",
+      "keys": [
+        "the-shining-stephen-king"
+      ],
+      "reading": true,
+      "year": "Currently Reading",
+      "book": "The Shining",
+      "author": "Stephen King",
+      "when": "Reading now",
+      "desc": ""
     },
     {
       "id": "s-pendragon",
@@ -511,19 +511,6 @@
       "desc": ""
     },
     {
-      "id": "b-jurassic-park-narrated-by-william-roberts",
-      "title": "Jurassic Park (Narrated by William Roberts)",
-      "keys": [
-        "jurassic-park-narrated-by-william-roberts"
-      ],
-      "reading": false,
-      "year": 2025,
-      "book": "Jurassic Park (Narrated by William Roberts)",
-      "author": "Michael Crichton",
-      "when": "Finished November 21, 2025",
-      "desc": "A breakthrough in genetic engineering leads to the development of a technique for recovering and cloning dinosaur DNA, a method that brings about the creation of Jurassic Park, a tourist attraction populated by creatures extinct for eons. Reissue."
-    },
-    {
       "id": "b-discontent-beatriz-serrano",
       "title": "Discontent",
       "keys": [
@@ -550,17 +537,36 @@
       "desc": "Enshittification: it’s not just you—the internet sucks now. Here’s why, and here’s how we can disenshittify it. We’re living through the Enshittocene, the Great Enshittening, a time in which the services that matter to us, that we rely on, are turning into giant piles of shit. It’s frustrating. Demoralizing. Even terrifying. Enshittification identifies the problem and proposes a solution. When Cory Doctorow coined…"
     },
     {
-      "id": "b-jurassic-park",
-      "title": "Jurassic Park (Narrated by John Heard)",
+      "id": "s-jurassicpark",
+      "title": "JurassicPark: Jurassic Park",
+      "series": "JurassicPark",
+      "count": "1/2",
       "keys": [
         "jurassic-park"
       ],
+      "ahead": [
+        "jurassic-park-the-lost-world"
+      ],
       "reading": false,
       "year": 2025,
-      "book": "Jurassic Park (Narrated by John Heard)",
+      "book": "Jurassic Park",
       "author": "Michael Crichton",
       "when": "Finished September 26, 2025",
-      "desc": "A breakthrough in genetic engineering leads to the development of a technique for recovering and cloning dinosaur DNA, a method that brings about the creation of Jurassic Park, a tourist attraction populated by creatures extinct for eons. Reissue."
+      "desc": "A breakthrough in genetic engineering leads to the development of a technique for recovering and cloning dinosaur DNA, a method that brings about the creation of Jurassic Park, a tourist attraction populated by creatures extinct for eons. Reissue.",
+      "books": {
+        "jurassic-park": {
+          "book": "Jurassic Park",
+          "author": "Michael Crichton",
+          "when": "Finished September 26, 2025",
+          "desc": "A breakthrough in genetic engineering leads to the development of a technique for recovering and cloning dinosaur DNA, a method that brings about the creation of Jurassic Park, a tourist attraction populated by creatures extinct for eons. Reissue."
+        },
+        "jurassic-park-the-lost-world": {
+          "book": "Jurassic Park - The Lost World",
+          "author": "Michael Crichton",
+          "when": "Up next",
+          "desc": "From the author of \"Timeline, Sphere, \"and \"Congo\" comes the sequel to the smash-hit \"Jurassic Park, \"a thriller that's been millions of years in the making."
+        }
+      }
     },
     {
       "id": "b-amusing-ourselves-to-death-1985",
@@ -840,17 +846,50 @@
       "desc": "** A New York Times Bestseller ** NAMED ONE OF THE BEST BOOKS OF THE YEAR BY: Time • The New Yorker • NPR • GQ • Elle • Vulture • Fortune • Boing Boing • The Irish Times • The New York Public Library • The Brooklyn Public Library &quot;A complex, smart and ambitious book that at first reads like a self-help manual, then blossoms into a wide-ranging political manifesto.&quot;—Jonah Engel Bromwich, The New York Times…"
     },
     {
-      "id": "b-reborn-as-a-space-mercenary-i-woke-up-piloting-the-strongest-starship-light-novel-vol-1-ryuto",
-      "title": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship! (Light Novel) Vol. 1",
+      "id": "s-reborn-as-a-space-mercenary",
+      "title": "Reborn as a Space Mercenary: Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship! (Light Novel) Vol. 1",
+      "series": "Reborn as a Space Mercenary",
+      "count": "1/11",
       "keys": [
         "reborn-as-a-space-mercenary-i-woke-up-piloting-the-strongest-starship-light-novel-vol-1-ryuto"
+      ],
+      "ahead": [
+        "reborn-as-a-space-mercenary-i-woke-up-piloting-the-strongest-starship-light-novel-vol-2-ryuto",
+        "reborn-as-a-space-mercenary-i-woke-up-piloting-the-strongest-starship-light-novel-vol-3-ryuto-tetsuhiro-nabeshima",
+        "reborn-as-a-space-mercenary-i-woke-up-piloting-the-strongest-starship-light-novel-vol-4-ryuto-tetsuhiro-nabeshima"
       ],
       "reading": false,
       "year": 2025,
       "book": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship! (Light Novel) Vol. 1",
       "author": "Ryuto",
       "when": "Finished March 14, 2025",
-      "desc": "A sci-fi isekai adventure full of ray guns and girls! (And don’t miss the manga adaptation, also from Seven Seas.) When Satou Takahiro is swept away from his ordinary life into the world of his favorite video game, a universe of space battles, interstellar colonies, and danger in the vastness of outer space awaits. Soon, he’s living as “Hiro” the mercenary, with a tricked-out spaceship and a babe on each arm! There…"
+      "desc": "A sci-fi isekai adventure full of ray guns and girls! (And don’t miss the manga adaptation, also from Seven Seas.) When Satou Takahiro is swept away from his ordinary life into the world of his favorite video game, a universe of space battles, interstellar colonies, and danger in the vastness of outer space awaits. Soon, he’s living as “Hiro” the mercenary, with a tricked-out spaceship and a babe on each arm! There…",
+      "books": {
+        "reborn-as-a-space-mercenary-i-woke-up-piloting-the-strongest-starship-light-novel-vol-1-ryuto": {
+          "book": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship! (Light Novel) Vol. 1",
+          "author": "Ryuto",
+          "when": "Finished March 14, 2025",
+          "desc": "A sci-fi isekai adventure full of ray guns and girls! (And don’t miss the manga adaptation, also from Seven Seas.) When Satou Takahiro is swept away from his ordinary life into the world of his favorite video game, a universe of space battles, interstellar colonies, and danger in the vastness of outer space awaits. Soon, he’s living as “Hiro” the mercenary, with a tricked-out spaceship and a babe on each arm! There…"
+        },
+        "reborn-as-a-space-mercenary-i-woke-up-piloting-the-strongest-starship-light-novel-vol-2-ryuto": {
+          "book": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship! (Light Novel) Vol. 2",
+          "author": "Ryuto",
+          "when": "Up next",
+          "desc": "THE UNIVERSE’S MOST WANTED Hiro blew them all away–literally–on his mercenary job clearing out a space pirate stronghold. Now, the military and a ton of smaller groups are all desperate to recruit him. Not only that, but a major biotech firm is salivating over his otherworldly DNA! All Hiro wants is to keep flying free with his beautiful companions, but how long can he dodge all the people who want to tie him down?"
+        },
+        "reborn-as-a-space-mercenary-i-woke-up-piloting-the-strongest-starship-light-novel-vol-3-ryuto-tetsuhiro-nabeshima": {
+          "book": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship! (Light Novel) Vol. 3",
+          "author": "Ryuto, Tetsuhiro Nabeshima",
+          "when": "Not read yet",
+          "desc": "The rescue of a noble girl gets Hiro and his crew in more trouble than they bargained for. The heat is on and their enemies are closing in, so Hiro decides to...take a vacation? There's no better place to lie low than a high-class resort in a tropical paradise!"
+        },
+        "reborn-as-a-space-mercenary-i-woke-up-piloting-the-strongest-starship-light-novel-vol-4-ryuto-tetsuhiro-nabeshima": {
+          "book": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship! (Light Novel) Vol. 4",
+          "author": "Ryuto, Tetsuhiro Nabeshima",
+          "when": "Not read yet",
+          "desc": "With their wild vacation behind them, Hiro and his crew finally reunite the count and his granddaughter. Then it’s time for him to get cozy with his new robotic maid! He takes her in for an upgrade, which makes her stronger and sexier than ever. When duty calls, will Hiro and his heavily armed android be able to take down a cybernetic soldier and put the noble feud to rest?"
+        }
+      }
     },
     {
       "id": "b-wintering-katherine-may",
