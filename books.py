@@ -13,7 +13,7 @@ covers of books that left the page (deleted, tagged #hide, out of range) are rem
 
 What shows
   - books finished since SINCE (tag #read + completed date), and books tagged #reading
-  - tag #hide drops a book everywhere
+  - tags #hide and #dnf drop a book everywhere
   - a series (reading-plan track) read in the window becomes one block, filed under its
     latest finish: finished stack, current book, and the stack still ahead
   - everything else is a single book, newest first
@@ -60,8 +60,11 @@ SINCE = dt.date(2025, 1, 1)
 SKIP_DIRS = {'journal', '.obsidian', '.git', '.trash', '_inbox', '.vault-scripts', 'Views'}
 SKIP_TRACKS = {'psychology'}     # reading-plan tracks that are reading lists, not series (lowercase names)
 COVER_WIDTHS = (200, 400)
-STACK_MAX = 7                    # covers drawn in a stack before "+N"
-WALL_STACK = 5                   # covers fanned in a series tile on the portfolio's reading wall
+STACK_MAX = 10                   # covers drawn in a stack before "+N"
+WALL_STACK = 5                   # a series tile on the portfolio's reading wall fans at least this many covers
+WALL_FAN_MAX = 10                # ...and at most this many (all reads since SINCE, latest kept)
+STORYGRAPH_USER = 'yoetrian'
+STORYGRAPH_URL = f'https://app.thestorygraph.com/profile/{STORYGRAPH_USER}'
 USER_AGENT = 'Mozilla/5.0 (X11; Linux x86_64) reading-page-builder'
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
           'August', 'September', 'October', 'November', 'December']
@@ -93,7 +96,8 @@ class Book:
 
     @property
     def hidden(self):
-        return 'hide' in self.tags
+        """#hide, and #dnf (did not finish), keep a book off the page entirely, series stacks included."""
+        return bool(self.tags & {'hide', 'dnf'})
 
     @property
     def read(self):
@@ -591,6 +595,7 @@ class Page:
 <a class="home" href="../"><img src="../assets/avatar.webp" width="40" height="40" alt="">Christopher Brasington</a>
 <h1>{title}</h1>
 <p class="lede">Books since 2025, newest first. A series shows up once, where I last finished a book in it.</p>
+<p class="friend"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19.5V5.2c2.6-1.3 5.8-1.3 9 .9 3.2-2.2 6.4-2.2 9-.9v14.3c-2.6-1.2-5.8-1.2-9 .9-3.2-2.1-6.4-2.1-9-.9z"/><path d="M12 6.1v14.3"/><path d="M5.5 15l2.2-2.6 2 1.4 2.3-3.3"/></svg>Friend me on StoryGraph <a href="{STORYGRAPH_URL}" target="_blank" rel="noopener noreferrer">@{STORYGRAPH_USER}</a></p>
 </header>
 <main>
 {main}
@@ -622,17 +627,26 @@ def summary(now, done, per_year) -> dict:
 
     wall = []
     for e in now + done:
+        # the wall groups covers by year; books being read lead the current year's group
+        year = dt.date.today().year if e.reading else e.anchor.year
         if isinstance(e, Single):
             b = e.book
-            wall.append({'id': f'b-{b.key}', 'title': b.title, 'keys': [b.key], 'reading': e.reading, **about(b)})
+            wall.append({'id': f'b-{b.key}', 'title': b.title, 'keys': [b.key], 'reading': e.reading, 'year': year,
+                         **about(b)})
         else:
-            # read books behind, the latest on top; short series fill the fan with what's next (drawn dimmed)
-            read = [b.key for b in e.done[-(WALL_STACK - 1):] + e.current[:1] if b.cover_url]
+            # every book of the series read since SINCE, the latest (or the one being read) on top.
+            # Fewer than WALL_STACK: earlier reads fill in behind, then what's next (drawn dimmed).
+            fan = [b for b in e.done + e.current[:1] if b.cover_url and (b.in_window or b in e.current)]
+            older = [b for b in e.done if b.cover_url and b not in fan]
+            fan = older[max(0, len(older) - (WALL_STACK - len(fan))):] + fan if len(fan) < WALL_STACK else fan
+            read = [b.key for b in fan[-WALL_FAN_MAX:]]
             ahead = [b.key for b in e.ahead if b.cover_url][:max(0, min(3, WALL_STACK - len(read)))]
             wall.append({'id': series_id(e), 'title': f'{e.name}: {e.current[0].title}', 'series': e.name,
                          'count': f'{e.read_count}/{e.total}', 'keys': read, 'ahead': ahead, 'reading': e.reading,
+                         'year': year,
                          **about(e.current[0])})
-    return {'url': '/reading/', 'years': {str(y): n for y, n in per_year.items()}, 'wall': wall}
+    return {'url': '/reading/', 'years': {str(y): n for y, n in per_year.items()},
+            'storygraph': {'user': STORYGRAPH_USER, 'url': STORYGRAPH_URL}, 'wall': wall}
 
 
 # ---------------------------------------------------------------- run

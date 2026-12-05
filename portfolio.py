@@ -302,10 +302,16 @@ def render_reading(data: dict) -> str:
         return (f'<img{style} src="{base}-{c["widths"][0]}.webp" srcset="{srcset}" sizes="(min-width: 1600px) 240px, 180px" '
                 f'width="{c["width"]}" height="{c["height"]}" alt="" loading="lazy" decoding="async">')
 
-    tiles = []
+    tiles, year = [], None
     for i, t in enumerate(summary.get('wall', [])):
+        # the first cover of each year carries a small year label and a line running right to the edge
+        marker = ''
+        if t.get('year') and t['year'] != year:
+            year = t['year']
+            marker = f' data-year="{year}"'
         keys = [k for k in t['keys'] if k in covers]
-        cls = 'tile' + (' tile--series' if t.get('series') else '') + (' is-reading' if t.get('reading') else '')
+        cls = 'tile' + (' tile--series' if t.get('series') else '') + (' is-reading' if t.get('reading') else '') \
+            + (' tile--year' if marker else '')
         if t.get('series'):
             # read books left to right with the latest on top; upcoming ones peek out behind it on the right
             ahead = [k for k in t.get('ahead', []) if k in covers]
@@ -317,13 +323,17 @@ def render_reading(data: dict) -> str:
             inner = cover(keys[0]) if keys else f'<span class="tile__none">{text(t["title"])}</span>'
         # what the hover card shows (site.js reads these)
         info = ''.join(f' data-{k}="{attr(t[k])}"' for k in ('series', 'count', 'book', 'author', 'when', 'desc') if t.get(k))
-        tiles.append(f'    <a class="{cls}" style="--i:{i}" href="{attr(url)}#{attr(t["id"])}" tabindex="-1" '
+        tiles.append(f'    <a class="{cls}"{marker} style="--i:{i}" href="{attr(url)}#{attr(t["id"])}" tabindex="-1" '
                      f'aria-label="{attr(t["title"])}"{info}>{inner}</a>')
+    sg = summary.get('storygraph')
+    friend = (f'<p class="wall-friend">{BOOK_ICON.replace("reading__book", "wall-friend__icon")}Friend me on StoryGraph '
+              f'<a href="{attr(sg["url"])}"{ext(sg["url"])}>@{text(sg["user"])}</a></p>') if sg else ''
     return '\n'.join([
         '<div class="reading" data-tab="reading" style="--pc:#2b2f36">',
         f'    <a class="reading__pin" href="{attr(url)}" aria-label="What I\'m reading">{BOOK_ICON}'
         f'<span class="reading__note" aria-hidden="true">{ARROW}<span>what I\'m reading</span></span></a>',
         '    <div class="plate plate--reading">',
+        *(['        ' + friend] if friend else []),
         '        <div class="wall">',
         *['    ' + l for l in tiles],
         '        </div>',

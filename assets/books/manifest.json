@@ -98,15 +98,6 @@
       365
     ]
   },
-  "cheshire-crossing-andy-weir": {
-    "url": "https://m.media-amazon.com/images/I/818ZHUXhgEL._SL1500_.jpg",
-    "width": 400,
-    "height": 572,
-    "widths": [
-      200,
-      400
-    ]
-  },
   "children-of-dune-frank-herbert": {
     "url": "https://m.media-amazon.com/images/I/91Ea8MTjMsL._AC_UY654_QL65_.jpg",
     "width": 400,
@@ -242,6 +233,15 @@
       365
     ]
   },
+  "going-postal-terry-pratchett": {
+    "url": "https://m.media-amazon.com/images/I/51jGNGCob1L.jpg",
+    "width": 360,
+    "height": 648,
+    "widths": [
+      200,
+      360
+    ]
+  },
   "guards-guards-terry-pratchett": {
     "url": "https://m.media-amazon.com/images/I/61Po8tew53L._SL1500_.jpg",
     "width": 400,
@@ -350,6 +350,15 @@
       400
     ]
   },
+  "making-money-terry-pratchett": {
+    "url": "https://books.google.com/books/content?id=Xi-wAkaTKAcC&printsec=frontcover&img=1&zoom=2&edge=curl&source=gbs_api",
+    "width": 300,
+    "height": 456,
+    "widths": [
+      200,
+      300
+    ]
+  },
   "meditations": {
     "url": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1421618636i/30659.jpg",
     "width": 309,
@@ -386,15 +395,6 @@
       400
     ]
   },
-  "murderbot-0-5": {
-    "url": "https://cdn.thestorygraph.com/u9vxus3pr6szov2zhuignvjj33wu",
-    "width": 300,
-    "height": 450,
-    "widths": [
-      200,
-      300
-    ]
-  },
   "nemesis-games-james-s-a-corey": {
     "url": "https://m.media-amazon.com/images/I/91+K+NrhBBL._SL1500_.jpg",
     "width": 400,
@@ -408,15 +408,6 @@
     "url": "https://m.media-amazon.com/images/I/81NWzaVpWaL._AC_UY654_QL65_.jpg",
     "width": 400,
     "height": 614,
-    "widths": [
-      200,
-      400
-    ]
-  },
-  "non-things-byung-chul-han": {
-    "url": "https://m.media-amazon.com/images/I/81TGgILNUCL._SL1500_.jpg",
-    "width": 400,
-    "height": 600,
     "widths": [
       200,
       400
@@ -512,6 +503,15 @@
       400
     ]
   },
+  "soul-music-terry-pratchett": {
+    "url": "https://books.google.com/books/content?id=eW03qncnuW0C&printsec=frontcover&img=1&zoom=2&source=gbs_api",
+    "width": 300,
+    "height": 468,
+    "widths": [
+      200,
+      300
+    ]
+  },
   "sourcery-terry-pratchett": {
     "url": "https://books.google.com/books/content?id=b3Wd5oZOxi4C&printsec=frontcover&img=1&zoom=2&edge=curl&source=gbs_api",
     "width": 300,
@@ -577,6 +577,33 @@
   },
   "spice-and-wolf-vol-16-light-novel-isuna-hasekura": {
     "url": "https://books.google.com/books/content?id=6BVVDgAAQBAJ&printsec=frontcover&img=1&zoom=2&edge=curl&source=gbs_api",
+    "width": 300,
+    "height": 450,
+    "widths": [
+      200,
+      300
+    ]
+  },
+  "spice-and-wolf-vol-17-light-novel-isuna-hasekura": {
+    "url": "https://books.google.com/books/content?id=wxVVDgAAQBAJ&printsec=frontcover&img=1&zoom=2&edge=curl&source=gbs_api",
+    "width": 300,
+    "height": 450,
+    "widths": [
+      200,
+      300
+    ]
+  },
+  "spice-and-wolf-vol-18-light-novel-isuna-hasekura": {
+    "url": "https://books.google.com/books/content?id=xhZVDgAAQBAJ&printsec=frontcover&img=1&zoom=2&edge=curl&source=gbs_api",
+    "width": 300,
+    "height": 450,
+    "widths": [
+      200,
+      300
+    ]
+  },
+  "spice-and-wolf-vol-19-light-novel-isuna-hasekura": {
+    "url": "https://books.google.com/books/content?id=hX8-DwAAQBAJ&printsec=frontcover&img=1&zoom=2&edge=curl&source=gbs_api",
     "width": 300,
     "height": 450,
     "widths": [
@@ -763,6 +790,15 @@
       300
     ]
   },
+  "the-lost-city-of-faar-d-j-machale": {
+    "url": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1431400965i/215543.jpg",
+    "width": 318,
+    "height": 474,
+    "widths": [
+      200,
+      318
+    ]
+  },
   "the-luminous-dead-caitlin-starling": {
     "url": "https://m.media-amazon.com/images/I/91hB0fy5ZfL._SL1500_.jpg",
     "width": 400,
@@ -770,6 +806,15 @@
     "widths": [
       200,
       400
+    ]
+  },
+  "the-merchant-of-death-dj-machale": {
+    "url": "https://books.google.com/books/content?id=gxpDszfDpQYC&printsec=frontcover&img=1&zoom=2&edge=curl&source=gbs_api",
+    "width": 300,
+    "height": 448,
+    "widths": [
+      200,
+      300
     ]
   },
   "the-never-war-dj-machale": {

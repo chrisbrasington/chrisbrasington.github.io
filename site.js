@@ -456,17 +456,26 @@
     const fitWall = wall => {
         const W = wall.clientWidth, H = wall.clientHeight;
         if (!W || !H) return;
-        const tiles = [...wall.children];
+        const tiles = [...wall.querySelectorAll('.tile')];
         const cells = tiles.reduce((t, el) => t + (el.classList.contains('tile--series') ? 2 : 1), 0);
         const gap = Math.round(Math.min(14, Math.max(6, W / 110)));
+        const rowGap = gap + 16;   // room for the year labels
         let cols = 2;
         for (let c = 2; c <= cells; c++) {
             cols = c;
             const w = (W - gap * (c - 1)) / c;
-            const rowsNeeded = Math.ceil(cells / c);
-            if (rowsNeeded * (w * 1.5 + gap) - gap <= H) break;
+            if (Math.ceil(cells / c) * (w * 1.5 + rowGap) <= H) break;
         }
         cols = Math.max(2, Math.min(cols, Math.floor((W + gap) / (MIN_COVER + gap))));
+        // keep reading order exact: a series that would start in the last column takes one cell, not two
+        let at = 0;
+        tiles.forEach(el => {
+            const series = el.classList.contains('tile--series');
+            const narrow = series && at % cols === cols - 1;
+            el.classList.toggle('tile--narrow', narrow);
+            at += series && !narrow ? 2 : 1;
+        });
+        wall.style.setProperty('--row-gap', rowGap + 'px');
         wall.style.setProperty('--cols', cols);
         wall.style.setProperty('--gap', gap + 'px');
     };

@@ -1,8 +1,12 @@
 {
   "url": "/reading/",
   "years": {
-    "2026": 26,
-    "2025": 38
+    "2026": 25,
+    "2025": 36
+  },
+  "storygraph": {
+    "user": "yoetrian",
+    "url": "https://app.thestorygraph.com/profile/yoetrian"
   },
   "wall": [
     {
@@ -12,6 +16,7 @@
         "the-shining-stephen-king"
       ],
       "reading": true,
+      "year": 2026,
       "book": "The Shining",
       "author": "Stephen King",
       "when": "Reading now",
@@ -31,6 +36,7 @@
       ],
       "ahead": [],
       "reading": true,
+      "year": 2026,
       "book": "Nemesis Games",
       "author": "James S. A. Corey",
       "when": "Reading now",
@@ -43,6 +49,7 @@
         "the-score-c-thi-nguyen"
       ],
       "reading": true,
+      "year": 2026,
       "book": "The Score",
       "author": "C. Thi Nguyen",
       "when": "Reading now",
@@ -54,6 +61,11 @@
       "series": "Pendragon",
       "count": "10/10",
       "keys": [
+        "the-merchant-of-death-dj-machale",
+        "the-lost-city-of-faar-d-j-machale",
+        "the-never-war-dj-machale",
+        "the-reality-bug-dj-machale",
+        "black-water-d-j-machale",
         "the-rivers-of-zadaa-dj-machale",
         "the-quillan-games-dj-machale",
         "the-pilgrims-of-rayne-dj-machale",
@@ -62,10 +74,11 @@
       ],
       "ahead": [],
       "reading": false,
+      "year": 2026,
       "book": "The Soldiers of Halla",
       "author": "D.J. MacHale",
       "when": "Finished November 5, 2026",
-      "desc": "The final novel in the"
+      "desc": ""
     },
     {
       "id": "s-tolkien",
@@ -81,6 +94,7 @@
       ],
       "ahead": [],
       "reading": false,
+      "year": 2026,
       "book": "The Silmarillion",
       "author": "J. R. R. Tolkien",
       "when": "Finished August 30, 2026",
@@ -93,6 +107,7 @@
         "the-luminous-dead-caitlin-starling"
       ],
       "reading": false,
+      "year": 2026,
       "book": "The Luminous Dead",
       "author": "Caitlin Starling",
       "when": "Finished July 19, 2026",
@@ -112,22 +127,11 @@
       ],
       "ahead": [],
       "reading": false,
+      "year": 2026,
       "book": "Equal Rites",
       "author": "Terry Pratchett",
       "when": "Finished May 4, 2026",
       "desc": "Terry Pratchett's profoundly irreverent, bestselling novels have garnered him a revered position in the halls of parody next to the likes of Mark Twain, Kurt Vonnegut, Douglas Adams, and Carl Hiaasen. In Equal Rites, a dying wizard tries to pass on his powers to an eighth son of an eighth son, who is just at that moment being born. The fact that the son is actually a daughter is discovered just a little too late."
-    },
-    {
-      "id": "b-non-things-byung-chul-han",
-      "title": "Non-things",
-      "keys": [
-        "non-things-byung-chul-han"
-      ],
-      "reading": false,
-      "book": "Non-things",
-      "author": "Byung-Chul Han",
-      "when": "Finished May 3, 2026",
-      "desc": "We no longer inhabit earth and dwell under the sky: these are being replaced by Google Earth and the Cloud. The terrestrial order is giving way to a digital order, the world of things is being replaced by a world of non-things – a constantly expanding ‘infosphere’ of information and communication which displaces objects and obliterates any stillness and calmness in our lives. Byung-Chul Han’s critique of the…"
     },
     {
       "id": "s-dune",
@@ -143,6 +147,7 @@
         "god-emperor-of-dune-frank-herbert"
       ],
       "reading": false,
+      "year": 2026,
       "book": "Dune",
       "author": "Frank Herbert",
       "when": "Finished April 22, 2026",
@@ -155,6 +160,7 @@
         "life-in-five-senses-gretchen-rubin"
       ],
       "reading": false,
+      "year": 2026,
       "book": "Life in Five Senses",
       "author": "Gretchen Rubin",
       "when": "Finished February 26, 2026",
@@ -167,6 +173,7 @@
         "leaf-by-niggle-j-r-r-tolkien"
       ],
       "reading": false,
+      "year": 2026,
       "book": "Leaf by Niggle",
       "author": "J. R. R. Tolkien",
       "when": "Finished February 5, 2026",
@@ -185,6 +192,7 @@
         "the-hero-of-ages-brandon-sanderson"
       ],
       "reading": false,
+      "year": 2026,
       "book": "The Final Empire",
       "author": "Brandon Sanderson",
       "when": "Finished January 26, 2026",
@@ -197,6 +205,7 @@
         "the-nine-billion-names-of-god-arthur-charles-clarke"
       ],
       "reading": false,
+      "year": 2026,
       "book": "The Nine Billion Names of God",
       "author": "Arthur Charles Clarke",
       "when": "Finished January 17, 2026",
@@ -209,6 +218,7 @@
         "irresistible-adam-alter"
       ],
       "reading": false,
+      "year": 2026,
       "book": "Irresistible",
       "author": "Adam Alter",
       "when": "Finished January 10, 2026",
@@ -221,6 +231,7 @@
         "slow-productivity-cal-newport"
       ],
       "reading": false,
+      "year": 2026,
       "book": "Slow Productivity",
       "author": "Cal Newport",
       "when": "Finished January 4, 2026",
@@ -233,6 +244,7 @@
         "river-of-teeth-sarah-gailey"
       ],
       "reading": false,
+      "year": 2026,
       "book": "River of Teeth",
       "author": "Sarah Gailey",
       "when": "Finished January 2, 2026",
@@ -245,6 +257,7 @@
         "digital-minimalism-cal-newport"
       ],
       "reading": false,
+      "year": 2025,
       "book": "Digital Minimalism",
       "author": "Cal Newport",
       "when": "Finished December 28, 2025",
@@ -257,6 +270,7 @@
         "blood-sweat-and-pixels-2017"
       ],
       "reading": false,
+      "year": 2025,
       "book": "Blood, Sweat, and Pixels",
       "author": "Jason Schreier",
       "when": "Finished December 22, 2025",
@@ -269,6 +283,7 @@
         "jurassic-park-narrated-by-william-roberts"
       ],
       "reading": false,
+      "year": 2025,
       "book": "Jurassic Park (Narrated by William Roberts)",
       "author": "Michael Crichton",
       "when": "Finished November 21, 2025",
@@ -281,6 +296,7 @@
         "discontent-beatriz-serrano"
       ],
       "reading": false,
+      "year": 2025,
       "book": "Discontent",
       "author": "Beatriz Serrano",
       "when": "Finished November 16, 2025",
@@ -293,6 +309,7 @@
         "enshittification-cory-doctorow"
       ],
       "reading": false,
+      "year": 2025,
       "book": "Enshittification",
       "author": "Cory Doctorow",
       "when": "Finished November 8, 2025",
@@ -305,6 +322,7 @@
         "jurassic-park"
       ],
       "reading": false,
+      "year": 2025,
       "book": "Jurassic Park (Narrated by John Heard)",
       "author": "Michael Crichton",
       "when": "Finished September 26, 2025",
@@ -317,22 +335,11 @@
         "amusing-ourselves-to-death-1985"
       ],
       "reading": false,
+      "year": 2025,
       "book": "Amusing Ourselves to Death",
       "author": "Neil Postman, Neil Postman",
       "when": "Finished September 23, 2025",
       "desc": ""
-    },
-    {
-      "id": "b-cheshire-crossing-andy-weir",
-      "title": "Cheshire Crossing",
-      "keys": [
-        "cheshire-crossing-andy-weir"
-      ],
-      "reading": false,
-      "book": "Cheshire Crossing",
-      "author": "Andy Weir",
-      "when": "Finished September 8, 2025",
-      "desc": "In a one-of-a-kind graphic novel collaboration between the"
     },
     {
       "id": "b-walden-1854",
@@ -341,6 +348,7 @@
         "walden-1854"
       ],
       "reading": false,
+      "year": 2025,
       "book": "Walden",
       "author": "Henry David Thoreau",
       "when": "Finished September 3, 2025",
@@ -353,6 +361,7 @@
         "paradise-rot-2018"
       ],
       "reading": false,
+      "year": 2025,
       "book": "Paradise Rot",
       "author": "Jenny Hval",
       "when": "Finished August 30, 2025",
@@ -365,6 +374,7 @@
         "from-strength-to-strength-2022"
       ],
       "reading": false,
+      "year": 2025,
       "book": "From Strength to Strength",
       "author": "Brooks, Arthur C.",
       "when": "Finished August 29, 2025",
@@ -377,6 +387,7 @@
         "the-sirens-call-chris-hayes"
       ],
       "reading": false,
+      "year": 2025,
       "book": "The Sirens' Call",
       "author": "Chris Hayes",
       "when": "Finished July 25, 2025",
@@ -389,6 +400,7 @@
         "the-anxious-generation-jonathan-haidt"
       ],
       "reading": false,
+      "year": 2025,
       "book": "The Anxious Generation",
       "author": "Jonathan Haidt",
       "when": "Finished July 15, 2025",
@@ -401,22 +413,11 @@
         "definitely-better-now-ava-robinson"
       ],
       "reading": false,
+      "year": 2025,
       "book": "Definitely Better Now",
       "author": "Ava Robinson",
       "when": "Finished July 12, 2025",
       "desc": "A touching and deeply funny debut about starting over sober only to discover life’s biggest messes are still waiting right where you left them. The very last person anyone should worry about is Emma. Yes, hi, she’s an alcoholic. But she’s officially been sober for one entire year. That’s twelve months of better health. Fifty-two whole weeks of focusing on nothing but her nine-to-five office job, group meetings, and…"
-    },
-    {
-      "id": "b-murderbot-0-5",
-      "title": "Murderbot 0.5 Compulsory",
-      "keys": [
-        "murderbot-0-5"
-      ],
-      "reading": false,
-      "book": "Murderbot 0.5 Compulsory",
-      "author": "Martha Wells",
-      "when": "Finished July 9, 2025",
-      "desc": ""
     },
     {
       "id": "s-murder-bot",
@@ -433,6 +434,7 @@
         "network-effect-martha-wells"
       ],
       "reading": false,
+      "year": 2025,
       "book": "Rogue Protocol",
       "author": "Martha Wells",
       "when": "Finished July 8, 2025",
@@ -445,6 +447,7 @@
         "the-pedestrian-ray-bradbury"
       ],
       "reading": false,
+      "year": 2025,
       "book": "The Pedestrian",
       "author": "Ray Bradbury",
       "when": "Finished July 7, 2025",
@@ -464,6 +467,7 @@
       ],
       "ahead": [],
       "reading": false,
+      "year": 2025,
       "book": "Spice and Wolf, Vol. 8 (light novel)",
       "author": "Isuna Hasekura",
       "when": "Finished May 11, 2025",
@@ -476,6 +480,7 @@
         "the-body"
       ],
       "reading": false,
+      "year": 2025,
       "book": "The Body - A Guide for Occupants",
       "author": "Bill Bryson",
       "when": "Finished April 30, 2025",
@@ -488,6 +493,7 @@
         "i-ve-been-killing-slimes-for-300-years-and-maxed-out-my-level-vol-1-kisetsu-morita"
       ],
       "reading": false,
+      "year": 2025,
       "book": "I've Been Killing Slimes for 300 Years and Maxed Out My Level, Vol. 1",
       "author": "Kisetsu Morita",
       "when": "Finished April 19, 2025",
@@ -500,6 +506,7 @@
         "so-i-m-a-spider-so-what-vol-1-light-novel-okina-baba"
       ],
       "reading": false,
+      "year": 2025,
       "book": "So I'm a Spider, So What?, Vol. 1 (light novel)",
       "author": "Okina Baba",
       "when": "Finished April 5, 2025",
@@ -512,6 +519,7 @@
         "how-to-do-nothing-jenny-odell"
       ],
       "reading": false,
+      "year": 2025,
       "book": "How to Do Nothing",
       "author": "Jenny Odell",
       "when": "Finished March 28, 2025",
@@ -524,6 +532,7 @@
         "reborn-as-a-space-mercenary-i-woke-up-piloting-the-strongest-starship-light-novel-vol-1-ryuto"
       ],
       "reading": false,
+      "year": 2025,
       "book": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship! (Light Novel) Vol. 1",
       "author": "Ryuto",
       "when": "Finished March 14, 2025",
@@ -536,6 +545,7 @@
         "wintering-katherine-may"
       ],
       "reading": false,
+      "year": 2025,
       "book": "Wintering",
       "author": "Katherine May",
       "when": "Finished February 8, 2025",
@@ -548,6 +558,7 @@
         "xenoblade-x-forging-blade"
       ],
       "reading": false,
+      "year": 2025,
       "book": "Xenoblade X: Forging Blade (short stories)",
       "author": "Geson Hatchett, Prima Games",
       "when": "Finished January 31, 2025",
@@ -560,6 +571,7 @@
         "animal-farm-george-orwell"
       ],
       "reading": false,
+      "year": 2025,
       "book": "Animal Farm",
       "author": "George Orwell",
       "when": "Finished January 27, 2025",
@@ -572,6 +584,7 @@
         "meditations"
       ],
       "reading": false,
+      "year": 2025,
       "book": "Meditations",
       "author": "Marcus Aurelius, George Long",
       "when": "Finished January 26, 2025",
@@ -584,6 +597,7 @@
         "dopamine-nation-dr-anna-lembke"
       ],
       "reading": false,
+      "year": 2025,
       "book": "Dopamine Nation",
       "author": "Dr. Anna Lembke",
       "when": "Finished January 25, 2025",
@@ -596,6 +610,7 @@
         "the-shallows-what-the-internet-is-doing-to-our-brains-nicholas-carr"
       ],
       "reading": false,
+      "year": 2025,
       "book": "The Shallows: What the Internet Is Doing to Our Brains",
       "author": "Nicholas Carr",
       "when": "Finished January 11, 2025",
