@@ -472,17 +472,36 @@
       "desc": "A New York Times, Washington Post, USA Today, and IndieBound bestseller \"Brilliant and timely\" — Oliver Burkeman ~ Do Fewer Things. Work at a Natural Pace. Obsess over Quality. ~ From the New York Times bestselling author of Digital Minimalism and Deep Work, a groundbreaking philosophy for pursuing meaningful accomplishment while avoiding overload Our current definition of “productivity” is broken. It pushes us to…"
     },
     {
-      "id": "b-river-of-teeth-sarah-gailey",
-      "title": "River of Teeth",
+      "id": "s-riverofteeth",
+      "title": "RiverOfTeeth: River of Teeth",
+      "series": "RiverOfTeeth",
+      "count": "1/2",
       "keys": [
         "river-of-teeth-sarah-gailey"
+      ],
+      "ahead": [
+        "taste-of-marrow-sarah-gailey"
       ],
       "reading": false,
       "year": 2026,
       "book": "River of Teeth",
       "author": "Sarah Gailey",
       "when": "Finished January 2, 2026",
-      "desc": "A Finalist for the 2017 Nebula Award for Best Novella Sarah Gailey's wildfire debut River of Teeth is a rollicking alternate history adventure that Charlie Jane Anders calls &quot;preposterously fun.&quot; In the early 20th Century, the United States government concocted a plan to import hippopotamuses into the marshlands of Louisiana to be bred and slaughtered as an alternative meat source. This is true. Other true…"
+      "desc": "A Finalist for the 2017 Nebula Award for Best Novella Sarah Gailey's wildfire debut River of Teeth is a rollicking alternate history adventure that Charlie Jane Anders calls &quot;preposterously fun.&quot; In the early 20th Century, the United States government concocted a plan to import hippopotamuses into the marshlands of Louisiana to be bred and slaughtered as an alternative meat source. This is true. Other true…",
+      "books": {
+        "river-of-teeth-sarah-gailey": {
+          "book": "River of Teeth",
+          "author": "Sarah Gailey",
+          "when": "Finished January 2, 2026",
+          "desc": "A Finalist for the 2017 Nebula Award for Best Novella Sarah Gailey's wildfire debut River of Teeth is a rollicking alternate history adventure that Charlie Jane Anders calls &quot;preposterously fun.&quot; In the early 20th Century, the United States government concocted a plan to import hippopotamuses into the marshlands of Louisiana to be bred and slaughtered as an alternative meat source. This is true. Other true…"
+        },
+        "taste-of-marrow-sarah-gailey": {
+          "book": "Taste of Marrow",
+          "author": "Sarah Gailey",
+          "when": "Up next",
+          "desc": "Campbell finalist Sarah Gailey's hippo mayhem continues in Taste of Marrow, the sequel to rollicking adventure River of Teeth. A few months ago, Winslow Houndstooth put together the damnedest crew of outlaws, assassins, cons, and saboteurs on either side of the Harriet for a history-changing caper. Together they conspired to blow the dam that choked the Mississippi and funnel the hordes of feral hippos contained…"
+        }
+      }
     },
     {
       "id": "b-digital-minimalism-cal-newport",
@@ -807,30 +826,96 @@
       "desc": "NEW YORK TIMES BESTSELLER • A must-read owner’s manual for every body. Take a head-to-toe tour of the marvel that is the human body in this “delightful, anecdote-propelled read” (The Boston Globe) from the author of A Short History of Nearly Everything. With a new Afterword. “You will marvel at the brilliance and vast weirdness of your design.\" —The Washington Post Bill Bryson once again proves himself to be an…"
     },
     {
-      "id": "b-i-ve-been-killing-slimes-for-300-years-and-maxed-out-my-level-vol-1-kisetsu-morita",
-      "title": "I've Been Killing Slimes for 300 Years and Maxed Out My Level, Vol. 1",
+      "id": "s-killing-slimes",
+      "title": "killing slimes: I've Been Killing Slimes for 300 Years and Maxed Out My Level, Vol. 1",
+      "series": "killing slimes",
+      "count": "1/14",
       "keys": [
         "i-ve-been-killing-slimes-for-300-years-and-maxed-out-my-level-vol-1-kisetsu-morita"
+      ],
+      "ahead": [
+        "i-ve-been-killing-slimes-for-300-years-and-maxed-out-my-level-vol-2-kisetsu-morita",
+        "i-ve-been-killing-slimes-for-300-years-and-maxed-out-my-level-vol-3-kisetsu-morita",
+        "i-ve-been-killing-slimes-for-300-years-and-maxed-out-my-level-vol-4-kisetsu-morita"
       ],
       "reading": false,
       "year": 2025,
       "book": "I've Been Killing Slimes for 300 Years and Maxed Out My Level, Vol. 1",
       "author": "Kisetsu Morita",
       "when": "Finished April 19, 2025",
-      "desc": "After living a painful life as an office worker, Azusa ended her short life by dying from overworking. So when she found herself reincarnated as an undying, unaging witch in a new world, she vows to spend her days stress free and as pleasantly as possible. She ekes out a living by hunting down the easiest targets - the slimes! But after centuries of doing this simple job, she's ended up with insane powers...how will…"
+      "desc": "After living a painful life as an office worker, Azusa ended her short life by dying from overworking. So when she found herself reincarnated as an undying, unaging witch in a new world, she vows to spend her days stress free and as pleasantly as possible. She ekes out a living by hunting down the easiest targets - the slimes! But after centuries of doing this simple job, she's ended up with insane powers...how will…",
+      "books": {
+        "i-ve-been-killing-slimes-for-300-years-and-maxed-out-my-level-vol-1-kisetsu-morita": {
+          "book": "I've Been Killing Slimes for 300 Years and Maxed Out My Level, Vol. 1",
+          "author": "Kisetsu Morita",
+          "when": "Finished April 19, 2025",
+          "desc": "After living a painful life as an office worker, Azusa ended her short life by dying from overworking. So when she found herself reincarnated as an undying, unaging witch in a new world, she vows to spend her days stress free and as pleasantly as possible. She ekes out a living by hunting down the easiest targets - the slimes! But after centuries of doing this simple job, she's ended up with insane powers...how will…"
+        },
+        "i-ve-been-killing-slimes-for-300-years-and-maxed-out-my-level-vol-2-kisetsu-morita": {
+          "book": "I've Been Killing Slimes for 300 Years and Maxed Out My Level, Vol. 2",
+          "author": "Kisetsu Morita",
+          "when": "Up next",
+          "desc": "When you're level 99, finding time to relax can be the hardest part... After I died from overwork in my previous life, I decided keeping a good work-life balance in this one would be my top priority. I've been a lot busier ever since word got out that I'm level 99, but my world has also been getting bigger. Beelzebub is the most reliable demon I've ever met, Falfa and Shalsha are as adorable as can be, Laika is the…"
+        },
+        "i-ve-been-killing-slimes-for-300-years-and-maxed-out-my-level-vol-3-kisetsu-morita": {
+          "book": "I've Been Killing Slimes for 300 Years and Maxed Out My Level, Vol. 3",
+          "author": "Kisetsu Morita",
+          "when": "Not read yet",
+          "desc": "When I first came to this world, I said I'd live a carefree, laidback life. Recently, I've been thinking about trading the R&R for quality time with my new family, but... Argh! First, Falfa gets stuck in her (admittedly adorable) slime form, then a witch cons me and gets me involved in a huge mess...! Why does this keep happening?!"
+        },
+        "i-ve-been-killing-slimes-for-300-years-and-maxed-out-my-level-vol-4-kisetsu-morita": {
+          "book": "I've Been Killing Slimes for 300 Years and Maxed Out My Level, Vol. 4",
+          "author": "Kisetsu Morita",
+          "when": "Not read yet",
+          "desc": "I've lived in this world killing slimes for 300 years...so when did I turn into a little kid?! I bet it was those mushrooms Halkara cooked... And now everyone in my family is trying to coddle me! Please, cut it out!"
+        }
+      }
     },
     {
-      "id": "b-so-i-m-a-spider-so-what-vol-1-light-novel-okina-baba",
-      "title": "So I'm a Spider, So What?, Vol. 1 (light novel)",
+      "id": "s-spider-so-what",
+      "title": "spider so what: So I'm a Spider, So What?, Vol. 1 (light novel)",
+      "series": "spider so what",
+      "count": "1/16",
       "keys": [
         "so-i-m-a-spider-so-what-vol-1-light-novel-okina-baba"
+      ],
+      "ahead": [
+        "so-i-m-a-spider-so-what-vol-2-light-novel-okina-baba",
+        "so-i-m-a-spider-so-what-vol-3-light-novel-okina-baba",
+        "so-i-m-a-spider-so-what-vol-4-light-novel-okina-baba"
       ],
       "reading": false,
       "year": 2025,
       "book": "So I'm a Spider, So What?, Vol. 1 (light novel)",
       "author": "Okina Baba",
       "when": "Finished April 5, 2025",
-      "desc": "I used to be a normal high school girl but in the blink of an eye, I woke up in a place I've never seen before and-and I was reborn as a spider?! How could something that's nothing more than a tiny spider (that's me) possibly survive in literally the worst dungeon ever? Are there no rules? There should be some rules! Who the hell is responsible for this? SHOW YOUR FACE!"
+      "desc": "I used to be a normal high school girl but in the blink of an eye, I woke up in a place I've never seen before and-and I was reborn as a spider?! How could something that's nothing more than a tiny spider (that's me) possibly survive in literally the worst dungeon ever? Are there no rules? There should be some rules! Who the hell is responsible for this? SHOW YOUR FACE!",
+      "books": {
+        "so-i-m-a-spider-so-what-vol-1-light-novel-okina-baba": {
+          "book": "So I'm a Spider, So What?, Vol. 1 (light novel)",
+          "author": "Okina Baba",
+          "when": "Finished April 5, 2025",
+          "desc": "I used to be a normal high school girl but in the blink of an eye, I woke up in a place I've never seen before and-and I was reborn as a spider?! How could something that's nothing more than a tiny spider (that's me) possibly survive in literally the worst dungeon ever? Are there no rules? There should be some rules! Who the hell is responsible for this? SHOW YOUR FACE!"
+        },
+        "so-i-m-a-spider-so-what-vol-2-light-novel-okina-baba": {
+          "book": "So I'm a Spider, So What?, Vol. 2 (light novel)",
+          "author": "Okina Baba",
+          "when": "Up next",
+          "desc": "After many trials and challenges, our reborn spider has become very good at fighting (and eating!) monsters. Getting a little full of herself, she's rushed headlong into some unexplored area and now, she's facing her worst enemy...a huge dragon!"
+        },
+        "so-i-m-a-spider-so-what-vol-3-light-novel-okina-baba": {
+          "book": "So I'm a Spider, So What?, Vol. 3 (light novel)",
+          "author": "Okina Baba",
+          "when": "Not read yet",
+          "desc": "Who knew being strong meant going hungry...?After making it through the fiery Middle Stratum and evolving again, things have been a cakewalk for me-and also one of the worst times of my life. I've gotten so strong that every living thing is avoiding me like the plague. Even monsters that wouldn't leave me alone for a second are running away like their lives depend on it. I mean...all I want to do is eat them! Is…"
+        },
+        "so-i-m-a-spider-so-what-vol-4-light-novel-okina-baba": {
+          "book": "So I'm a Spider, So What?, Vol. 4 (light novel)",
+          "author": "Okina Baba",
+          "when": "Not read yet",
+          "desc": "I've finally escaped the monster infested Elroe Labyrinth and now making my way towards the land of humans! But what was waiting for me on the surface was something even worse than dragons...it's MY MOTHER!! We don't have the greatest relationship for various spidery reasons but am I going to make it out of this family reunion in one piece?!"
+        }
+      }
     },
     {
       "id": "b-how-to-do-nothing-jenny-odell",
@@ -1170,17 +1255,36 @@
       "desc": "A young woman discovers a strange portal in her uncle’s house, leading to madness and terror in this gripping new novel from the author of the “innovative, unexpected, and absolutely chilling” (Mira Grant, Nebula Award–winning author) The Twisted Ones. Pray they are hungry. Kara finds the words in the mysterious bunker that she’s discovered behind a hole in the wall of her uncle’s house. Freshly divorced and living…"
     },
     {
-      "id": "b-lovecraft-country-matt-ruff",
-      "title": "Lovecraft Country",
+      "id": "s-lovecraftcountry",
+      "title": "LovecraftCountry: Lovecraft Country",
+      "series": "LovecraftCountry",
+      "count": "1/2",
       "keys": [
         "lovecraft-country-matt-ruff"
+      ],
+      "ahead": [
+        "the-destroyer-of-worlds-matt-ruff"
       ],
       "reading": false,
       "year": 2020,
       "book": "Lovecraft Country",
       "author": "Matt Ruff",
       "when": "Finished July 6, 2020",
-      "desc": "Now an HBO® Series from J.J. Abrams (Executive Producer of Westworld), Misha Green (Creator of Underground) and Jordan Peele (Director of Get Out) The critically acclaimed cult novelist makes visceral the terrors of life in Jim Crow America and its lingering effects in this brilliant and wondrous work of the imagination that melds historical fiction, pulp noir, and Lovecraftian horror and fantasy. Chicago, 1954…"
+      "desc": "Now an HBO® Series from J.J. Abrams (Executive Producer of Westworld), Misha Green (Creator of Underground) and Jordan Peele (Director of Get Out) The critically acclaimed cult novelist makes visceral the terrors of life in Jim Crow America and its lingering effects in this brilliant and wondrous work of the imagination that melds historical fiction, pulp noir, and Lovecraftian horror and fantasy. Chicago, 1954…",
+      "books": {
+        "lovecraft-country-matt-ruff": {
+          "book": "Lovecraft Country",
+          "author": "Matt Ruff",
+          "when": "Finished July 6, 2020",
+          "desc": "Now an HBO® Series from J.J. Abrams (Executive Producer of Westworld), Misha Green (Creator of Underground) and Jordan Peele (Director of Get Out) The critically acclaimed cult novelist makes visceral the terrors of life in Jim Crow America and its lingering effects in this brilliant and wondrous work of the imagination that melds historical fiction, pulp noir, and Lovecraftian horror and fantasy. Chicago, 1954…"
+        },
+        "the-destroyer-of-worlds-matt-ruff": {
+          "book": "The Destroyer of Worlds",
+          "author": "Matt Ruff",
+          "when": "Up next",
+          "desc": "“Another virtuoso blend of horror, action, and humor. . . . Fans will find this a worthy sequel.”—Publishers Weekly In this thrilling African American family saga, a blend of enthralling historical fiction and supernatural horror, Matt Ruff returns to the world of Lovecraft Country and explores the meaning of death, the hold of the past on the present, and the power of hope in the face of uncertainty. Summer, 1957…"
+        }
+      }
     },
     {
       "id": "b-sphere-michael-crichton",
