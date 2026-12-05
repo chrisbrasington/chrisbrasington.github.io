@@ -20,7 +20,8 @@
 # Watching: --force_polling is required because inotify events don't cross the
 # bind mount reliably in a container. Edits to pages/layouts/includes/assets
 # rebuild automatically; _config.yml changes do NOT — restart the container.
-# The homepage (index.html) is pre-built by portfolio.py, not by Jekyll.
+# The homepage body (_layouts/home.html) is pre-built by portfolio.py; Jekyll only fills in its
+# preview tags for / (index.html) and /books/ (books/index.html).
 #
 # SELinux: the mount uses :z (shared label), NOT :Z. :Z assigns per-container MCS
 # categories, so one container relabels the tree and another then dies with

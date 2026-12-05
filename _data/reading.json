@@ -1299,5 +1299,12 @@
       "when": "Finished March 20, 2018",
       "desc": "From the author of Jurassic Park, Timeline, and Congo comes a psychological thriller about a group of scientists who investigate a spaceship discovered on the ocean floor. In the middle of the South Pacific, a thousand feet below the surface, a huge vessel is unearthed. Rushed to the scene is a team of American scientists who descend together into the depths to investigate the astonishing discovery. What they find…"
     }
-  ]
+  ],
+  "share": {
+    "title": "What I'm reading — Christopher Brasington",
+    "description": "Reading now: The Shining by Stephen King; Nemesis Games by James S. A. Corey; The Score by C. Thi Nguyen. 77 books finished since 2018.",
+    "url": "https://chrisincode.com/books/",
+    "image": "https://chrisincode.com/assets/books/share.jpg?v=d4499a74",
+    "image_alt": "Covers of the books Christopher is reading now, over a wall of recent reads"
+  }
 }

@@ -446,7 +446,7 @@ img.lightbox__img[style*="--w"] {
     .reading-wide .intro { height: var(--bar); box-sizing: border-box; padding: 14px 0 10px; grid-template-columns: auto auto; justify-content: start;
         align-items: end; column-gap: 28px; }
     .reading-wide .intro h1 { grid-column: 1; grid-row: 1; align-self: center; font-size: clamp(1.5rem, 1.9vw, 2rem); }
-    .reading-wide .reading { --to-pane: 10px; grid-column: 2; grid-row: 1; }
+    .reading-wide .reading { --to-pane: 10px; grid-column: 2; grid-row: 1; align-self: end; }   /* sits on the bar's bottom padding, so the stem (--to-pane = that padding) meets the pane exactly */
     .reading-wide .reading.is-active .reading__pin { border-radius: 12px 12px 0 0; }
     .reading-wide .reading__pin::before { left: 0; top: 100%; bottom: auto; width: 100%; height: calc(var(--to-pane) + 1px); }
     .reading-wide .reading::before, .reading-wide .reading::after { inset: auto; top: calc(100% + var(--to-pane) - var(--bend)); }
@@ -539,6 +539,9 @@ img.lightbox__img[style*="--w"] {
 }
 
 /* ---------- 6. Accessibility ---------- */
+/* opening a link straight into the expanded wall: no fades or slides for the first frames (site.js) */
+.no-motion *, .no-motion *::before, .no-motion *::after, .no-motion { transition: none !important; }
+
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; animation: none !important; }
     .reading__arrow path { stroke-dashoffset: 0 !important; }

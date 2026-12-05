@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Edit portfolio.json and regenerate the project list in index.html.
+"""Edit portfolio.json and regenerate the project list in the homepage (_layouts/home.html).
 
 The page is built from three levels:
   group  a section heading in the list        ("Professional Projects")
@@ -8,7 +8,7 @@ The page is built from three levels:
 
 Run with no arguments for interactive menus.
 
-Every change rewrites portfolio.json and then rebuilds index.html (skip with --no-build).
+Every change rewrites portfolio.json and then rebuilds the homepage (skip with --no-build).
 Hidden items stay in the JSON but are left out of the page.
 Every build also stamps content hashes onto projects.css and site.js (?v=...) so
 caches pick up edits right away. After editing either file by hand, run
@@ -45,7 +45,7 @@ import stamp_assets
 
 ROOT = Path(__file__).resolve().parent
 DATA_FILE = ROOT / 'portfolio.json'
-PAGE_FILE = ROOT / 'index.html'
+PAGE_FILE = ROOT / '_layouts' / 'home.html'   # the homepage template; index.html and books/index.html use it
 SEP = ' · '
 EXT = 'target="_blank" rel="noopener noreferrer"'
 VIDEO_EXT = ('.webm', '.mp4', '.mov')
@@ -375,7 +375,7 @@ def render_intro(data: dict) -> str:
     return f'<p class="intro__text">{rich(intro)}</p>' if intro else ''
 
 
-# Each generated region of index.html sits between <!-- NAME:start --> and <!-- NAME:end -->.
+# Each generated region of the homepage (_layouts/home.html) sits between <!-- NAME:start --> and <!-- NAME:end -->.
 REGIONS = {
     'intro': render_intro,
     'reading': render_reading,
@@ -387,7 +387,7 @@ def replace_region(src: str, name: str, body: str) -> str:
     start_tag, end_tag = f'<!-- {name}:start -->', f'<!-- {name}:end -->'
     start, end = src.find(start_tag), src.find(end_tag)
     if start < 0 or end < start:
-        raise PortfolioError(f'index.html is missing the {start_tag} / {end_tag} markers')
+        raise PortfolioError(f'the homepage (_layouts/home.html) is missing the {start_tag} / {end_tag} markers')
     line_start = src.rfind('\n', 0, start) + 1
     indent = src[line_start:start]
     block = '\n'.join((indent + l) if l else '' for l in body.splitlines())
@@ -720,7 +720,7 @@ def cmd_info(store, a):
 # ---------------------------------------------------------------- CLI
 def make_parser():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument('--no-build', action='store_true', help='edit the JSON only; do not rewrite index.html')
+    p.add_argument('--no-build', action='store_true', help='edit the JSON only; do not rebuild the homepage')
     sub = p.add_subparsers(dest='cmd', required=True)
     kinds = ['group', 'tab', 'card']
 
@@ -773,7 +773,7 @@ def make_parser():
     s.add_argument('target', nargs='?', help='add: image path · rm/move/alt: 1-based index')
     s.add_argument('--alt'); s.add_argument('--at', type=int); s.add_argument('--to', type=int)
 
-    sub.add_parser('build', help='regenerate index.html from portfolio.json and re-stamp asset versions')
+    sub.add_parser('build', help='regenerate the homepage from portfolio.json and re-stamp asset versions')
     return p
 
 
@@ -811,7 +811,7 @@ def main(argv=None):
             if a.no_build:
                 return
         changed = build(store)
-        print(f'index.html {"rebuilt" if changed else "already up to date"}')
+        print(f'homepage {"rebuilt" if changed else "already up to date"} (_layouts/home.html)')
     except PortfolioError as e:
         sys.exit(f'error: {e}')
 

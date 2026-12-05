@@ -45,7 +45,7 @@ exclude:
   - Gemfile.lock
   - node_modules
   - vendor
-  # portfolio tooling: the page is pre-built into index.html, these only build it
+  # portfolio tooling: the homepage is pre-built into _layouts/home.html, these only build it
   - assets/originals
   - "*.py"
   - portfolio.json
@@ -55,7 +55,7 @@ exclude:
   - .dev
   - compose.yaml
 
-# Default share-card image for Jekyll pages (jekyll-seo-tag). Hand-written pages (index.html, recomp/) set their own.
+# Default share-card image for Jekyll pages (jekyll-seo-tag). Hand-written pages (the homepage layout, recomp/) set their own.
 defaults:
   - scope:
       path: ""

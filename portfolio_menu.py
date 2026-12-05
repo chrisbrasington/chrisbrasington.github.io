@@ -1,7 +1,7 @@
 """Interactive menus for portfolio.py.
 
 Run `python portfolio.py` with no arguments. Pick a group, then a tab, then a card or a
-field to edit. Every change is saved to portfolio.json and index.html is rebuilt right away.
+field to edit. Every change is saved to portfolio.json and the homepage is rebuilt right away.
 The menus call the same functions as the CLI commands, so the rules and errors are the same.
 """
 from __future__ import annotations
@@ -104,7 +104,7 @@ class Menu:
         self.store = P.Store(P.DATA_FILE)
 
     def run(self):
-        print('Portfolio editor. Changes save and rebuild index.html immediately. Ctrl+C quits.')
+        print('Portfolio editor. Changes save and rebuild the homepage immediately. Ctrl+C quits.')
         try:
             self.main_menu()
         except Quit:

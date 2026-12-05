@@ -11,8 +11,8 @@ the new copy right away.
 portfolio.py runs this on every build. The deploy workflow runs it too, so a
 hand edit to site.js or projects.css is busted even if nobody rebuilt the page.
 
-    python stamp_assets.py            # stamp index.html in place
-    python stamp_assets.py --check    # exit 1 if index.html is out of date
+    python stamp_assets.py            # stamp the homepage (_layouts/home.html) in place
+    python stamp_assets.py --check    # exit 1 if the homepage is out of date
 """
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-PAGES = [ROOT / 'index.html']
+PAGES = [ROOT / '_layouts' / 'home.html']   # the homepage template
 ASSETS = ['projects.css', 'site.js']   # local files, relative to ROOT
 
 

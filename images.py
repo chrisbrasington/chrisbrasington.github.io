@@ -16,7 +16,7 @@ Commands
   python images.py prune [--dry-run]      delete processed images/videos nothing uses
   python images.py rebuild [NAME ...]     re-encode from originals (after changing the settings below)
 
-process and rebuild update portfolio.json references and rebuild index.html.
+process and rebuild update portfolio.json references and rebuild the homepage.
 Needs Pillow:  pip install Pillow
 """
 from __future__ import annotations
@@ -407,7 +407,7 @@ def main(argv=None):
     s.add_argument('files', nargs='*', type=Path, help='default: everything in assets/shots')
     s.add_argument('--keep-originals', action='store_true', help='leave originals where they are')
     s.add_argument('--dry-run', action='store_true', help='show what would happen')
-    s.add_argument('--no-build', action='store_true', help='do not rebuild index.html')
+    s.add_argument('--no-build', action='store_true', help='do not rebuild the homepage')
     s = sub.add_parser('prune', help='delete processed images and videos nothing uses')
     s.add_argument('--dry-run', action='store_true', help='list what would be deleted')
     s.add_argument('--originals', action='store_true', help='also delete their originals')
@@ -434,7 +434,7 @@ def main(argv=None):
         if not a.no_build:
             import portfolio
             changed = portfolio.build(portfolio.Store(portfolio.DATA_FILE))
-            print(f'index.html {"rebuilt" if changed else "already up to date"}')
+            print(f'homepage {"rebuilt" if changed else "already up to date"} (_layouts/home.html)')
     except ImageError as e:
         sys.exit(f'error: {e}')
 

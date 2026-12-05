@@ -19,13 +19,13 @@
         if (on === wide) return;
         wide = on;
         const root = document.documentElement;
-        if (instant) {
-            root.style.transition = 'none';
+        if (instant) {   // every fade and slide off, so the page shows up already in its final state
+            root.classList.add('no-motion');
             root.classList.toggle('reading-wide', on);
-            getComputedStyle(root).getPropertyValue('--split');   // apply before the slide comes back
-            root.style.removeProperty('transition');
+            getComputedStyle(root).getPropertyValue('--split');   // apply now, while nothing animates
+            requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('no-motion')));
         } else if (!morphWall?.(on)) root.classList.toggle('reading-wide', on);
-        if (writeUrl) setUrlParam('wide', on ? '1' : null);   // shareable: ?tab=reading&wide=1
+        syncUrl();   // /books/?wide=1
         const btn = reading.querySelector('.wall-expand');
         if (btn) {
             btn.setAttribute('aria-pressed', on);
@@ -220,20 +220,35 @@
         if (projects[i] === reading && twoPane.matches) fillWall();
         if (projects[i] !== reading) setWide(false);
         place();
-        if (writeUrl) setTabInUrl(i === HOME ? null : projects[i].dataset.tab);
+        syncUrl();
     };
 
-    // Shareable links: the selected tab lives in ?tab=ID. replaceState (not push) so
-    // hovering through the list doesn't flood the back button with history entries.
+    // Shareable links: the selected project lives in ?tab=ID, and the reading wall shows as /books/
+    // (?wide=1 when expanded). That page (written by books.py) carries the book preview card for Discord
+    // and texts, then opens the wall here, so copying the address bar shares the card. replaceState (not
+    // push) so browsing the list doesn't flood the back button. Opened from a file, only ?tab= is used.
     let writeUrl = false;
-    const setUrlParam = (name, value) => {
+    const syncUrl = () => {
+        if (!writeUrl) return;
+        const onWall = !!reading && (twoPane.matches ? projects[active] === reading
+                                                     : document.documentElement.classList.contains('reading-mobile'));
+        const tab = onWall ? reading.dataset.tab
+                  : active === HOME || projects[active] === reading ? null : projects[active].dataset.tab;
         const url = new URL(location.href);
-        if (url.searchParams.get(name) === value) return;
-        value ? url.searchParams.set(name, value) : url.searchParams.delete(name);
-        try { history.replaceState(null, '', url); } catch { /* e.g. some browsers on file:// */ }
+        if (/^https?:$/.test(location.protocol)) {
+            url.search = '';
+            url.pathname = onWall ? '/books/' : '/';
+            if (onWall && wide) url.searchParams.set('wide', '1');
+            if (!onWall && tab) url.searchParams.set('tab', tab);
+        } else {
+            ['tab', 'wide'].forEach(k => url.searchParams.delete(k));
+            if (tab) url.searchParams.set('tab', tab);
+            if (onWall && wide) url.searchParams.set('wide', '1');
+        }
+        if (url.href !== location.href) try { history.replaceState(null, '', url); } catch { /* some browsers on file:// */ }
     };
-    const setTabInUrl = id => setUrlParam('tab', id);
     const tabFromUrl = () => {
+        if (reading && /^\/books\/?$/.test(location.pathname)) return projects.indexOf(reading);   // chrisincode.com/books/
         const id = new URLSearchParams(location.search).get('tab');
         const i = projects.findIndex(p => p.dataset.tab === id);
         return i < 0 ? HOME : i;
@@ -254,7 +269,7 @@
                 const on = document.documentElement.classList.toggle('reading-mobile');
                 if (on) fillWall();
                 row.setAttribute('aria-expanded', on);
-                if (writeUrl) setTabInUrl(on ? reading.dataset.tab : null);   // a reload keeps the same view
+                syncUrl();   // a reload keeps the same view
                 return;
             }
             if (row.href && twoPane.matches) e.preventDefault();
@@ -850,14 +865,13 @@
     // ?tab=reading&wide=1 opens the wall already expanded (desktop; phones ignore it)
     if (projects[start] === reading && new URLSearchParams(location.search).get('wide') === '1') setWide(true, true);
     writeUrl = true;
-    setTabInUrl(start === HOME ? null : projects[start].dataset.tab);
-    if (!wide) setUrlParam('wide', null);   // drop a ?wide=1 that didn't apply
     // phones / touch screens: ?tab=reading opens the wall in place of the project list (header stays in view)
     if (projects[start] === reading && !twoPane.matches) {
         document.documentElement.classList.add('reading-mobile');
         fillWall();
         pin?.setAttribute('aria-expanded', 'true');
     } else if (start !== HOME && !twoPane.matches) projects[start].scrollIntoView({ block: 'start' });  // phones: jump to its band
+    syncUrl();   // tidy the address: /books/ for the wall, drops a ?wide=1 that didn't apply
     document.documentElement.classList.remove('booting');   // laid out: show the page (see the <head> script)
     requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('ready')));
 })();
