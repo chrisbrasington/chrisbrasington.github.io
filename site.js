@@ -239,6 +239,7 @@
                 e.preventDefault();
                 const on = document.documentElement.classList.toggle('reading-mobile');
                 row.setAttribute('aria-expanded', on);
+                if (writeUrl) setTabInUrl(on ? reading.dataset.tab : null);   // a reload keeps the same view
                 return;
             }
             if (row.href && twoPane.matches) e.preventDefault();
@@ -701,6 +702,10 @@
     select(start);
     writeUrl = true;
     setTabInUrl(start === HOME ? null : projects[start].dataset.tab);
-    if (start !== HOME && !twoPane.matches) projects[start].scrollIntoView({ block: 'start' });  // phones: jump to its band
+    // phones / touch screens: ?tab=reading opens the wall in place of the project list (header stays in view)
+    if (projects[start] === reading && !twoPane.matches) {
+        document.documentElement.classList.add('reading-mobile');
+        pin?.setAttribute('aria-expanded', 'true');
+    } else if (start !== HOME && !twoPane.matches) projects[start].scrollIntoView({ block: 'start' });  // phones: jump to its band
     requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('ready')));
 })();

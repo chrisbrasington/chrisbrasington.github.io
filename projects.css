@@ -126,8 +126,6 @@ a.gallery__item { cursor: zoom-in; }
 
 /* the wall: every entry since books.py's SINCE, newest first; site.js sets --cols so it fills the pane */
 .reading { --pi: #fff; }
-.reading .plate { display: none; padding: var(--pad) calc(var(--pad) - 10px) 0 var(--pad); }
-.reading.is-active .plate { display: flex; }
 .wall { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(var(--cols, 8), minmax(0, 1fr));
     align-content: safe center; gap: var(--row-gap, 24px) var(--gap, 10px);
     overflow-y: auto; overflow-x: hidden; padding: 24px 10px var(--pad) 0; scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 25%) transparent; }
@@ -433,6 +431,8 @@ img.lightbox__img[style*="--w"] {
         -webkit-mask: radial-gradient(circle at 0 0, #0000 calc(var(--bend) - .5px), #000 var(--bend)); mask: radial-gradient(circle at 0 0, #0000 calc(var(--bend) - .5px), #000 var(--bend)); }
     .reading-wide .reading::after { right: calc(-1 * var(--bend));
         -webkit-mask: radial-gradient(circle at 100% 0, #0000 calc(var(--bend) - .5px), #000 var(--bend)); mask: radial-gradient(circle at 100% 0, #0000 calc(var(--bend) - .5px), #000 var(--bend)); }
+    .reading .plate { display: none; padding: var(--pad) calc(var(--pad) - 10px) 0 var(--pad); }
+    .reading.is-active .plate { display: flex; }
     .reading-wide .reading .plate { padding-top: 22px; }
 
     /* Expand / Collapse: a vertical handle on the seam between the sidebar and the pane, only with the wall showing */
