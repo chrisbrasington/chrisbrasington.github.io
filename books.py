@@ -68,6 +68,11 @@ FAN_ALL = False                  # fan every book in the series instead (all rea
 STORYGRAPH_USER = 'yoetrian'
 STORYGRAPH_URL = f'https://app.thestorygraph.com/profile/{STORYGRAPH_USER}'
 USER_AGENT = 'Mozilla/5.0 (X11; Linux x86_64) reading-page-builder'
+SITE_URL = 'https://chrisincode.com'
+SHARE_DIR = ROOT / 'books'        # chrisincode.com/books/: a link preview (Discord, texts) that opens the expanded wall
+SHARE_TARGET = '/?tab=reading&wide=1'
+SHARE_IMAGE = COVER_DIR / 'share.jpg'   # 1200x630 preview: what I'm reading now, over a wall of recent reads
+FONT_FILE = ROOT / 'assets' / 'fonts' / 'mona-sans-latin.woff2'
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
           'August', 'September', 'October', 'November', 'December']
 
@@ -369,6 +374,117 @@ def shown_books(now, done) -> list[Book]:
         else:
             out += e.done[-STACK_MAX:] + e.current + e.ahead[:STACK_MAX]
     return out
+
+
+# ---------------------------------------------------------------- share card
+def share_books(now, done):
+    """(being read now, recent finishes newest first): one cover per wall entry."""
+    reading = []
+    for e in now:
+        reading += [e.book] if isinstance(e, Single) else [b for b in e.current if b.reading]
+    recent = [e.book if isinstance(e, Single) else e.current[-1] for e in done]
+    return reading, recent
+
+
+def share_image(reading, recent, covers, log=print) -> bytes | None:
+    """The preview card: recent covers as a dim wall behind, the books being read now in front, a title."""
+    from PIL import Image, ImageDraw, ImageFilter, ImageFont
+    W, H, NAVY = 1200, 630, (27, 37, 64)
+
+    def cover(b, h):
+        files = covers.files(b.key) if b.key in covers else []
+        if not files:
+            return None
+        with Image.open(max(files, key=lambda f: f.stat().st_size)) as im:
+            im = im.convert('RGB')
+            return im.resize((round(im.width * h / im.height), h), Image.LANCZOS)
+
+    card = Image.new('RGB', (W, H), NAVY)
+    # background: recent reads in tidy rows, faded into the navy
+    ch, gap, x, y = 172, 10, -30, -24
+    for b in recent:
+        im = cover(b, ch)
+        if im is None:
+            continue
+        if x + im.width > W + 60:
+            x, y = -30 - (y // (ch + gap) % 2) * 40, y + ch + gap
+            if y > H:
+                break
+        card.paste(im, (x, y))
+        x += im.width + gap
+    shade = Image.new('RGB', (W, H), NAVY)
+    mask = Image.linear_gradient('L').rotate(90).resize((W, H))      # 0 at the left, 255 at the right
+    mask = mask.point(lambda v: 232 - v * 62 // 255)                 # 91% navy on the left (text) .. 67% on the right
+    card = Image.composite(shade, card, mask)
+
+    # front: the books being read now, overlapping, with a white edge and a soft shadow
+    CH = 380
+    big = [im for im in (cover(b, CH) for b in reading[:4]) if im]
+    if big:
+        span = 600   # room on the right half
+        widths = [im.width for im in big]
+        step = min(max(widths) + 26, (span - widths[-1]) // max(len(big) - 1, 1)) if len(big) > 1 else 0
+        x0 = W - 60 - widths[-1] - step * (len(big) - 1)
+        top = (H - CH) // 2
+        for i, im in enumerate(big):
+            x = x0 + i * step
+            shadow = Image.new('L', (W, H), 0)
+            ImageDraw.Draw(shadow).rounded_rectangle((x + 8, top + 16, x + im.width + 8, top + CH + 16), 8, fill=190)
+            card = Image.composite(Image.new('RGB', (W, H), (5, 8, 18)), card, shadow.filter(ImageFilter.GaussianBlur(16)))
+            ImageDraw.Draw(card).rounded_rectangle((x - 4, top - 4, x + im.width + 3, top + CH + 3), 7, fill=(255, 255, 255))
+            card.paste(im, (x, top))
+
+    # words
+    d = ImageDraw.Draw(card)
+    def font(size, weight, width=100):
+        try:
+            f = ImageFont.truetype(str(FONT_FILE), size)
+            f.set_variation_by_axes([width, weight])
+            return f
+        except OSError:
+            return ImageFont.load_default(size)
+    d.text((70, 196), 'CURRENTLY READING' if reading else 'RECENTLY READ', font=font(22, 700, 112), fill=(190, 200, 225))
+    d.text((66, 232), "What I'm\nreading", font=font(86, 800, 112), fill=(255, 255, 255), spacing=0)
+    d.text((70, 448), 'Christopher Brasington', font=font(30, 600), fill=(225, 230, 242))
+    d.text((70, 488), 'chrisincode.com', font=font(24, 500), fill=(160, 172, 200))
+    out = io.BytesIO()
+    card.save(out, 'JPEG', quality=86, optimize=True, progressive=True)
+    return out.getvalue()
+
+
+def share_page(reading, finished, image_version) -> str:
+    """chrisincode.com/books/: carries the preview tags, then sends people on to the expanded wall."""
+    titles = [f'{b.title} by {b.author}' if b.author else b.title for b in reading]
+    desc = (f'Reading now: {"; ".join(titles)}. ' if titles else '') + f'{finished} books finished since {SINCE.year}.'
+    title = "What I'm reading — Christopher Brasington"
+    url, image = f'{SITE_URL}/books/', f'{SITE_URL}/assets/books/{SHARE_IMAGE.name}?v={image_version}'
+    target = SHARE_TARGET
+    return f'''<!DOCTYPE html>
+<!-- Generated by books.py from the Obsidian vault. Do not edit by hand: run `python books.py`. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{esc(image)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Covers of the books Christopher is reading now, over a wall of recent reads">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1b2540">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={esc(target)}">
+<script>location.replace({json.dumps(target)})</script>
+</head>
+<body style="background:#1b2540;color:#fff;font:18px system-ui,sans-serif;padding:40px">
+<p><a href="{esc(target)}" style="color:#fff">What I'm reading →</a></p>
+</body>
+</html>
+'''
 
 
 # ---------------------------------------------------------------- covers
@@ -738,6 +854,15 @@ def run(vault: Path, dry_run=False, force=False, build=True, log=print) -> int:
     SUMMARY_FILE.write_text(json.dumps(summary(now, done, per_year), indent=2, ensure_ascii=False) + '\n',
                             encoding='utf-8')
     log(f'Wrote {PAGE_FILE.relative_to(ROOT)} and {SUMMARY_FILE.relative_to(ROOT)}')
+
+    reading_now, recent = share_books(now, done)
+    card = share_image(reading_now, recent, covers)
+    if card and (not SHARE_IMAGE.exists() or SHARE_IMAGE.read_bytes() != card):
+        SHARE_IMAGE.write_bytes(card)
+    SHARE_DIR.mkdir(exist_ok=True)
+    (SHARE_DIR / 'index.html').write_text(share_page(reading_now, finished, version(SHARE_IMAGE)), encoding='utf-8', newline='\n')
+    log(f'Wrote share card {SHARE_IMAGE.relative_to(ROOT)} and {SHARE_DIR.relative_to(ROOT)}/index.html '
+        f'({len(reading_now)} reading now, {len(recent)} recent behind)')
 
     if build:
         import portfolio
