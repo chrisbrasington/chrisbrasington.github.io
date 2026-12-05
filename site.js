@@ -13,11 +13,19 @@
     // hovering, arrow keys and Escape don't.
     let wide = false;
     let morphWall = null;   // set up next to fitWall: keeps the covers steady while the sidebar folds
-    const setWide = on => {
+    // instant: no slide (opening a ?wide=1 link)
+    const setWide = (on, instant = false) => {
         on = !!on && !!reading && matchMedia('(min-width: 960px) and (hover: hover)').matches;
         if (on === wide) return;
         wide = on;
-        if (!morphWall?.(on)) document.documentElement.classList.toggle('reading-wide', on);
+        const root = document.documentElement;
+        if (instant) {
+            root.style.transition = 'none';
+            root.classList.toggle('reading-wide', on);
+            getComputedStyle(root).getPropertyValue('--split');   // apply before the slide comes back
+            root.style.removeProperty('transition');
+        } else if (!morphWall?.(on)) root.classList.toggle('reading-wide', on);
+        if (writeUrl) setUrlParam('wide', on ? '1' : null);   // shareable: ?tab=reading&wide=1
         const btn = reading.querySelector('.wall-expand');
         if (btn) {
             btn.setAttribute('aria-pressed', on);
@@ -209,6 +217,7 @@
         projects[i].classList.add('is-active');
         document.documentElement.style.setProperty('--c', projects[i].style.getPropertyValue('--pc'));
         document.documentElement.classList.toggle('reading-on', projects[i] === reading);
+        if (projects[i] === reading && twoPane.matches) fillWall();
         if (projects[i] !== reading) setWide(false);
         place();
         if (writeUrl) setTabInUrl(i === HOME ? null : projects[i].dataset.tab);
@@ -217,12 +226,13 @@
     // Shareable links: the selected tab lives in ?tab=ID. replaceState (not push) so
     // hovering through the list doesn't flood the back button with history entries.
     let writeUrl = false;
-    const setTabInUrl = id => {
+    const setUrlParam = (name, value) => {
         const url = new URL(location.href);
-        if (url.searchParams.get('tab') === id) return;
-        id ? url.searchParams.set('tab', id) : url.searchParams.delete('tab');
+        if (url.searchParams.get(name) === value) return;
+        value ? url.searchParams.set(name, value) : url.searchParams.delete(name);
         try { history.replaceState(null, '', url); } catch { /* e.g. some browsers on file:// */ }
     };
+    const setTabInUrl = id => setUrlParam('tab', id);
     const tabFromUrl = () => {
         const id = new URLSearchParams(location.search).get('tab');
         const i = projects.findIndex(p => p.dataset.tab === id);
@@ -242,6 +252,7 @@
             if (projects[i] === reading && !twoPane.matches) {
                 e.preventDefault();
                 const on = document.documentElement.classList.toggle('reading-mobile');
+                if (on) fillWall();
                 row.setAttribute('aria-expanded', on);
                 if (writeUrl) setTabInUrl(on ? reading.dataset.tab : null);   // a reload keeps the same view
                 return;
@@ -591,6 +602,42 @@
         wall.dataset.sizes = px;
         wall.querySelectorAll('img[srcset]').forEach(img => { img.sizes = px; });
     };
+    // Filling the shelf: covers load from the network in any order, so instead of popping in at random they
+    // drop in one at a time in reading order. Each waits for its own images (at most 1.2s, so one slow file
+    // can't hold up the shelf); covers out of view go straight in. A new fill (reselecting the pin) restarts it.
+    let fillRun = 0;
+    const fillWall = () => {
+        const wall = reading?.querySelector('.wall');
+        if (!wall) return;
+        const tiles = [...wall.querySelectorAll('.tile')];
+        const run = ++fillRun;
+        tiles.forEach(t => t.classList.remove('is-in'));
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) { wall.classList.remove('is-filling'); return; }
+        wall.classList.add('is-filling');
+        let k = 0;
+        const next = () => {
+            if (run !== fillRun) return;
+            if (k >= tiles.length) { setTimeout(() => run === fillRun && wall.classList.remove('is-filling'), 500); return; }
+            const tile = tiles[k];
+            const view = wall.getBoundingClientRect(), r = tile.getBoundingClientRect();
+            const seen = r.bottom > view.top && r.top < view.bottom;
+            const go = () => {
+                if (run !== fillRun || tile.classList.contains('is-in')) return;
+                tile.classList.add('is-in');
+                k++;
+                seen ? setTimeout(next, 30) : next();
+            };
+            const waiting = seen ? [...tile.querySelectorAll('img')].filter(img => !img.complete) : [];
+            if (!waiting.length) return go();
+            const check = () => waiting.every(img => img.complete) && go();
+            waiting.forEach(img => {
+                img.addEventListener('load', check, { once: true });
+                img.addEventListener('error', check, { once: true });
+            });
+            setTimeout(go, 1200);
+        };
+        next();
+    };
     const fitWall = wall => {
         const pad = getComputedStyle(wall);
         const W = wall.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight), H = wall.clientHeight;
@@ -800,11 +847,15 @@
     // Open the tab named in the link (falls back to the first project; drops unknown/hidden ids)
     const start = tabFromUrl();
     select(start);
+    // ?tab=reading&wide=1 opens the wall already expanded (desktop; phones ignore it)
+    if (projects[start] === reading && new URLSearchParams(location.search).get('wide') === '1') setWide(true, true);
     writeUrl = true;
     setTabInUrl(start === HOME ? null : projects[start].dataset.tab);
+    if (!wide) setUrlParam('wide', null);   // drop a ?wide=1 that didn't apply
     // phones / touch screens: ?tab=reading opens the wall in place of the project list (header stays in view)
     if (projects[start] === reading && !twoPane.matches) {
         document.documentElement.classList.add('reading-mobile');
+        fillWall();
         pin?.setAttribute('aria-expanded', 'true');
     } else if (start !== HOME && !twoPane.matches) projects[start].scrollIntoView({ block: 'start' });  // phones: jump to its band
     document.documentElement.classList.remove('booting');   // laid out: show the page (see the <head> script)

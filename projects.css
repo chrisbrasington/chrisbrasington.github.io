@@ -131,7 +131,6 @@ a.gallery__item { cursor: zoom-in; }
     animation: tile-in .6s .1s var(--ease) backwards; }
 .reading-mobile .reading .plate { display: block; margin: 14px calc(-1 * var(--edge)) 0; padding: 20px var(--edge) 32px; background: var(--pc); color: #fff; }
 .reading-mobile .wall { --gap: 8px; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); row-gap: 26px; padding-top: 22px; }
-.reading-mobile .tile { animation: tile-in .45s var(--ease) backwards; animation-delay: calc(var(--i) * 18ms); }
 .reading-mobile .wall-card { display: none !important; }
 
 /* the wall: every entry since books.py's SINCE, newest first; site.js sets --cols so it fills the pane */
@@ -209,7 +208,10 @@ a.gallery__item { cursor: zoom-in; }
 .tile__label b { font-weight: 500; opacity: .8; }
 
 /* tiles drop in one after another each time the wall opens */
-.reading.is-active .tile { animation: tile-in .5s var(--ease) backwards; animation-delay: calc(var(--i) * 22ms); }
+/* the shelf fills in reading order: site.js drops each cover in once its image has loaded, one after another
+   (without JS, or with reduced motion, the covers simply show) */
+.wall.is-filling .tile:not(.is-in) { opacity: 0; }
+.wall.is-filling .tile.is-in { animation: tile-drop .42s var(--ease) backwards; }
 
 
 
@@ -317,6 +319,7 @@ img.lightbox__img[style*="--w"] {
 .lightbox__caption a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 4px; }
 @keyframes lightbox-in { from { opacity: 0; } }
 @keyframes tile-in { from { opacity: 0; transform: translateY(16px) scale(.9); } }
+@keyframes tile-drop { from { opacity: 0; transform: translateY(-22px); } 70% { opacity: 1; } }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes card-in { from { opacity: 0; } }
 
