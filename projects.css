@@ -54,9 +54,12 @@ a:focus-visible, .row:focus-visible { outline: 3px solid currentColor; outline-o
 .intro, .project-group > h3, footer { margin-inline: var(--edge); }
 
 .intro { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 18px; padding-top: 40px; }
-.intro > img { width: 72px; height: 72px; border-radius: 50%; }
+.intro__avatar { display: block; width: fit-content; border-radius: 50%; }   /* links home, like the name */
+.intro__avatar img { width: 72px; height: 72px; border-radius: 50%; }
 .intro__text { grid-column: 1 / -1; margin-top: 18px; font-size: 1.125rem; line-height: 1.4; color: var(--quiet); text-wrap: balance; }
 h1 { font-size: clamp(2rem, 8vw, 2.75rem); line-height: 1; font-weight: 800; font-stretch: 112%; letter-spacing: -.025em; }
+.home-link { color: inherit; text-decoration: none; }   /* the name goes home; no link styling */
+.home-link:focus-visible { outline: 3px solid var(--c); outline-offset: 4px; border-radius: 4px; }
 
 .project-group > h3 { padding: 44px 0 12px; font-size: .9375rem; line-height: 1.4; font-weight: 500; color: var(--quiet); }
 
@@ -161,7 +164,7 @@ a.gallery__item { cursor: zoom-in; }
 
 /* a series that would start in the last column folds into one cell instead of leaving a hole */
 .tile--series.tile--narrow { grid-column: span 1; aspect-ratio: 2 / 3; }
-.tile--narrow .tile__fan img { --w: 70%; }
+.tile--narrow .tile__fan > :is(img, .tile__light) { --w: 70%; }
 .tile--narrow .tile__label b { display: none; }
 
 /* hover card beside a cover (placed by site.js) */
@@ -183,26 +186,36 @@ a.gallery__item { cursor: zoom-in; }
 .tile:focus { outline: none; }
 .tile:focus-visible > img { outline: 3px solid var(--pi); outline-offset: 3px; transform: translateY(-4px) scale(1.06); box-shadow: 0 14px 34px rgb(0 0 0 / 45%); }
 .tile--series:focus-visible .tile__fan img.is-picked { outline: 3px solid var(--pi); outline-offset: 2px; }
-.tile:hover > img { transform: translateY(-4px) scale(1.06); box-shadow: 0 14px 34px rgb(0 0 0 / 45%); }
+.tile:hover > img { transform: translateY(-4px) scale(1.06) var(--tilt); box-shadow: 0 14px 34px rgb(0 0 0 / 45%); transition-duration: .15s, .3s; }
 .tile.is-reading > img, .tile.is-reading .tile__fan img:nth-last-child(1 of :not(.is-ahead)) { outline: 3px solid var(--pi); outline-offset: 2px; }
 
 /* a series fans its covers across two cells: read ones behind, the latest on top */
 .tile--series { grid-column: span 2; aspect-ratio: 4 / 3; }
 .tile__fan { position: absolute; inset: 0; }
-.tile__fan img { --w: calc((100% - var(--gap, 10px)) / 2);   /* one cell wide */
-    position: absolute; top: 0; width: var(--w); height: 100%; object-fit: cover; border-radius: 4px;
-    left: calc(var(--j) * (100% - var(--w)) / max(var(--n) - 1, 1));
+.tile__fan > :is(img, .tile__light) { --w: calc((100% - var(--gap, 10px)) / 2);   /* one cell wide */
+    position: absolute; top: 0; width: var(--w); height: 100%; left: calc(var(--j, 0) * (100% - var(--w)) / max(var(--n) - 1, 1)); }
+.tile__fan img { object-fit: cover; border-radius: 4px;
     box-shadow: 4px 0 14px rgb(0 0 0 / 35%); transition: transform .35s var(--ease); }
 /* spread scales down with the number of covers, so a 47-book fan doesn't fly apart, and up with the cover size
    (--fan, set by site.js: zoomed in, the covers have room to open further) */
-.tile--series:is(:hover, :focus) .tile__fan img { transform: translateX(calc((var(--j) - (var(--n) - 1) / 2) * min(8px, 60px / var(--n)) * var(--fan, 1)))
-    rotate(calc((var(--j) - (var(--n) - 1) / 2) * min(3deg, 24deg / var(--n)))); }
-.tile--series:hover .tile__fan img:not(.is-ahead):nth-last-child(1 of :not(.is-ahead)) { transform: translateY(-4px) scale(1.04); }
+.tile--series:is(:hover, :focus) .tile__fan > :is(img, .tile__light) { transform: translateX(calc((var(--j) - (var(--n) - 1) / 2) * min(8px, 60px / var(--n)) * var(--fan, 1)))
+    rotate(calc((var(--j) - (var(--n) - 1) / 2) * min(3deg, 24deg / var(--n)))) var(--tilt); }
+.tile--series:hover .tile__fan img:not(.is-ahead):nth-last-child(1 of :not(.is-ahead)),
+.tile--series:hover .tile__fan > .tile__light.is-top { transform: translateY(-4px) scale(1.04) var(--tilt); }
 .tile__fan { isolation: isolate; }
 .tile__fan img.is-ahead { z-index: calc(-1 * var(--j)); filter: grayscale(.7) brightness(.7); }
 /* the cover under the mouse lifts out of the fan (translate/scale stack on top of the hover spread) */
 .tile__fan img.is-picked { z-index: 20; translate: 0 -10px; scale: 1.07; filter: none; box-shadow: 0 14px 30px rgb(0 0 0 / 50%);
-    transition: transform .35s var(--ease), translate .18s var(--ease), scale .18s var(--ease); }
+    transition: transform .15s var(--ease), translate .18s var(--ease), scale .18s var(--ease); }
+/* tilt and light (site.js sets --rx/--ry/--gx/--gy from the mouse, as /reading/ does): the cover leans toward the
+   pointer and a soft light follows it; the light copies the cover's transform so it stays on the cover */
+:is(.tile > img, .tile__fan > img, .tile__light) { --tilt: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }   /* on each cover: --rx/--ry are set there */
+.tile__light { position: absolute; inset: 0; z-index: 1; border-radius: 4px; pointer-events: none; opacity: 0;
+    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 30%), rgb(255 255 255 / 30%), transparent 55%);
+    transition: opacity .3s, transform .15s var(--ease), translate .18s var(--ease), scale .18s var(--ease); }
+.tile:not(.tile--series):hover > .tile__light { opacity: 1; transform: translateY(-4px) scale(1.06) var(--tilt); }
+.tile__fan > .tile__light { z-index: 21; }
+.tile__fan > .tile__light.is-on { opacity: 1; translate: 0 -10px; scale: 1.07; }
 .tile__label { position: absolute; left: 6px; bottom: 6px; z-index: 1; max-width: calc(100% - 12px); padding: 3px 8px; border-radius: 99px;
     background: rgb(0 0 0 / 62%); font-size: .75rem; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tile__label b { font-weight: 500; opacity: .8; }
@@ -342,7 +355,7 @@ img.lightbox__img[style*="--w"] {
     .side { width: var(--side); min-height: 100vh; display: flex; flex-direction: column; padding-left: var(--gutter); }
     .intro, .project-group > h3, footer { margin-inline: 0; }
     .intro { padding: clamp(20px, 3.4vh, 44px) 24px 0 0; }
-    .intro > img { width: 64px; height: 64px; }
+    .intro__avatar img { width: 64px; height: 64px; }
     /* scales with the sidebar so a one-sentence intro stays on one line */
     .intro__text { margin-top: clamp(12px, 1.8vh, 20px); font-size: clamp(.9375rem, 1.05vw, 1.125rem); }
     .project-group > h3 { padding: clamp(10px, 2vh, 26px) 0 clamp(2px, .6vh, 8px); }
@@ -442,7 +455,7 @@ img.lightbox__img[style*="--w"] {
     :root { --bar: 112px; }   /* header bar height in wide reading mode */
     .side > :is(main, footer), .intro__text { transition: opacity .3s var(--ease), visibility .3s; }
     .reading-wide .side > :is(main, footer), .reading-wide .intro__text { opacity: 0; visibility: hidden; pointer-events: none; }
-    .reading-wide .intro > img, .reading-wide .intro__text { display: none; }
+    .reading-wide .intro__avatar, .reading-wide .intro__text { display: none; }
     .reading-wide .intro { height: var(--bar); box-sizing: border-box; padding: 14px 0 10px; grid-template-columns: auto auto; justify-content: start;
         align-items: end; column-gap: 28px; }
     .reading-wide .intro h1 { grid-column: 1; grid-row: 1; align-self: center; font-size: clamp(1.5rem, 1.9vw, 2rem); }
@@ -548,7 +561,7 @@ img.lightbox__img[style*="--w"] {
 @media (min-width: 960px) and (hover: hover) and (max-height: 700px) {
     :root { --row: 28px; }
     h1 { font-size: 1.875rem; }
-    .intro > img { width: 52px; height: 52px; }
+    .intro__avatar img { width: 52px; height: 52px; }
     .intro__text { margin-top: 8px; }
     .project-group > h3 { padding: 8px 0 0; }
     .name { font-size: 1.0625rem; }

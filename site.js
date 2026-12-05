@@ -805,18 +805,59 @@
             void card.offsetWidth;   // restart the fade
             card.classList.add('is-on');
         };
+        // Tilt and light, as on /reading/: the cover under the mouse leans toward it and a soft light follows.
+        // One light per tile (made here, not in the markup): over a single cover, or in a fan over the cover on top
+        // only (the one being read, or the latest read); the edge slivers behind it don't tilt. The light copies
+        // that cover's --j, so the same CSS places and lifts it. Mouse only, and not with reduced motion.
+        const tiltable = matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const lightOf = tile => {
+            let light = tile.querySelector('.tile__light');
+            if (!light) {
+                light = Object.assign(document.createElement('span'), { className: 'tile__light' });
+                const fan = tile.querySelector('.tile__fan');
+                fan ? fan.prepend(light) : tile.append(light);   // first in a fan: keeps its :nth-last-child rules on the covers
+            }
+            return light;
+        };
+        const TILT = ['--rx', '--ry', '--gx', '--gy'];
+        let tilted = [];
+        const untilt = () => { tilted.forEach(el => TILT.forEach(v => el.style.removeProperty(v))); tilted = []; };
+        const tilt = (cover, light, e) => {
+            if (!tiltable || !cover) return;
+            const r = cover.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+            const vals = { '--rx': (-y * 16).toFixed(2) + 'deg', '--ry': (x * 20).toFixed(2) + 'deg',
+                           '--gx': ((x + .5) * 100).toFixed(1) + '%', '--gy': ((y + .5) * 100).toFixed(1) + '%' };
+            if (!tilted.includes(cover)) { untilt(); tilted = [cover, light]; }
+            [cover, light].forEach(el => Object.entries(vals).forEach(([k, v]) => el.style.setProperty(k, v)));
+        };
         // Series fans: the cover under the mouse pops up and the card shows that book
         let picked = null;
         const pick = img => {
             if (img === picked) return;
             picked?.classList.remove('is-picked');
+            if (picked) lightOf(picked.closest('.tile')).classList.remove('is-on', 'is-top');
             picked = img;
             img?.classList.add('is-picked');
+            if (img && tiltable && isTop(img)) {
+                const light = lightOf(img.closest('.tile'));
+                light.style.setProperty('--j', img.style.getPropertyValue('--j'));
+                light.classList.add('is-on', 'is-top');   // the top cover has its own lift in the CSS
+            }
+        };
+        // the fan's top cover: the last read one (drawn above the rest)
+        const isTop = img => {
+            const read = img.parentElement.querySelectorAll('img:not(.is-ahead)');
+            return read[read.length - 1] === img;
         };
         wall.addEventListener('pointermove', e => {
             const tile = e.target.closest('.tile');
             if (!tile) return;
-            if (!tile.classList.contains('tile--series')) { pick(null); show(tile); return; }
+            if (!tile.classList.contains('tile--series')) {
+                pick(null); show(tile);
+                tilt(tile.querySelector(':scope > img'), lightOf(tile), e);
+                return;
+            }
             // the cover that would be on top at this x if nothing were lifted: resting layout (offsetLeft ignores
             // transforms), read covers stack later-on-top, upcoming ones sit behind them nearest-first
             const fan = tile.querySelector('.tile__fan');
@@ -827,6 +868,7 @@
                 .reduce((a, b) => !a || rank(b) > rank(a) ? b : a, null);
             pick(img ?? null);
             show(tile, img && img.dataset.book ? img : tile);
+            if (img && isTop(img)) tilt(img, lightOf(tile), e); else untilt();
         });
         wall.addEventListener('pointerover', e => {
             const tile = e.target.closest('.tile');
@@ -855,7 +897,7 @@
             const tile = e.target.closest('.tile--series');
             if (tile && !tile.contains(e.relatedTarget)) pick(null);
         });
-        wall.addEventListener('pointerleave', () => { if (!wall.contains(document.activeElement)) hide(); });
+        wall.addEventListener('pointerleave', () => { untilt(); if (!wall.contains(document.activeElement)) hide(); });
         wall.addEventListener('focusin', e => {
             const tile = e.target.closest('.tile');
             if (tile) { shown = null; show(tile); }
@@ -872,6 +914,15 @@
 
     new ResizeObserver(place).observe(list);
     // Open the tab named in the link (falls back to the first project; drops unknown/hidden ids)
+    // a reload starts at the top: no restored page scroll, and the wall back at its first row
+    // (some browsers also restore the scroll of inner boxes like the wall)
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    const toTop = () => document.querySelectorAll('.wall').forEach(w => { w.scrollTop = 0; });
+    toTop();
+    // Firefox restores those after the load event, so reset once more then, unless you've already scrolled
+    let moved = false;
+    ['wheel', 'touchstart', 'keydown'].forEach(t => addEventListener(t, () => { moved = true; }, { once: true, passive: true }));
+    addEventListener('load', () => moved || requestAnimationFrame(toTop), { once: true });
     const start = tabFromUrl();
     // 404.html (same layout): the pane shows the "checked out" note and nothing is selected until you pick
     // something; the address keeps the missing path, which the note's slip names
