@@ -1,2 +1,4 @@
 # Image pre-processing (images.py): WebP encoding and resizing
 Pillow>=10.4
+# Reading page (books.py): reads Obsidian frontmatter
+PyYAML>=6.0

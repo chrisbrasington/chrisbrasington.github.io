@@ -49,6 +49,7 @@ PAGE_FILE = ROOT / 'index.html'
 SEP = ' · '
 EXT = 'target="_blank" rel="noopener noreferrer"'
 VIDEO_EXT = ('.webm', '.mp4', '.mov')
+READING_FILE = ROOT / '_data' / 'reading.json'   # written by books.py
 
 # How wide each kind of image is drawn, so the browser picks the right srcset width.
 # Breakpoints match projects.css (960px = two panes, 560px = narrow phones).
@@ -141,10 +142,16 @@ def rich(s: str) -> str:
     out, last = [], 0
     for m in LINK_RE.finditer(s):
         out.append(text(s[last:m.start()]))
-        out.append(f'<a href="{attr(m.group(2))}" {EXT}>{text(m.group(1))}</a>')
+        out.append(f'<a href="{attr(m.group(2))}"{ext(m.group(2))}>{text(m.group(1))}</a>')
         last = m.end()
     out.append(text(s[last:]))
     return ''.join(out)
+
+
+def ext(url: str) -> str:
+    """Off-site links open in a new tab; links within the site (/reading/, ./x) don't."""
+    internal = url.startswith(('/', './', '../', '#')) and not url.startswith('//')
+    return '' if internal else ' ' + EXT
 
 
 def attr(s: str) -> str:
@@ -211,7 +218,7 @@ class Renderer:
         if t.get('url'):
             style = t.get('url_style', 'visit')
             label = t.get('url_label') or t['url']
-            body.append(f'<p class="links"><a class="{style}" href="{attr(t["url"])}" {EXT}>{text(label)}</a></p>')
+            body.append(f'<p class="links"><a class="{style}" href="{attr(t["url"])}"{ext(t["url"])}>{text(label)}</a></p>')
         if cards:
             body += self.cards(cards, t.get('url'))
         elif t.get('shots'):
@@ -261,10 +268,69 @@ class Renderer:
                 lines.append(f'            <p class="card__desc">{rich(c["desc"])}</p>')
             if c.get('url'):
                 label = c.get('url_label') or c['url']
-                lines.append(f'            <a class="card__link" href="{attr(c["url"])}" {EXT}>{text(label)}</a>')
+                lines.append(f'            <a class="card__link" href="{attr(c["url"])}"{ext(c["url"])}>{text(label)}</a>')
             lines += ['        </div>', '    </li>']
         lines.append('</ul>')
         return lines
+
+
+BOOK_ICON = ('<svg class="reading__book" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 5.6C5 4.4 8.6 4.2 12 6.6c3.4-2.4 7-2.2 9.5-1v12.9c-2.5-1.2-6.1-1.4-9.5 1-3.4-2.4-7-2.2-9.5-1z"/>'
+             '<path d="M12 6.6v12.9"/></svg>')
+# a hand-drawn curl from the note down into the book icon
+ARROW = ('<svg class="reading__arrow" viewBox="0 0 64 44" aria-hidden="true">'
+         '<path d="M6 6c9-3 24-2 32 6 7 7 9 15 13 25"/><path d="M43.5 31.5 51.5 38l3-10"/></svg>')
+
+
+def render_reading(data: dict) -> str:
+    """The "what I'm reading" pin beside the name, and its preview: a wall of covers.
+    Data comes from books.py (_data/reading.json); nothing is drawn until it has run."""
+    if not READING_FILE.exists():
+        return ''
+    summary = json.loads(READING_FILE.read_text(encoding='utf-8'))
+    manifest = ROOT / 'assets' / 'books' / 'manifest.json'
+    covers = json.loads(manifest.read_text(encoding='utf-8')) if manifest.exists() else {}
+    url = summary.get('url', '/reading/')
+
+    def cover(key, i=None, cls=''):
+        c = covers.get(key)
+        if not c:
+            return ''
+        base = f'./assets/books/{attr(key)}'
+        srcset = ', '.join(f'{base}-{w}.webp {w}w' for w in c['widths'])
+        style = f' style="--j:{i}"' if i is not None else ''
+        style += f' class="{cls}"' if cls else ''
+        return (f'<img{style} src="{base}-{c["widths"][0]}.webp" srcset="{srcset}" sizes="(min-width: 1600px) 240px, 180px" '
+                f'width="{c["width"]}" height="{c["height"]}" alt="" loading="lazy" decoding="async">')
+
+    tiles = []
+    for i, t in enumerate(summary.get('wall', [])):
+        keys = [k for k in t['keys'] if k in covers]
+        cls = 'tile' + (' tile--series' if t.get('series') else '') + (' is-reading' if t.get('reading') else '')
+        if t.get('series'):
+            # read books left to right with the latest on top; upcoming ones peek out behind it on the right
+            ahead = [k for k in t.get('ahead', []) if k in covers]
+            fan = [(k, '') for k in keys] + [(k, 'is-ahead') for k in ahead]
+            inner = ''.join(cover(k, j, c) for j, (k, c) in enumerate(fan))
+            inner = (f'<span class="tile__fan" style="--n:{len(fan)}">{inner}</span>'
+                     f'<span class="tile__label">{text(t["series"])} <b>{text(t["count"])}</b></span>')
+        else:
+            inner = cover(keys[0]) if keys else f'<span class="tile__none">{text(t["title"])}</span>'
+        # what the hover card shows (site.js reads these)
+        info = ''.join(f' data-{k}="{attr(t[k])}"' for k in ('series', 'count', 'book', 'author', 'when', 'desc') if t.get(k))
+        tiles.append(f'    <a class="{cls}" style="--i:{i}" href="{attr(url)}#{attr(t["id"])}" tabindex="-1" '
+                     f'aria-label="{attr(t["title"])}"{info}>{inner}</a>')
+    return '\n'.join([
+        '<div class="reading" data-tab="reading" style="--pc:#2b2f36">',
+        f'    <a class="reading__pin" href="{attr(url)}" aria-label="What I\'m reading">{BOOK_ICON}'
+        f'<span class="reading__note" aria-hidden="true">{ARROW}<span>what I\'m reading</span></span></a>',
+        '    <div class="plate plate--reading">',
+        '        <div class="wall">',
+        *['    ' + l for l in tiles],
+        '        </div>',
+        '        <div class="wall-card" hidden aria-hidden="true"></div>',
+        '    </div>',
+        '</div>',
+    ])
 
 
 def render_intro(data: dict) -> str:
@@ -275,6 +341,7 @@ def render_intro(data: dict) -> str:
 # Each generated region of index.html sits between <!-- NAME:start --> and <!-- NAME:end -->.
 REGIONS = {
     'intro': render_intro,
+    'reading': render_reading,
     'portfolio': lambda data: Renderer(images.Manifest()).render(data),
 }
 

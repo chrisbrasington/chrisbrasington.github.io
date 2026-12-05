@@ -3,12 +3,17 @@
    Loaded at the end of <body> in index.html, so the page markup already exists when it runs. */
 (() => {
     document.documentElement.classList.add('js');
-    const projects = [...document.querySelectorAll('.project')];
+    // The "what I'm reading" pin beside the name is browsed like a project: it sits just above the
+    // first one (up from the first project reaches it), but the page still opens on the first project.
+    const reading = document.querySelector('.reading');
+    const projects = [...(reading ? [reading] : []), ...document.querySelectorAll('.project')];
+    const HOME = reading ? 1 : 0;   // the default selection
 
     // Rows show the first few tags; the full stack moves into the preview
     const MAX_TAGS = 2, SEP = ' · ';
     projects.forEach(p => {
         const tech = p.querySelector('.row .tech');
+        if (!tech) return;
         const tags = tech.textContent.split(SEP).map(t => t.trim());
         if (tags.length <= MAX_TAGS) return;
         tech.title = tags.join(', ');
@@ -31,7 +36,7 @@
         img.addEventListener('error', done, { once: true });
     });
 
-    const rows = projects.map(p => p.querySelector('.row'));
+    const rows = projects.map(p => p.querySelector('.row, .reading__pin'));
     const list = document.querySelector('.projects');
     const cursor = document.querySelector('.cursor');
     const twoPane = matchMedia('(min-width: 960px) and (hover: hover)');
@@ -172,6 +177,7 @@
     });
 
     const place = () => {
+        if (projects[active] === reading) return;   // the pin isn't in the list; the cursor hides (see .reading-on)
         const y = rows[active].getBoundingClientRect().top - list.getBoundingClientRect().top;
         cursor.style.setProperty('--y', y + 'px');
     };
@@ -182,8 +188,9 @@
         active = i;
         projects[i].classList.add('is-active');
         document.documentElement.style.setProperty('--c', projects[i].style.getPropertyValue('--pc'));
+        document.documentElement.classList.toggle('reading-on', projects[i] === reading);
         place();
-        if (writeUrl) setTabInUrl(i === 0 ? null : projects[i].dataset.tab);
+        if (writeUrl) setTabInUrl(i === HOME ? null : projects[i].dataset.tab);
     };
 
     // Shareable links: the selected tab lives in ?tab=ID. replaceState (not push) so
@@ -198,7 +205,7 @@
     const tabFromUrl = () => {
         const id = new URLSearchParams(location.search).get('tab');
         const i = projects.findIndex(p => p.dataset.tab === id);
-        return i < 0 ? 0 : i;
+        return i < 0 ? HOME : i;
     };
 
     rows.forEach((row, i) => {
@@ -208,7 +215,12 @@
             timer = setTimeout(() => i !== active && select(i), 70);
         });
         row.addEventListener('pointerleave', () => clearTimeout(timer));
-        row.addEventListener('click', () => i !== active && select(i));
+        // The pin is a link to /reading/: on the two-pane layout the first click shows the wall, the next opens the page
+        row.addEventListener('click', e => {
+            if (i === active) return;
+            if (row.href && twoPane.matches) e.preventDefault();
+            select(i);
+        });
         projects[i].addEventListener('focusin', () => i !== active && select(i));
     });
 
@@ -437,12 +449,78 @@
         e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()));
     document.querySelectorAll('video[data-autoplay]').forEach(v => onScreen.observe(v));
 
+    // Reading wall: pick the column count that draws the covers largest while every tile fits the pane,
+    // but never let a cover get smaller than MIN_COVER; past that the wall scrolls.
+    // A series tile takes two cells and is a little taller (4:3 across two cells).
+    const MIN_COVER = 150;
+    const fitWall = wall => {
+        const W = wall.clientWidth, H = wall.clientHeight;
+        if (!W || !H) return;
+        const tiles = [...wall.children];
+        const cells = tiles.reduce((t, el) => t + (el.classList.contains('tile--series') ? 2 : 1), 0);
+        const gap = Math.round(Math.min(14, Math.max(6, W / 110)));
+        let cols = 2;
+        for (let c = 2; c <= cells; c++) {
+            cols = c;
+            const w = (W - gap * (c - 1)) / c;
+            const rowsNeeded = Math.ceil(cells / c);
+            if (rowsNeeded * (w * 1.5 + gap) - gap <= H) break;
+        }
+        cols = Math.max(2, Math.min(cols, Math.floor((W + gap) / (MIN_COVER + gap))));
+        wall.style.setProperty('--cols', cols);
+        wall.style.setProperty('--gap', gap + 'px');
+    };
+    const wallWatch = new ResizeObserver(entries => entries.forEach(e => fitWall(e.target)));
+    document.querySelectorAll('.wall').forEach(w => wallWatch.observe(w));
+
+    // Reading wall hover card: title, author, when, and the description, placed beside the cover
+    // (right if there's room, else left), kept inside the pane
+    document.querySelectorAll('.plate--reading').forEach(plate => {
+        const card = plate.querySelector('.wall-card');
+        const wall = plate.querySelector('.wall');
+        if (!card || !wall) return;
+        const line = (cls, text) => {
+            if (!text) return null;
+            const el = document.createElement(cls === 'title' ? 'h4' : 'p');
+            el.className = 'wall-card__' + cls;
+            el.textContent = text;
+            return el;
+        };
+        let shown = null;
+        const hide = () => { card.hidden = true; card.classList.remove('is-on'); shown = null; };
+        const show = tile => {
+            if (tile === shown) return;
+            shown = tile;
+            const d = tile.dataset;
+            const kicker = d.series ? `${d.series} · ${d.count}` : '';
+            card.replaceChildren(...[line('kicker', kicker), line('title', d.book), line('author', d.author),
+                line('when', d.when), line('desc', d.desc)].filter(Boolean));
+            card.hidden = false;
+            const p = plate.getBoundingClientRect(), t = tile.getBoundingClientRect();
+            const cw = card.offsetWidth, ch = card.offsetHeight, gap = 14;
+            let x = t.right + gap - p.left;
+            if (x + cw > p.width - 8) x = t.left - gap - cw - p.left;
+            x = Math.max(8, Math.min(x, p.width - cw - 8));
+            const y = Math.max(8, Math.min(t.top - p.top, p.height - ch - 8));
+            card.style.transform = `translate(${x}px, ${y}px)`;
+            card.classList.remove('is-on');
+            void card.offsetWidth;   // restart the fade
+            card.classList.add('is-on');
+        };
+        wall.addEventListener('pointerover', e => {
+            const tile = e.target.closest('.tile');
+            if (tile) show(tile);
+        });
+        wall.addEventListener('pointerleave', hide);
+        wall.addEventListener('scroll', hide, { passive: true });
+    });
+
     new ResizeObserver(place).observe(list);
-    // Open the tab named in the link (falls back to the first; drops unknown/hidden ids)
+    // Open the tab named in the link (falls back to the first project; drops unknown/hidden ids)
     const start = tabFromUrl();
     select(start);
     writeUrl = true;
-    setTabInUrl(start === 0 ? null : projects[start].dataset.tab);
-    if (start && !twoPane.matches) projects[start].scrollIntoView({ block: 'start' });  // phones: jump to its band
+    setTabInUrl(start === HOME ? null : projects[start].dataset.tab);
+    if (start !== HOME && !twoPane.matches) projects[start].scrollIntoView({ block: 'start' });  // phones: jump to its band
     requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('ready')));
 })();

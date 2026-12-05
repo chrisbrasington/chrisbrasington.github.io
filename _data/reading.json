@@ -1,0 +1,605 @@
+{
+  "url": "/reading/",
+  "years": {
+    "2026": 26,
+    "2025": 38
+  },
+  "wall": [
+    {
+      "id": "b-the-shining-stephen-king",
+      "title": "The Shining",
+      "keys": [
+        "the-shining-stephen-king"
+      ],
+      "reading": true,
+      "book": "The Shining",
+      "author": "Stephen King",
+      "when": "Reading now",
+      "desc": ""
+    },
+    {
+      "id": "s-expanse",
+      "title": "Expanse: Nemesis Games",
+      "series": "Expanse",
+      "count": "4/9",
+      "keys": [
+        "leviathan-wakes-james-s-a-corey",
+        "caliban-s-war-james-s-a-corey",
+        "abaddon-s-gate-james-s-a-corey",
+        "cibola-burn-james-s-a-corey",
+        "nemesis-games-james-s-a-corey"
+      ],
+      "ahead": [],
+      "reading": true,
+      "book": "Nemesis Games",
+      "author": "James S. A. Corey",
+      "when": "Reading now",
+      "desc": "The fifth book in the NYT bestselling Expanse series, Nemesis Games drives the crew of the Rocinante apart, and as they struggle to survive, the inner planets fall victim to an enemy's catastrophic plan. Now a Prime Original series. HUGO AWARD WINNER FOR BEST SERIES A thousand worlds have opened, and the greatest land rush in human history has begun. As wave after wave of colonists leave, the power structures of the…"
+    },
+    {
+      "id": "b-the-score-c-thi-nguyen",
+      "title": "The Score",
+      "keys": [
+        "the-score-c-thi-nguyen"
+      ],
+      "reading": true,
+      "book": "The Score",
+      "author": "C. Thi Nguyen",
+      "when": "Reading now",
+      "desc": "“Mind-expanding . . . The Score is so exuberant and readable that the depth and seriousness of its insights almost sneak up on you.” —Jennifer Szalai, The New York Times “Brilliant and wildly original . . . The Score is socially attentive, historically literate and imbued with sensual glee.” —Becca Rothfeld, The Washington Post “I give this excellent book five stars.” —Stuart Jeffries, Financial Times A philosophy…"
+    },
+    {
+      "id": "s-pendragon",
+      "title": "Pendragon: The Soldiers of Halla",
+      "series": "Pendragon",
+      "count": "10/10",
+      "keys": [
+        "the-rivers-of-zadaa-dj-machale",
+        "the-quillan-games-dj-machale",
+        "the-pilgrims-of-rayne-dj-machale",
+        "raven-rise-dj-machale",
+        "the-soldiers-of-halla-dj-machale"
+      ],
+      "ahead": [],
+      "reading": false,
+      "book": "The Soldiers of Halla",
+      "author": "D.J. MacHale",
+      "when": "Finished November 5, 2026",
+      "desc": "The final novel in the"
+    },
+    {
+      "id": "s-tolkien",
+      "title": "Tolkien: The Silmarillion",
+      "series": "Tolkien",
+      "count": "5/10",
+      "keys": [
+        "the-hobbit-jrr-tolkien",
+        "the-fellowship-of-the-ring-the-lord-of-the-rings-book-1-j-r-r-tolkien",
+        "the-two-towers-jrr-tolkien",
+        "the-return-of-the-king-the-lord-of-the-rings-book-3-j-r-r-tolkien",
+        "the-silmarillion-1977"
+      ],
+      "ahead": [],
+      "reading": false,
+      "book": "The Silmarillion",
+      "author": "J. R. R. Tolkien",
+      "when": "Finished August 30, 2026",
+      "desc": ""
+    },
+    {
+      "id": "b-the-luminous-dead-caitlin-starling",
+      "title": "The Luminous Dead",
+      "keys": [
+        "the-luminous-dead-caitlin-starling"
+      ],
+      "reading": false,
+      "book": "The Luminous Dead",
+      "author": "Caitlin Starling",
+      "when": "Finished July 19, 2026",
+      "desc": "Bram Stoker Award nominee for Best First Novel! \"This claustrophobic, horror-leaning tour de force is highly recommended for fans of Jeff VanderMeer’s Annihilation and Andy Weir’s The Martian.\" — Publishers Weekly (starred review) The thrilling, atmospheric debut from the author of The Death of Jane Lawrence, a sci-fi horror novel with the intensive drive of The Martian and Gravity and the creeping dread of…"
+    },
+    {
+      "id": "s-discworld",
+      "title": "Discworld: Equal Rites",
+      "series": "Discworld",
+      "count": "7/47",
+      "keys": [
+        "the-light-fantastic-terry-pratchett",
+        "reaper-man-terry-pratchett",
+        "mort-terry-pratchett",
+        "sourcery-terry-pratchett",
+        "equal-rites-terry-pratchett"
+      ],
+      "ahead": [],
+      "reading": false,
+      "book": "Equal Rites",
+      "author": "Terry Pratchett",
+      "when": "Finished May 4, 2026",
+      "desc": "Terry Pratchett's profoundly irreverent, bestselling novels have garnered him a revered position in the halls of parody next to the likes of Mark Twain, Kurt Vonnegut, Douglas Adams, and Carl Hiaasen. In Equal Rites, a dying wizard tries to pass on his powers to an eighth son of an eighth son, who is just at that moment being born. The fact that the son is actually a daughter is discovered just a little too late."
+    },
+    {
+      "id": "b-non-things-byung-chul-han",
+      "title": "Non-things",
+      "keys": [
+        "non-things-byung-chul-han"
+      ],
+      "reading": false,
+      "book": "Non-things",
+      "author": "Byung-Chul Han",
+      "when": "Finished May 3, 2026",
+      "desc": "We no longer inhabit earth and dwell under the sky: these are being replaced by Google Earth and the Cloud. The terrestrial order is giving way to a digital order, the world of things is being replaced by a world of non-things – a constantly expanding ‘infosphere’ of information and communication which displaces objects and obliterates any stillness and calmness in our lives. Byung-Chul Han’s critique of the…"
+    },
+    {
+      "id": "s-dune",
+      "title": "Dune: Dune",
+      "series": "Dune",
+      "count": "1/6",
+      "keys": [
+        "dune-frank-herbert"
+      ],
+      "ahead": [
+        "dune-messiah-frank-herbert",
+        "children-of-dune-frank-herbert",
+        "god-emperor-of-dune-frank-herbert"
+      ],
+      "reading": false,
+      "book": "Dune",
+      "author": "Frank Herbert",
+      "when": "Finished April 22, 2026",
+      "desc": "• DUNE: PART TWO • THE MAJOR MOTION PICTURE Directed by Denis Villeneuve, screenplay by Denis Villeneuve and Jon Spaihts, based on the novel Dune by Frank Herbert • Starring Timothée Chalamet, Zendaya, Rebecca Ferguson, Josh Brolin, Austin Butler, Florence Pugh, Dave Bautista, Christopher Walken, Stephen McKinley Henderson, Léa Seydoux, with Stellan Skarsgård, with Charlotte Rampling, and Javier Bardem A deluxe…"
+    },
+    {
+      "id": "b-life-in-five-senses-gretchen-rubin",
+      "title": "Life in Five Senses",
+      "keys": [
+        "life-in-five-senses-gretchen-rubin"
+      ],
+      "reading": false,
+      "book": "Life in Five Senses",
+      "author": "Gretchen Rubin",
+      "when": "Finished February 26, 2026",
+      "desc": "NEW YORK TIMES BESTSELLER • The author of The Happiness Project discovers a surprising path to a life of more energy, creativity, luck, and love: by tuning in to the five senses. “Life in Five Senses invites us into the seismic shift toward a life grounded in sensation, vitality, and innate intelligence.”—GLENNON DOYLE, author of Untamed “An inspiring and practical guide to living in the moment.”—SUSAN CAIN, author…"
+    },
+    {
+      "id": "b-leaf-by-niggle-j-r-r-tolkien",
+      "title": "Leaf by Niggle",
+      "keys": [
+        "leaf-by-niggle-j-r-r-tolkien"
+      ],
+      "reading": false,
+      "book": "Leaf by Niggle",
+      "author": "J. R. R. Tolkien",
+      "when": "Finished February 5, 2026",
+      "desc": "Published for the very first time in its own volume, Tolkien's remarkable tale about a painter whose obsession with detail prevents him from finishing his great work. Niggle is a painter. Not a very successful one, partly because he has so many other things to do. For some time he has been obsessed with one particular canvas - a curious picture of a tree with a vast landscape stretching out behind it. The painting…"
+    },
+    {
+      "id": "s-mistborn",
+      "title": "Mistborn: The Final Empire",
+      "series": "Mistborn",
+      "count": "1/3",
+      "keys": [
+        "mistborn-brandon-sanderson"
+      ],
+      "ahead": [
+        "the-well-of-ascension-brandon-sanderson",
+        "the-hero-of-ages-brandon-sanderson"
+      ],
+      "reading": false,
+      "book": "The Final Empire",
+      "author": "Brandon Sanderson",
+      "when": "Finished January 26, 2026",
+      "desc": "Now with over 10 million copies sold, The Mistborn Series has the thrills of a heist story, the twistiness of political intrigue, and the epic scale of a landmark fantasy saga. Once, a hero arose to save the world. He failed. Ever since, the world has been a wasteland of ash and mist controlled by the immortal emperor known as the Lord Ruler. But hope survives. A new uprising is forming, one built around the…"
+    },
+    {
+      "id": "b-the-nine-billion-names-of-god-arthur-charles-clarke",
+      "title": "The Nine Billion Names of God",
+      "keys": [
+        "the-nine-billion-names-of-god-arthur-charles-clarke"
+      ],
+      "reading": false,
+      "book": "The Nine Billion Names of God",
+      "author": "Arthur Charles Clarke",
+      "when": "Finished January 17, 2026",
+      "desc": "This volume is of special interest -- included are a wide range of classic stories, including the title story, \"Jupiter Five,\" \"The Deep Range,\" \"Second Dawn,\" and the earliest of the splendidly comic narratives told by Harry Purvis for the benefit of the denizens of the White Hart."
+    },
+    {
+      "id": "b-irresistible-adam-alter",
+      "title": "Irresistible",
+      "keys": [
+        "irresistible-adam-alter"
+      ],
+      "reading": false,
+      "book": "Irresistible",
+      "author": "Adam Alter",
+      "when": "Finished January 10, 2026",
+      "desc": "“Irresistible is a fascinating and much needed exploration of one of the most troubling phenomena of modern times.” —Malcolm Gladwell, author of New York Times bestsellers David and Goliath and Outliers “One of the most mesmerizing and important books I’ve read in quite some time. Alter brilliantly illuminates the new obsessions that are controlling our lives and offers the tools we need to rescue our businesses…"
+    },
+    {
+      "id": "b-slow-productivity-cal-newport",
+      "title": "Slow Productivity",
+      "keys": [
+        "slow-productivity-cal-newport"
+      ],
+      "reading": false,
+      "book": "Slow Productivity",
+      "author": "Cal Newport",
+      "when": "Finished January 4, 2026",
+      "desc": "A New York Times, Washington Post, USA Today, and IndieBound bestseller \"Brilliant and timely\" — Oliver Burkeman ~ Do Fewer Things. Work at a Natural Pace. Obsess over Quality. ~ From the New York Times bestselling author of Digital Minimalism and Deep Work, a groundbreaking philosophy for pursuing meaningful accomplishment while avoiding overload Our current definition of “productivity” is broken. It pushes us to…"
+    },
+    {
+      "id": "b-river-of-teeth-sarah-gailey",
+      "title": "River of Teeth",
+      "keys": [
+        "river-of-teeth-sarah-gailey"
+      ],
+      "reading": false,
+      "book": "River of Teeth",
+      "author": "Sarah Gailey",
+      "when": "Finished January 2, 2026",
+      "desc": "A Finalist for the 2017 Nebula Award for Best Novella Sarah Gailey's wildfire debut River of Teeth is a rollicking alternate history adventure that Charlie Jane Anders calls &quot;preposterously fun.&quot; In the early 20th Century, the United States government concocted a plan to import hippopotamuses into the marshlands of Louisiana to be bred and slaughtered as an alternative meat source. This is true. Other true…"
+    },
+    {
+      "id": "b-digital-minimalism-cal-newport",
+      "title": "Digital Minimalism",
+      "keys": [
+        "digital-minimalism-cal-newport"
+      ],
+      "reading": false,
+      "book": "Digital Minimalism",
+      "author": "Cal Newport",
+      "when": "Finished December 28, 2025",
+      "desc": "A New York Times, Wall Street Journal, Publishers Weekly, and USA Today bestseller &quot;Newport is making a bid to be the Marie Kondo of technology: someone with an actual plan for helping you realize the digital pursuits that do, and don't, bring value to your life.&quot;--Ezra Klein, Vox Minimalism is the art of knowing how much is just enough. Digital minimalism applies this idea to our personal technology. It's…"
+    },
+    {
+      "id": "b-blood-sweat-and-pixels-2017",
+      "title": "Blood, Sweat, and Pixels",
+      "keys": [
+        "blood-sweat-and-pixels-2017"
+      ],
+      "reading": false,
+      "book": "Blood, Sweat, and Pixels",
+      "author": "Jason Schreier",
+      "when": "Finished December 22, 2025",
+      "desc": ""
+    },
+    {
+      "id": "b-jurassic-park-narrated-by-william-roberts",
+      "title": "Jurassic Park (Narrated by William Roberts)",
+      "keys": [
+        "jurassic-park-narrated-by-william-roberts"
+      ],
+      "reading": false,
+      "book": "Jurassic Park (Narrated by William Roberts)",
+      "author": "Michael Crichton",
+      "when": "Finished November 21, 2025",
+      "desc": "A breakthrough in genetic engineering leads to the development of a technique for recovering and cloning dinosaur DNA, a method that brings about the creation of Jurassic Park, a tourist attraction populated by creatures extinct for eons. Reissue."
+    },
+    {
+      "id": "b-discontent-beatriz-serrano",
+      "title": "Discontent",
+      "keys": [
+        "discontent-beatriz-serrano"
+      ],
+      "reading": false,
+      "book": "Discontent",
+      "author": "Beatriz Serrano",
+      "when": "Finished November 16, 2025",
+      "desc": "Life can’t go on like this – can it? This book is for everyone who has ever wanted more: more time, more meaning, more connection. A sexy and hilarious Spanish bestseller, where a young woman's office persona threatens to crack when she’s forced to attend her company’s annual retreat. 'Hilarious' Daily Mail 'A wild ride' Express 'An impressive new comic talent' Daily Telegraph On the surface, Marisa’s life looks…"
+    },
+    {
+      "id": "b-enshittification-cory-doctorow",
+      "title": "Enshittification",
+      "keys": [
+        "enshittification-cory-doctorow"
+      ],
+      "reading": false,
+      "book": "Enshittification",
+      "author": "Cory Doctorow",
+      "when": "Finished November 8, 2025",
+      "desc": "Enshittification: it’s not just you—the internet sucks now. Here’s why, and here’s how we can disenshittify it. We’re living through the Enshittocene, the Great Enshittening, a time in which the services that matter to us, that we rely on, are turning into giant piles of shit. It’s frustrating. Demoralizing. Even terrifying. Enshittification identifies the problem and proposes a solution. When Cory Doctorow coined…"
+    },
+    {
+      "id": "b-jurassic-park",
+      "title": "Jurassic Park (Narrated by John Heard)",
+      "keys": [
+        "jurassic-park"
+      ],
+      "reading": false,
+      "book": "Jurassic Park (Narrated by John Heard)",
+      "author": "Michael Crichton",
+      "when": "Finished September 26, 2025",
+      "desc": "A breakthrough in genetic engineering leads to the development of a technique for recovering and cloning dinosaur DNA, a method that brings about the creation of Jurassic Park, a tourist attraction populated by creatures extinct for eons. Reissue."
+    },
+    {
+      "id": "b-amusing-ourselves-to-death-1985",
+      "title": "Amusing Ourselves to Death",
+      "keys": [
+        "amusing-ourselves-to-death-1985"
+      ],
+      "reading": false,
+      "book": "Amusing Ourselves to Death",
+      "author": "Neil Postman, Neil Postman",
+      "when": "Finished September 23, 2025",
+      "desc": ""
+    },
+    {
+      "id": "b-cheshire-crossing-andy-weir",
+      "title": "Cheshire Crossing",
+      "keys": [
+        "cheshire-crossing-andy-weir"
+      ],
+      "reading": false,
+      "book": "Cheshire Crossing",
+      "author": "Andy Weir",
+      "when": "Finished September 8, 2025",
+      "desc": "In a one-of-a-kind graphic novel collaboration between the"
+    },
+    {
+      "id": "b-walden-1854",
+      "title": "Walden",
+      "keys": [
+        "walden-1854"
+      ],
+      "reading": false,
+      "book": "Walden",
+      "author": "Henry David Thoreau",
+      "when": "Finished September 3, 2025",
+      "desc": ""
+    },
+    {
+      "id": "b-paradise-rot-2018",
+      "title": "Paradise Rot",
+      "keys": [
+        "paradise-rot-2018"
+      ],
+      "reading": false,
+      "book": "Paradise Rot",
+      "author": "Jenny Hval",
+      "when": "Finished August 30, 2025",
+      "desc": ""
+    },
+    {
+      "id": "b-from-strength-to-strength-2022",
+      "title": "From Strength to Strength",
+      "keys": [
+        "from-strength-to-strength-2022"
+      ],
+      "reading": false,
+      "book": "From Strength to Strength",
+      "author": "Brooks, Arthur C.",
+      "when": "Finished August 29, 2025",
+      "desc": ""
+    },
+    {
+      "id": "b-the-sirens-call-chris-hayes",
+      "title": "The Sirens' Call",
+      "keys": [
+        "the-sirens-call-chris-hayes"
+      ],
+      "reading": false,
+      "book": "The Sirens' Call",
+      "author": "Chris Hayes",
+      "when": "Finished July 25, 2025",
+      "desc": "An Instant #1 New York Times Bestseller From the New York Times bestselling author and MSNBC and podcast host, a powerful wide-angle reckoning with how the assault from attention capitalism on our minds and our hearts has reordered our politics and the very fabric of our society “An ambitious analysis of how the trivial amusements offered by online life have degraded not only our selves but also our politics.” —New…"
+    },
+    {
+      "id": "b-the-anxious-generation-jonathan-haidt",
+      "title": "The Anxious Generation",
+      "keys": [
+        "the-anxious-generation-jonathan-haidt"
+      ],
+      "reading": false,
+      "book": "The Anxious Generation",
+      "author": "Jonathan Haidt",
+      "when": "Finished July 15, 2025",
+      "desc": "THE INSTANT #1 NEW YORK TIMES BESTSELLER • A Wall Street Journal Top 10 Book of 2024 • A New York Times and Washington Post Notable Book • One of Barack Obama's Favorite Books of 2024 • A TIME 100 Must-Read Book of 2024 • Named a Best Book of 2024 by the Economist, the New York Post, and Town & Country • The Goodreads Choice Award Nonfiction Book of the Year A must-read for all parents: the generation-defining…"
+    },
+    {
+      "id": "b-definitely-better-now-ava-robinson",
+      "title": "Definitely Better Now",
+      "keys": [
+        "definitely-better-now-ava-robinson"
+      ],
+      "reading": false,
+      "book": "Definitely Better Now",
+      "author": "Ava Robinson",
+      "when": "Finished July 12, 2025",
+      "desc": "A touching and deeply funny debut about starting over sober only to discover life’s biggest messes are still waiting right where you left them. The very last person anyone should worry about is Emma. Yes, hi, she’s an alcoholic. But she’s officially been sober for one entire year. That’s twelve months of better health. Fifty-two whole weeks of focusing on nothing but her nine-to-five office job, group meetings, and…"
+    },
+    {
+      "id": "b-murderbot-0-5",
+      "title": "Murderbot 0.5 Compulsory",
+      "keys": [
+        "murderbot-0-5"
+      ],
+      "reading": false,
+      "book": "Murderbot 0.5 Compulsory",
+      "author": "Martha Wells",
+      "when": "Finished July 9, 2025",
+      "desc": ""
+    },
+    {
+      "id": "s-murder-bot",
+      "title": "Murder Bot: Rogue Protocol",
+      "series": "Murder Bot",
+      "count": "3/7",
+      "keys": [
+        "all-systems-red-martha-wells",
+        "artificial-condition-martha-wells",
+        "rogue-protocol-martha-wells"
+      ],
+      "ahead": [
+        "exit-strategy-martha-wells",
+        "network-effect-martha-wells"
+      ],
+      "reading": false,
+      "book": "Rogue Protocol",
+      "author": "Martha Wells",
+      "when": "Finished July 8, 2025",
+      "desc": "Rogue Protocol is the third entry in Martha Wells's Hugo, Nebula, Alex, and Locus Award-winning, New York Times and USA Today bestselling series, The Murderbot Diaries. Starring a human-like android who keeps getting sucked back into adventure after adventure, though it just wants to be left alone, away from humanity and small talk. Who knew being a heartless killing machine would present so many moral dilemmas?…"
+    },
+    {
+      "id": "b-the-pedestrian-ray-bradbury",
+      "title": "The Pedestrian",
+      "keys": [
+        "the-pedestrian-ray-bradbury"
+      ],
+      "reading": false,
+      "book": "The Pedestrian",
+      "author": "Ray Bradbury",
+      "when": "Finished July 7, 2025",
+      "desc": ""
+    },
+    {
+      "id": "s-spice-and-wolf",
+      "title": "Spice And Wolf: Spice and Wolf, Vol. 8 (light novel)",
+      "series": "Spice And Wolf",
+      "count": "8/22",
+      "keys": [
+        "spice-and-wolf-vol-4-light-novel-isuna-hasekura",
+        "spice-and-wolf-vol-5-light-novel-isuna-hasekura",
+        "spice-and-wolf-vol-6-light-novel-isuna-hasekura",
+        "spice-and-wolf-vol-7-light-novel-isuna-hasekura",
+        "spice-and-wolf-vol-8-light-novel-isuna-hasekura"
+      ],
+      "ahead": [],
+      "reading": false,
+      "book": "Spice and Wolf, Vol. 8 (light novel)",
+      "author": "Isuna Hasekura",
+      "when": "Finished May 11, 2025",
+      "desc": "Hearing rumors of a 'leg bone of the wolf' being used as an artifact of the Church to showcase its power, Lawrence and Holo head to the site to gather more information. Holo can't just turn away from what might be a relic of her own kind, after all. Of course, upon arrival, the travelers find that the town is the center of a giant trade dispute! Seems that Col will be getting a lesson in microeconomics!"
+    },
+    {
+      "id": "b-the-body",
+      "title": "The Body - A Guide for Occupants",
+      "keys": [
+        "the-body"
+      ],
+      "reading": false,
+      "book": "The Body - A Guide for Occupants",
+      "author": "Bill Bryson",
+      "when": "Finished April 30, 2025",
+      "desc": "NEW YORK TIMES BESTSELLER • A must-read owner’s manual for every body. Take a head-to-toe tour of the marvel that is the human body in this “delightful, anecdote-propelled read” (The Boston Globe) from the author of A Short History of Nearly Everything. With a new Afterword. “You will marvel at the brilliance and vast weirdness of your design.\" —The Washington Post Bill Bryson once again proves himself to be an…"
+    },
+    {
+      "id": "b-i-ve-been-killing-slimes-for-300-years-and-maxed-out-my-level-vol-1-kisetsu-morita",
+      "title": "I've Been Killing Slimes for 300 Years and Maxed Out My Level, Vol. 1",
+      "keys": [
+        "i-ve-been-killing-slimes-for-300-years-and-maxed-out-my-level-vol-1-kisetsu-morita"
+      ],
+      "reading": false,
+      "book": "I've Been Killing Slimes for 300 Years and Maxed Out My Level, Vol. 1",
+      "author": "Kisetsu Morita",
+      "when": "Finished April 19, 2025",
+      "desc": "After living a painful life as an office worker, Azusa ended her short life by dying from overworking. So when she found herself reincarnated as an undying, unaging witch in a new world, she vows to spend her days stress free and as pleasantly as possible. She ekes out a living by hunting down the easiest targets - the slimes! But after centuries of doing this simple job, she's ended up with insane powers...how will…"
+    },
+    {
+      "id": "b-so-i-m-a-spider-so-what-vol-1-light-novel-okina-baba",
+      "title": "So I'm a Spider, So What?, Vol. 1 (light novel)",
+      "keys": [
+        "so-i-m-a-spider-so-what-vol-1-light-novel-okina-baba"
+      ],
+      "reading": false,
+      "book": "So I'm a Spider, So What?, Vol. 1 (light novel)",
+      "author": "Okina Baba",
+      "when": "Finished April 5, 2025",
+      "desc": "I used to be a normal high school girl but in the blink of an eye, I woke up in a place I've never seen before and-and I was reborn as a spider?! How could something that's nothing more than a tiny spider (that's me) possibly survive in literally the worst dungeon ever? Are there no rules? There should be some rules! Who the hell is responsible for this? SHOW YOUR FACE!"
+    },
+    {
+      "id": "b-how-to-do-nothing-jenny-odell",
+      "title": "How to Do Nothing",
+      "keys": [
+        "how-to-do-nothing-jenny-odell"
+      ],
+      "reading": false,
+      "book": "How to Do Nothing",
+      "author": "Jenny Odell",
+      "when": "Finished March 28, 2025",
+      "desc": "** A New York Times Bestseller ** NAMED ONE OF THE BEST BOOKS OF THE YEAR BY: Time • The New Yorker • NPR • GQ • Elle • Vulture • Fortune • Boing Boing • The Irish Times • The New York Public Library • The Brooklyn Public Library &quot;A complex, smart and ambitious book that at first reads like a self-help manual, then blossoms into a wide-ranging political manifesto.&quot;—Jonah Engel Bromwich, The New York Times…"
+    },
+    {
+      "id": "b-reborn-as-a-space-mercenary-i-woke-up-piloting-the-strongest-starship-light-novel-vol-1-ryuto",
+      "title": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship! (Light Novel) Vol. 1",
+      "keys": [
+        "reborn-as-a-space-mercenary-i-woke-up-piloting-the-strongest-starship-light-novel-vol-1-ryuto"
+      ],
+      "reading": false,
+      "book": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship! (Light Novel) Vol. 1",
+      "author": "Ryuto",
+      "when": "Finished March 14, 2025",
+      "desc": "A sci-fi isekai adventure full of ray guns and girls! (And don’t miss the manga adaptation, also from Seven Seas.) When Satou Takahiro is swept away from his ordinary life into the world of his favorite video game, a universe of space battles, interstellar colonies, and danger in the vastness of outer space awaits. Soon, he’s living as “Hiro” the mercenary, with a tricked-out spaceship and a babe on each arm! There…"
+    },
+    {
+      "id": "b-wintering-katherine-may",
+      "title": "Wintering",
+      "keys": [
+        "wintering-katherine-may"
+      ],
+      "reading": false,
+      "book": "Wintering",
+      "author": "Katherine May",
+      "when": "Finished February 8, 2025",
+      "desc": "THE RUNAWAY NEW YORK TIMES BESTSELLER “Katherine May opens up exactly what I and so many need to hear but haven't known how to name.” —Krista Tippett, On Being “Every bit as beautiful and healing as the season itself. . . . This is truly a beautiful book.” —Elizabeth Gilbert &quot;Proves that there is grace in letting go, stepping back and giving yourself time to repair in the dark...May is a clear-eyed observer and…"
+    },
+    {
+      "id": "b-xenoblade-x-forging-blade",
+      "title": "Xenoblade X: Forging Blade (short stories)",
+      "keys": [
+        "xenoblade-x-forging-blade"
+      ],
+      "reading": false,
+      "book": "Xenoblade X: Forging Blade (short stories)",
+      "author": "Geson Hatchett, Prima Games",
+      "when": "Finished January 31, 2025",
+      "desc": "The Xenoblade Chronicles X Collector's Edition Guide includes... Deluxe hardcover: The beautiful hardcover edition of the guide will have premium treatments. Screen cleaner: Includes a high-quality, microfiber screen cleaner featuring art from the game. Explore everything: Our detailed walkthrough will guide players through all regions of this massive open world. Customize your gameplay: Learn the best ways to…"
+    },
+    {
+      "id": "b-animal-farm-george-orwell",
+      "title": "Animal Farm",
+      "keys": [
+        "animal-farm-george-orwell"
+      ],
+      "reading": false,
+      "book": "Animal Farm",
+      "author": "George Orwell",
+      "when": "Finished January 27, 2025",
+      "desc": ""
+    },
+    {
+      "id": "b-meditations",
+      "title": "Meditations",
+      "keys": [
+        "meditations"
+      ],
+      "reading": false,
+      "book": "Meditations",
+      "author": "Marcus Aurelius, George Long",
+      "when": "Finished January 26, 2025",
+      "desc": ""
+    },
+    {
+      "id": "b-dopamine-nation-dr-anna-lembke",
+      "title": "Dopamine Nation",
+      "keys": [
+        "dopamine-nation-dr-anna-lembke"
+      ],
+      "reading": false,
+      "book": "Dopamine Nation",
+      "author": "Dr. Anna Lembke",
+      "when": "Finished January 25, 2025",
+      "desc": "INSTANT NEW YORK TIMES and LOS ANGELES TIMES BESTSELLER “Brilliant . . . riveting, scary, cogent, and cleverly argued.”—Beth Macy, author of Dopesick, as heard on Fresh Air This book is about pleasure. It’s also about pain. Most important, it’s about how to find the delicate balance between the two, and why now more than ever finding balance is essential. We’re living in a time of unprecedented access to…"
+    },
+    {
+      "id": "b-the-shallows-what-the-internet-is-doing-to-our-brains-nicholas-carr",
+      "title": "The Shallows: What the Internet Is Doing to Our Brains",
+      "keys": [
+        "the-shallows-what-the-internet-is-doing-to-our-brains-nicholas-carr"
+      ],
+      "reading": false,
+      "book": "The Shallows: What the Internet Is Doing to Our Brains",
+      "author": "Nicholas Carr",
+      "when": "Finished January 11, 2025",
+      "desc": "Finalist for the 2011 Pulitzer Prize in General Nonfiction: “Nicholas Carr has written a Silent Spring for the literary mind.”—Michael Agger, Slate “Is Google making us stupid?” When Nicholas Carr posed that question, in a celebrated Atlantic Monthly cover story, he tapped into a well of anxiety about how the Internet is changing us. He also crystallized one of the most important debates of our time: As we enjoy the…"
+    }
+  ]
+}

@@ -1,0 +1,704 @@
+#!/usr/bin/env python3
+"""Build the /reading/ page from the Obsidian vault.
+
+Reads book notes (any .md tagged #book) and the series tracks in
+Views/reading-plan.json, then writes:
+
+  reading/index.html        the page (static HTML, styled by reading/reading.css)
+  _data/reading.json        the wall of covers portfolio.py draws beside the name on the homepage
+  assets/books/             cover images as WebP + manifest.json
+
+Every run is a full refresh. Covers are downloaded only when new or changed, and
+covers of books that left the page (deleted, tagged #hide, out of range) are removed.
+
+What shows
+  - books finished since SINCE (tag #read + completed date), and books tagged #reading
+  - tag #hide drops a book everywhere
+  - a series (reading-plan track) read in the window becomes one block, filed under its
+    latest finish: finished stack, current book, and the stack still ahead
+  - everything else is a single book, newest first
+
+Only frontmatter fields on an allowlist are used; note bodies are never copied out.
+
+  python books.py               refresh everything (and rebuild index.html)
+  python books.py --dry-run     print what the page would show; write nothing
+  python books.py --vault PATH  vault location (default ~/obsidian or $OBSIDIAN_VAULT)
+  python books.py --force-covers   download and re-encode every cover
+  python books.py --no-build    skip rebuilding index.html
+
+Needs PyYAML and Pillow:  pip install -r requirements.txt
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import functools
+import hashlib
+import html
+import io
+import json
+import os
+import re
+import sys
+import urllib.request
+from pathlib import Path
+
+import images
+
+ROOT = Path(__file__).resolve().parent
+PAGE_DIR = ROOT / 'reading'
+PAGE_FILE = PAGE_DIR / 'index.html'
+CSS_FILE = PAGE_DIR / 'reading.css'
+JS_FILE = PAGE_DIR / 'reading.js'
+SUMMARY_FILE = ROOT / '_data' / 'reading.json'
+COVER_DIR = ROOT / 'assets' / 'books'
+COVER_MANIFEST = COVER_DIR / 'manifest.json'
+
+DEFAULT_VAULT = Path(os.environ.get('OBSIDIAN_VAULT', '~/obsidian')).expanduser()
+PLAN_FILE = 'Views/reading-plan.json'
+SINCE = dt.date(2025, 1, 1)
+SKIP_DIRS = {'journal', '.obsidian', '.git', '.trash', '_inbox', '.vault-scripts', 'Views'}
+SKIP_TRACKS = {'psychology'}     # reading-plan tracks that are reading lists, not series (lowercase names)
+COVER_WIDTHS = (200, 400)
+STACK_MAX = 7                    # covers drawn in a stack before "+N"
+WALL_STACK = 5                   # covers fanned in a series tile on the portfolio's reading wall
+USER_AGENT = 'Mozilla/5.0 (X11; Linux x86_64) reading-page-builder'
+MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+          'August', 'September', 'October', 'November', 'December']
+
+
+class BookError(Exception):
+    pass
+
+
+# ---------------------------------------------------------------- vault
+class Book:
+    def __init__(self, path: Path, fm: dict, tags: set[str]):
+        self.path = path
+        self.name = path.stem                     # note name, as reading-plan.json refers to it
+        self.key = images.slug(self.name)
+        self.tags = tags
+        self.title = str(fm.get('title') or self.name).strip()
+        self.author = author_of(fm)
+        self.completed = to_date(fm.get('completed'))
+        self.published = to_date(fm.get('publishDate'))
+        self.description = clean_text(fm.get('description'))
+        self.cover_url = cover_url_of(fm)
+        series = fm.get('series')
+        series = series[0] if isinstance(series, list) and series else series
+        self.series = link_name(series).strip().lower() if series else ''
+        self.order = to_number(fm.get('order'))
+        self.series_num = to_number(fm.get('seriesSort', fm.get('series_number')))
+        self.sort = to_number(fm.get('sort'))      # manual order for "Reading now" (lowest first)
+
+    @property
+    def hidden(self):
+        return 'hide' in self.tags
+
+    @property
+    def read(self):
+        return bool(self.tags & {'read', 'dnf'}) and 'reading' not in self.tags
+
+    @property
+    def reading(self):
+        return 'reading' in self.tags and 'paused' not in self.tags
+
+    @property
+    def in_window(self):
+        return self.reading or (self.read and self.completed is not None and self.completed >= SINCE)
+
+    def __repr__(self):
+        return f'<Book {self.name}>'
+
+
+def link_name(v) -> str:
+    """[[Note]] or Note -> Note"""
+    return re.sub(r'^\[\[|\]\]$', '', str(v)).split('|')[0]
+
+
+def to_date(v):
+    if isinstance(v, dt.datetime):
+        return v.date()
+    if isinstance(v, dt.date):
+        return v
+    if isinstance(v, int) and 1000 < v < 10000:
+        return dt.date(v, 1, 1)
+    if isinstance(v, str):
+        m = re.match(r'(\d{4})(?:-(\d{1,2}))?(?:-(\d{1,2}))?', v.strip())
+        if m:
+            try:
+                return dt.date(int(m[1]), int(m[2] or 1), int(m[3] or 1))
+            except ValueError:
+                return None
+    return None
+
+
+def to_number(v):
+    try:
+        return None if v in (None, '') else float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def clean_text(v) -> str:
+    if not v or not isinstance(v, str):
+        return ''
+    return re.sub(r'\s+', ' ', v).strip()
+
+
+def author_of(fm) -> str:
+    for field in ('author', 'authors'):
+        v = fm.get(field)
+        if v:
+            names = v if isinstance(v, list) else [v]
+            return ', '.join(link_name(n).strip() for n in names if n)
+    return ''
+
+
+def cover_url_of(fm) -> str | None:
+    for field in ('coverUrl', 'image', 'backupCoverUrl', 'coverSmallUrl'):
+        url = fm.get(field)
+        if isinstance(url, str) and re.match(r'https?:', url):
+            return url.replace('zoom=1', 'zoom=2').replace('http:', 'https:', 1)
+    return None
+
+
+def tags_of(fm: dict, body: str) -> set[str]:
+    raw = fm.get('tags') or []
+    if isinstance(raw, str):
+        raw = re.split(r'[,\s]+', raw)
+    tags = {str(t).strip().lstrip('#').lower() for t in raw if t}
+    tags |= {t.lower() for t in re.findall(r'(?<![\w#/])#([\w/-]+)', body)}
+    return tags
+
+
+FM_RE = re.compile(r'\A---\r?\n(.*?)\r?\n---\s*(?:\r?\n|\Z)', re.S)
+
+
+def load_books(vault: Path, log=print) -> list[Book]:
+    import yaml
+    books = []
+    for path in sorted(vault.rglob('*.md')):
+        rel = path.relative_to(vault).parts
+        if any(p in SKIP_DIRS or p.startswith('.') for p in rel[:-1]):
+            continue
+        try:
+            src = path.read_text(encoding='utf-8')
+        except (OSError, UnicodeDecodeError):
+            continue
+        m = FM_RE.match(src)
+        fm, body = {}, src
+        if m:
+            try:
+                fm = yaml.safe_load(m.group(1)) or {}
+            except yaml.YAMLError as e:
+                if '#book' in src or 'book' in m.group(1):
+                    log(f'  ! bad frontmatter, skipped: {path.relative_to(vault)} ({str(e).splitlines()[0]})')
+                continue
+            if not isinstance(fm, dict):
+                fm = {}
+            body = src[m.end():]
+        tags = tags_of(fm, body)
+        if 'book' in tags:
+            books.append(Book(path, fm, tags))
+    return books
+
+
+# ---------------------------------------------------------------- series (port of plan-data.js resolve)
+VOL_RE = re.compile(r'\bvol(?:ume)?\.?\s*(\d+(?:\.\d+)?)', re.I)
+
+
+def vol_num(b: Book):
+    m = VOL_RE.search(b.title) or VOL_RE.search(b.name)
+    return float(m[1]) if m else None
+
+
+def title_num(b: Book):
+    m = re.search(r'\d+', b.title)
+    return int(m[0]) if m else None
+
+
+def cmp(a, b):
+    return (a > b) - (a < b)
+
+
+def vol_compare(a, b):
+    va, vb = vol_num(a), vol_num(b)
+    return cmp(va, vb) if va is not None and vb is not None else 0
+
+
+def date_order(a, b):
+    return (vol_compare(a, b)
+            or cmp(a.published or dt.date.max, b.published or dt.date.max)
+            or cmp(a.title.lower(), b.title.lower()))
+
+
+def book_order(a, b):
+    if a.series_num is not None and b.series_num is not None and a.series_num != b.series_num:
+        return cmp(a.series_num, b.series_num)
+    if (v := vol_compare(a, b)):
+        return v
+    if a.published and b.published and a.published != b.published:
+        return cmp(a.published, b.published)
+    ta, tb = title_num(a), title_num(b)
+    if ta is not None and tb is not None and ta != tb:
+        return cmp(ta, tb)
+    return cmp(a.title.lower(), b.title.lower())
+
+
+class Series:
+    def __init__(self, name: str, members: list[Book]):
+        self.name = name
+        self.members = members        # series order, hidden books already removed
+        idx = {b.name: i for i, b in enumerate(members)}
+        read = [b for b in members if b.read]
+        read.sort(key=lambda b: (b.completed or b.published or dt.date.max, idx[b.name]))
+
+        def unread_order(a, b):
+            if a.order is not None and b.order is not None and a.series and a.series == b.series and a.order != b.order:
+                return cmp(a.order, b.order)
+            return cmp(idx[a.name], idx[b.name])
+        unread = sorted((b for b in members if not b.read), key=functools.cmp_to_key(unread_order))
+
+        reading = [b for b in unread if b.reading]
+        if reading:
+            self.current = reading
+            self.done = read
+            self.ahead = [b for b in unread if b not in reading]
+        else:
+            self.current = read[-1:]
+            self.done = read[:-1]
+            self.ahead = unread
+        self.read_count = len(read)
+        self.total = len(members)
+
+    @property
+    def reading(self):
+        return any(b.reading for b in self.current)
+
+    @property
+    def anchor(self):
+        """Date that files the block: latest finish of a book read in the window."""
+        dates = [b.completed for b in self.members if b.in_window and b.completed]
+        return max(dates) if dates else None
+
+
+def load_series(vault: Path, books: list[Book], log=print) -> list[Series]:
+    path = vault / PLAN_FILE
+    if not path.exists():
+        log(f'  ! {PLAN_FILE} not found; no series grouping')
+        return []
+    try:
+        plan = json.loads(path.read_text(encoding='utf-8'))
+    except json.JSONDecodeError as e:
+        raise BookError(f'could not parse {path}: {e}')
+    by_name = {b.name: b for b in books}
+    out = []
+    for t in plan.get('tracks', []):
+        name = t.get('name') or ''
+        if t.get('type') not in ('tag', 'books') or name.lower() in SKIP_TRACKS:
+            continue
+        if t['type'] == 'tag':
+            key = str(t.get('tag', '')).lstrip('#').lower()
+            exclude = set(t.get('exclude') or [])
+            members = [b for b in books if (key in b.tags or b.series == key) and b.name not in exclude]
+            order = date_order if t.get('sort') == 'publishDate' else book_order
+            members.sort(key=functools.cmp_to_key(order))
+        else:
+            members = [by_name[n] for n in t.get('books', []) if n in by_name]
+        members = [b for b in members if not b.hidden]
+        if len(members) >= 2:
+            out.append(Series(name or members[0].title, members))
+    return out
+
+
+# ---------------------------------------------------------------- grouping
+class Single:
+    def __init__(self, book: Book):
+        self.book = book
+
+    @property
+    def reading(self):
+        return self.book.reading
+
+    @property
+    def anchor(self):
+        return self.book.completed
+
+
+def build_entries(books: list[Book], series: list[Series]):
+    """-> (now reading entries, finished entries newest first, books counted per year)"""
+    window = [b for b in books if b.in_window and not b.hidden]
+    claimed, entries = set(), []
+    for s in series:
+        hits = [b for b in s.members if b in window and b.name not in claimed]
+        if not hits:
+            continue
+        claimed |= {b.name for b in s.members}
+        entries.append(s)
+    entries += [Single(b) for b in window if b.name not in claimed]
+
+    now = [e for e in entries if e.reading]
+    done = [e for e in entries if not e.reading and e.anchor]
+    def now_key(e):
+        bs = [e.book] if isinstance(e, Single) else [b for b in e.current if b.reading]
+        sorts = [b.sort for b in bs if b.sort is not None]
+        return (min(sorts) if sorts else float('inf'), (e.book.title if isinstance(e, Single) else e.name).lower())
+    now.sort(key=now_key)
+    done.sort(key=lambda e: (e.anchor, e.book.title if isinstance(e, Single) else e.name), reverse=True)
+
+    per_year: dict[int, int] = {}
+    for b in window:
+        if b.read and b.completed:
+            per_year[b.completed.year] = per_year.get(b.completed.year, 0) + 1
+    return now, done, dict(sorted(per_year.items(), reverse=True))
+
+
+def shown_books(now, done) -> list[Book]:
+    """Every book whose cover is drawn on the page."""
+    out = []
+    for e in now + done:
+        if isinstance(e, Single):
+            out.append(e.book)
+        else:
+            out += e.done[-STACK_MAX:] + e.current + e.ahead[:STACK_MAX]
+    return out
+
+
+# ---------------------------------------------------------------- covers
+class Covers:
+    def __init__(self):
+        self.entries: dict = json.loads(COVER_MANIFEST.read_text(encoding='utf-8')) if COVER_MANIFEST.exists() else {}
+
+    def __contains__(self, key):
+        return key in self.entries
+
+    def files(self, key) -> list[Path]:
+        return [COVER_DIR / f'{key}-{w}.webp' for w in self.entries[key]['widths']]
+
+    def fresh(self, book: Book) -> bool:
+        e = self.entries.get(book.key)
+        return bool(e) and e.get('url') == book.cover_url and all(p.exists() for p in self.files(book.key))
+
+    def fetch(self, book: Book, log=print) -> bool:
+        from PIL import Image, ImageOps
+        req = urllib.request.Request(book.cover_url, headers={'User-Agent': USER_AGENT})
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                data = r.read()
+            im = Image.open(io.BytesIO(data))
+            im.load()
+        except Exception as e:  # network errors, 404s, non-images
+            log(f'  ! cover failed for {book.title}: {e}')
+            return False
+        im = ImageOps.exif_transpose(im).convert('RGB')
+        w0, h0 = im.size
+        widths = sorted({min(w, w0) for w in COVER_WIDTHS})
+        COVER_DIR.mkdir(parents=True, exist_ok=True)
+        for old in COVER_DIR.glob(f'{book.key}-*.webp'):
+            if re.fullmatch(rf'{re.escape(book.key)}-\d+\.webp', old.name):
+                old.unlink()
+        for w in widths:
+            h = round(h0 * w / w0)
+            img = im if w == w0 else images.shrink(im, (w, h))
+            images.save_still(img, COVER_DIR / f'{book.key}-{w}.webp', graphic=False)
+        top = widths[-1]
+        self.entries[book.key] = {'url': book.cover_url, 'width': top, 'height': round(h0 * top / w0), 'widths': widths}
+        log(f'  + cover {book.key}')
+        return True
+
+    def prune(self, keep: set[str], log=print) -> int:
+        removed = 0
+        for key in [k for k in self.entries if k not in keep]:
+            for p in self.files(key):
+                if p.exists():
+                    p.unlink()
+            del self.entries[key]
+            removed += 1
+            log(f'  - cover {key}')
+        known = {p.name for k in self.entries for p in self.files(k)}
+        for p in COVER_DIR.glob('*.webp') if COVER_DIR.exists() else []:
+            if p.name not in known:
+                p.unlink()
+                log(f'  - stray {p.name}')
+        return removed
+
+    def save(self):
+        COVER_DIR.mkdir(parents=True, exist_ok=True)
+        COVER_MANIFEST.write_text(json.dumps(dict(sorted(self.entries.items())), indent=2) + '\n', encoding='utf-8')
+
+    def img(self, book: Book, prefix: str, sizes: str, cls: str = '', eager=False) -> str:
+        """<img> for a cover, or a plain title block when there is none."""
+        c = f' class="{cls}"' if cls else ''
+        e = self.entries.get(book.key)
+        if not e:
+            return f'<span class="cover-none{(" " + cls) if cls else ""}" role="img" aria-label="{esc(book.title)}"><span>{esc(book.title)}</span></span>'
+        ws = e['widths']
+        src = f'{prefix}{book.key}-{ws[0]}.webp'
+        srcset = ', '.join(f'{prefix}{book.key}-{w}.webp {w}w' for w in ws)
+        return (f'<img{c} src="{src}" srcset="{srcset}" sizes="{sizes}" width="{e["width"]}" height="{e["height"]}" '
+                f'alt="{esc(book.title)}" loading="{"eager" if eager else "lazy"}" decoding="async">')
+
+
+# ---------------------------------------------------------------- page
+def esc(s) -> str:
+    return html.escape(str(s or ''), quote=True)
+
+
+def short_date(d: dt.date) -> str:
+    return f'{MONTHS[d.month - 1][:3]} {d.day}'
+
+
+def plural(n, word):
+    return f'{n} {word}{"" if n == 1 else "s"}'
+
+
+class Page:
+    PREFIX = '../assets/books/'
+
+    def __init__(self, covers: Covers):
+        self.covers = covers
+        self.eager = 6      # first few covers load eagerly (above the fold)
+
+    def cover(self, b: Book, sizes: str, cls='') -> str:
+        eager = self.eager > 0
+        self.eager -= 1
+        return self.covers.img(b, self.PREFIX, sizes, cls, eager)
+
+    def single(self, e: Single) -> str:
+        b = e.book
+        when = 'Reading now' if b.reading else f'Finished {short_date(b.completed)}'
+        out = [f'<article class="book" id="b-{b.key}">',
+               f'  <div class="book__cover">{self.cover(b, "(min-width: 560px) 140px, 112px")}</div>',
+               '  <div class="book__body">',
+               f'    <h3 class="book__title">{esc(b.title)}</h3>']
+        if b.author:
+            out.append(f'    <p class="book__author">{esc(b.author)}</p>')
+        out.append(f'    <p class="book__when">{when}</p>')
+        out += self.blurb(b.description, '    ')
+        out += ['  </div>', '</article>']
+        return '\n'.join(out)
+
+    @staticmethod
+    def blurb(text: str, pad: str) -> list[str]:
+        if not text:
+            return []
+        if len(text) <= 260:
+            return [f'{pad}<p class="blurb">{esc(text)}</p>']
+        return [f'{pad}<details class="blurb-more"><summary><span class="blurb">{esc(text)}</span>'
+                f'<span class="more" aria-hidden="true"></span></summary></details>']
+
+    def stack(self, books: list[Book], cls: str, label: str) -> str:
+        if not books:
+            return ''
+        shown = books[-STACK_MAX:] if cls == 'done' else books[:STACK_MAX]
+        more = len(books) - len(shown)
+        covers = ''.join(f'<li style="--i:{i}" title="{esc(b.title)}">{self.cover(b, "96px")}</li>'
+                         for i, b in enumerate(shown))
+        extra = f'<span class="stack__more">+{more}</span>' if more else ''
+        return (f'<div class="stack stack--{cls}"><p class="stack__label">{label}</p>'
+                f'<ul style="--n:{len(shown)}">{covers}</ul>{extra}</div>')
+
+    def series(self, s: Series) -> str:
+        cur = s.current
+        lead = cur[0]
+        if s.reading:
+            when = 'Reading now'
+        else:
+            when = f'Finished {short_date(lead.completed)}' if lead.completed else 'Finished'
+        recent = sorted((b for b in s.members if b.in_window and b.read and b.completed), key=lambda b: b.completed)
+        note = ''
+        if len(recent) > 1:
+            years = sorted({b.completed.year for b in recent})
+            span = f'{years[0]}' if len(years) == 1 else f'{years[0]}–{years[-1]}'
+            note = f'<p class="series__note">{len(recent)} read in {span}</p>'
+        current = ''.join(f'<div class="series__current-cover">{self.cover(b, "(min-width: 560px) 140px, 112px")}</div>' for b in cur)
+        titles = ' · '.join(esc(b.title) for b in cur)
+        pct = round(100 * s.read_count / s.total)
+        out = [f'<article class="series" id="{series_id(s)}">',
+               '  <header class="series__head">',
+               f'    <h3 class="series__name">{esc(s.name)}</h3>',
+               f'    <span class="series__count">{s.read_count} / {s.total}</span>',
+               f'    <span class="series__bar" style="--p:{pct}%" aria-hidden="true"></span>',
+               '  </header>',
+               '  <div class="series__row">',
+               '    ' + self.stack(s.done, 'done', 'Read'),
+               '    <div class="series__current">',
+               f'      {current}',
+               f'      <p class="series__title">{titles}</p>',
+               f'      <p class="book__when">{when}</p>',
+               f'      {note}' if note else '',
+               '    </div>',
+               '    ' + self.stack(s.ahead, 'ahead', 'Ahead'),
+               '  </div>']
+        if len(cur) == 1:
+            out += self.blurb(lead.description, '  ')
+        out.append('</article>')
+        return '\n'.join(l for l in out if l.strip())
+
+    def entry(self, e) -> str:
+        return self.single(e) if isinstance(e, Single) else self.series(e)
+
+    def render(self, now, done, per_year, css_version: str, js_version: str) -> str:
+        body = []
+        if now:
+            body.append('<section class="period period--now" aria-labelledby="now">')
+            body.append('<h2 class="period__title" id="now">Reading now</h2>')
+            body += [self.entry(e) for e in now]
+            body.append('</section>')
+        year = month = None
+        for e in done:
+            y, m = e.anchor.year, e.anchor.month
+            if y != year:
+                if year is not None:
+                    body.append('</section>')
+                year, month = y, None
+                count = per_year.get(y, 0)
+                so_far = ' so far' if y == dt.date.today().year else ''
+                body.append(f'<section class="period" aria-labelledby="y{y}">')
+                body.append(f'<h2 class="period__title" id="y{y}">{y} <span>{plural(count, "book")}{so_far}</span></h2>')
+            if m != month:
+                month = m
+                body.append(f'<h3 class="month">{MONTHS[m - 1]}</h3>')
+            body.append(self.entry(e))
+        if year is not None:
+            body.append('</section>')
+
+        main = '\n'.join(body)
+        title = "What I'm reading"
+        desc = 'Books Christopher Brasington has read since 2025, newest first, with series shown as a whole.'
+        return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} — Christopher Brasington</title>
+<meta name="description" content="{esc(desc)}">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1d23" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chrisincode.com/reading/">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{esc(desc)}">
+<link rel="icon" href="../assets/avatar.webp" type="image/webp">
+<link rel="preload" href="../assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="reading.css?v={css_version}">
+<script defer src="reading.js?v={js_version}"></script>
+</head>
+<body>
+<header class="top">
+<a class="home" href="../"><img src="../assets/avatar.webp" width="40" height="40" alt="">Christopher Brasington</a>
+<h1>{title}</h1>
+<p class="lede">Books since 2025, newest first. A series shows up once, where I last finished a book in it.</p>
+</header>
+<main>
+{main}
+</main>
+<footer><a class="home" href="../">← Back to the portfolio</a></footer>
+</body>
+</html>
+'''
+
+
+def series_id(s: Series) -> str:
+    return 's-' + images.slug(s.name)
+
+
+def summary(now, done, per_year) -> dict:
+    """What the portfolio's reading wall needs: one tile per page entry, newest first."""
+    def when(b: Book):
+        if b.reading:
+            return 'Reading now'
+        return f'Finished {MONTHS[b.completed.month - 1]} {b.completed.day}, {b.completed.year}' if b.completed else 'Finished'
+
+    def blurb(text: str, limit=420):
+        if len(text) <= limit:
+            return text
+        return text[:limit].rsplit(' ', 1)[0].rstrip(',;:.') + '…'
+
+    def about(b: Book) -> dict:
+        return {'book': b.title, 'author': b.author, 'when': when(b), 'desc': blurb(b.description)}
+
+    wall = []
+    for e in now + done:
+        if isinstance(e, Single):
+            b = e.book
+            wall.append({'id': f'b-{b.key}', 'title': b.title, 'keys': [b.key], 'reading': e.reading, **about(b)})
+        else:
+            # read books behind, the latest on top; short series fill the fan with what's next (drawn dimmed)
+            read = [b.key for b in e.done[-(WALL_STACK - 1):] + e.current[:1] if b.cover_url]
+            ahead = [b.key for b in e.ahead if b.cover_url][:max(0, min(3, WALL_STACK - len(read)))]
+            wall.append({'id': series_id(e), 'title': f'{e.name}: {e.current[0].title}', 'series': e.name,
+                         'count': f'{e.read_count}/{e.total}', 'keys': read, 'ahead': ahead, 'reading': e.reading,
+                         **about(e.current[0])})
+    return {'url': '/reading/', 'years': {str(y): n for y, n in per_year.items()}, 'wall': wall}
+
+
+# ---------------------------------------------------------------- run
+def run(vault: Path, dry_run=False, force=False, build=True, log=print) -> int:
+    if not vault.is_dir():
+        raise BookError(f'vault not found: {vault} (use --vault or $OBSIDIAN_VAULT)')
+    books = load_books(vault, log)
+    series = load_series(vault, books, log)
+    now, done, per_year = build_entries(books, series)
+
+    if dry_run:
+        def line(e):
+            if isinstance(e, Single):
+                return f'  {e.book.completed or "reading"!s:>10}  {e.book.title}'
+            cur = ', '.join(b.title for b in e.current)
+            return (f'  {e.anchor or "reading"!s:>10}  [{e.name}] {e.read_count}/{e.total}  '
+                    f'done {len(e.done)} · now {cur} · ahead {len(e.ahead)}')
+        log(f'{len(books)} book notes, {len(series)} series tracks. Per year: {per_year}')
+        log('Reading now:')
+        for e in now:
+            log(line(e))
+        log('Finished:')
+        for e in done:
+            log(line(e))
+        return 0
+
+    covers = Covers()
+    shown = shown_books(now, done)
+    for b in shown:
+        if b.cover_url and (force or not covers.fresh(b)):
+            covers.fetch(b, log)
+    keep = {b.key for b in shown if b.cover_url and b.key in covers}
+    covers.prune(keep, log)
+    covers.save()
+
+    def version(f: Path) -> str:
+        return hashlib.sha256(f.read_bytes()).hexdigest()[:8] if f.exists() else '0'
+    page = Page(covers).render(now, done, per_year, version(CSS_FILE), version(JS_FILE))
+    PAGE_DIR.mkdir(exist_ok=True)
+    PAGE_FILE.write_text(page, encoding='utf-8', newline='\n')
+    SUMMARY_FILE.parent.mkdir(exist_ok=True)
+    SUMMARY_FILE.write_text(json.dumps(summary(now, done, per_year), indent=2, ensure_ascii=False) + '\n',
+                            encoding='utf-8')
+    log(f'wrote {PAGE_FILE.relative_to(ROOT)} ({len(now)} reading, {len(done)} finished entries, '
+        f'{len(keep)} covers)')
+
+    if build:
+        import portfolio
+        changed = portfolio.build(portfolio.Store(portfolio.DATA_FILE))
+        log('rebuilt index.html' if changed else 'index.html unchanged')
+    return 0
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument('--vault', type=Path, default=DEFAULT_VAULT)
+    p.add_argument('--dry-run', action='store_true', help='print the grouped list; write nothing')
+    p.add_argument('--force-covers', action='store_true', help='re-download and re-encode every cover')
+    p.add_argument('--no-build', action='store_true', help='do not rebuild index.html')
+    a = p.parse_args(argv)
+    try:
+        return run(a.vault.expanduser(), a.dry_run, a.force_covers, not a.no_build)
+    except (BookError, images.ImageError) as e:
+        print(f'error: {e}', file=sys.stderr)
+        return 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())
