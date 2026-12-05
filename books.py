@@ -426,7 +426,7 @@ def share_image(reading, recent, covers, log=print) -> bytes | None:
         step = min(max(widths) + 26, (span - widths[-1]) // max(len(big) - 1, 1)) if len(big) > 1 else 0
         x0 = W - 60 - widths[-1] - step * (len(big) - 1)
         top = (H - CH) // 2
-        for i, im in enumerate(big):
+        for i, im in reversed(list(enumerate(big))):   # drawn back to front: the first (sort order) ends on top
             x = x0 + i * step
             shadow = Image.new('L', (W, H), 0)
             ImageDraw.Draw(shadow).rounded_rectangle((x + 8, top + 16, x + im.width + 8, top + CH + 16), 8, fill=190)
