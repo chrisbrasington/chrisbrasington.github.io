@@ -927,18 +927,16 @@
             tapped = null;
         };
         const el = (tag, cls, text) => text ? Object.assign(document.createElement(tag), { className: 'wall-sheet__' + cls, textContent: text }) : null;
-        reading.querySelector('.wall')?.addEventListener('click', e => {
-            if (twoPane.matches) return;   // desktop: the hover card shows this, and a click opens /reading/
-            const tile = e.target.closest('.tile');
-            if (!tile) return;
-            e.preventDefault();
-            // in a fan, the cover under the finger (whatever is drawn on top there); a tap on the label or the
-            // gaps means the fan's top cover
-            const fan = tile.querySelector('.tile__fan');
-            const cover = !fan ? tile
-                : e.target.matches('.tile__fan > img') ? e.target
-                : [...fan.querySelectorAll('img:not(.is-ahead)')].pop() || fan.querySelector('img');
-            if (cover === tapped) { closeSheet(); return; }
+        const wallEl = reading.querySelector('.wall');
+        // every book on the wall in page order: a single tile is one book, a fan is each of its covers (read
+        // books oldest first, then the ones ahead), so a swipe steps through a series one book at a time
+        const books = () => [...wallEl.querySelectorAll('.tile')].flatMap(t => {
+            const fan = t.querySelector('.tile__fan');
+            return fan ? [...fan.querySelectorAll('img')] : [t];
+        });
+        // dir: 0 for a tap, 1 / -1 when a swipe brought it in (the sheet slides in from that side)
+        const openSheet = (cover, dir = 0) => {
+            const tile = cover.closest('.tile');
             closeSheet();
             tapped = cover;
             cover.classList.add('is-tapped');
@@ -953,10 +951,38 @@
             sheet.replaceChildren(...[el('p', 'kicker', d.series ? `${d.series} · ${d.count}` : ''), el('h4', 'title', d.book),
                 el('p', 'author', d.author), el('p', 'when', d.when), el('p', 'desc', d.desc), actions].filter(Boolean));
             sheet.hidden = false;
-            sheet.classList.remove('is-on');
-            void sheet.offsetWidth;   // replay the slide-up for each book
-            sheet.classList.add('is-on');
+            sheet.classList.remove('is-on', 'is-next', 'is-prev');
+            void sheet.offsetWidth;   // replay the slide-in for each book
+            sheet.classList.add(dir > 0 ? 'is-next' : dir < 0 ? 'is-prev' : 'is-on');
+            if (dir) cover.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        };
+        wallEl?.addEventListener('click', e => {
+            if (twoPane.matches) return;   // desktop: the hover card shows this, and a click opens /reading/
+            const tile = e.target.closest('.tile');
+            if (!tile) return;
+            e.preventDefault();
+            // in a fan, the cover under the finger (whatever is drawn on top there); a tap on the label or the
+            // gaps means the fan's top cover
+            const fan = tile.querySelector('.tile__fan');
+            const cover = !fan ? tile
+                : e.target.matches('.tile__fan > img') ? e.target
+                : [...fan.querySelectorAll('img:not(.is-ahead)')].pop() || fan.querySelector('img');
+            if (cover === tapped) closeSheet(); else openSheet(cover);
         });
+        // swipe the sheet sideways for the next (left) or previous (right) book, like flipping cards
+        let touch = null;
+        sheet.addEventListener('touchstart', e => {
+            touch = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+        }, { passive: true });
+        sheet.addEventListener('touchend', e => {
+            if (!touch || !tapped) return;
+            const dx = e.changedTouches[0].clientX - touch.x, dy = e.changedTouches[0].clientY - touch.y;
+            touch = null;
+            if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;   // a tap or a scroll
+            const list = books(), step = dx < 0 ? 1 : -1;
+            const next = list[list.indexOf(tapped) + step];
+            if (next) openSheet(next, step);
+        }, { passive: true });
         document.addEventListener('click', e => {
             if (!sheet.hidden && !sheet.contains(e.target) && !e.target.closest('.wall .tile')) closeSheet();
         });
