@@ -912,6 +912,54 @@
         }, { passive: true });
     });
 
+    // Phones and touch screens: tapping a cover highlights it and opens a sheet at the bottom with its title,
+    // author, when and description, and a More link to its entry on /reading/ (what a tap used to open
+    // straight away). Tapping it again, the ×, or anywhere else closes the sheet.
+    if (reading) {
+        const sheet = Object.assign(document.createElement('div'), { className: 'wall-sheet', hidden: true });
+        sheet.setAttribute('role', 'dialog');
+        sheet.setAttribute('aria-label', 'Book details');
+        document.body.append(sheet);
+        let tapped = null;
+        const closeSheet = () => {
+            sheet.hidden = true;
+            tapped?.classList.remove('is-tapped');
+            tapped = null;
+        };
+        const el = (tag, cls, text) => text ? Object.assign(document.createElement(tag), { className: 'wall-sheet__' + cls, textContent: text }) : null;
+        reading.querySelector('.wall')?.addEventListener('click', e => {
+            if (twoPane.matches) return;   // desktop: the hover card shows this, and a click opens /reading/
+            const tile = e.target.closest('.tile');
+            if (!tile) return;
+            e.preventDefault();
+            if (tile === tapped) { closeSheet(); return; }
+            closeSheet();
+            tapped = tile;
+            tile.classList.add('is-tapped');
+            const d = tile.dataset;
+            const more = Object.assign(document.createElement('a'), { className: 'wall-sheet__more', href: tile.href, textContent: 'More' });
+            more.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5"/></svg>');
+            const close = Object.assign(document.createElement('button'), { className: 'wall-sheet__close', type: 'button', textContent: '×' });
+            close.setAttribute('aria-label', 'Close');
+            close.addEventListener('click', closeSheet);
+            const actions = Object.assign(document.createElement('div'), { className: 'wall-sheet__actions' });
+            actions.append(more, close);
+            sheet.replaceChildren(...[el('p', 'kicker', d.series ? `${d.series} · ${d.count}` : ''), el('h4', 'title', d.book),
+                el('p', 'author', d.author), el('p', 'when', d.when), el('p', 'desc', d.desc), actions].filter(Boolean));
+            sheet.hidden = false;
+            sheet.classList.remove('is-on');
+            void sheet.offsetWidth;   // replay the slide-up for each book
+            sheet.classList.add('is-on');
+        });
+        document.addEventListener('click', e => {
+            if (!sheet.hidden && !sheet.contains(e.target) && !e.target.closest('.wall .tile')) closeSheet();
+        });
+        addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+        twoPane.addEventListener('change', closeSheet);
+        new MutationObserver(() => { if (!document.documentElement.classList.contains('reading-mobile')) closeSheet(); })
+            .observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    }
+
     new ResizeObserver(place).observe(list);
     // Open the tab named in the link (falls back to the first project; drops unknown/hidden ids)
     // a reload starts at the top: no restored page scroll, and the wall back at its first row
