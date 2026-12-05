@@ -482,11 +482,12 @@ img.lightbox__img[style*="--w"] {
        Collapses, like the pin and the » handle. */
     .reading-wide .reading.is-active .wall-back {
         display: grid; grid-template-rows: auto 1fr; justify-items: center; align-items: center; position: fixed; z-index: 6;
-        right: var(--pad); top: calc(var(--top) - 10px); translate: 0 -100%; height: 76px; width: 64px;   /* bottom on the pin's line; the pin's height */ padding: 4px 6px 6px; border: 0; border-radius: 12px;
+        right: var(--pad); top: calc(var(--top) - 10px); translate: 0 -100%; height: 76px; padding: 4px 12px 6px; border: 0;   /* bottom on the pin's line, the pin's height */
+        border-radius: 12px;
         background: color-mix(in srgb, var(--c) 9%, var(--paper)); color: var(--ink); cursor: pointer; font: inherit;
         transition: background-color .3s var(--ease), color .3s var(--ease); animation: card-in .5s var(--ease) .3s backwards;
     }
-    .wall-back__note { padding-top: 6px; color: var(--quiet); font-size: .8125rem; font-weight: 560; font-stretch: 88%; font-style: italic;
+    .wall-back__note { white-space: nowrap; padding-top: 6px; color: var(--quiet); font-size: .8125rem; font-weight: 560; font-stretch: 88%; font-style: italic;
         transform: rotate(-6deg) translateY(3px); transition: color .3s var(--ease); }
     .wall-back__arrow { width: 40px; height: 30px; margin-top: 2px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
     .wall-back:hover, .wall-back:focus-visible { background: var(--c); color: var(--pi); }
