@@ -246,6 +246,12 @@
                 return;
             }
             if (row.href && twoPane.matches) e.preventDefault();
+            // Enter on the pin (a click with no pointer, detail 0) expands or collapses the wall; a mouse click only selects
+            if (projects[i] === reading && twoPane.matches && e.detail === 0) {
+                if (i !== active) select(i);
+                setWide(!wide);
+                return;
+            }
             if (i !== active) select(i);
             else if (projects[i] === reading && wide) setWide(false);   // expanded: clicking the pin is the only way back
         });
@@ -356,6 +362,13 @@
             return;
         }
         if (!twoPane.matches || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+        // Enter with the pin selected (focused, or only hovered so focus is still on the page) expands or collapses the wall
+        const idle = !document.activeElement || document.activeElement === document.body;
+        if (e.key === 'Enter' && projects[active] === reading && (document.activeElement === pin || idle)) {
+            e.preventDefault();   // also stops the pin link's own click
+            setWide(!wide);
+            return;
+        }
         if (reading && moveInWall(e, { left, right, updown })) return;
         if (wide) { if (updown) e.preventDefault(); return; }   // expanded: stay with the wall (only a pin click collapses)
         const onRow = rows.includes(document.activeElement);

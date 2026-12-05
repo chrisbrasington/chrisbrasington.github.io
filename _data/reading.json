@@ -16,6 +16,19 @@
   },
   "wall": [
     {
+      "id": "b-the-shining-stephen-king",
+      "title": "The Shining",
+      "keys": [
+        "the-shining-stephen-king"
+      ],
+      "reading": true,
+      "year": "Currently Reading",
+      "book": "The Shining",
+      "author": "Stephen King",
+      "when": "Reading now",
+      "desc": ""
+    },
+    {
       "id": "s-expanse",
       "title": "Expanse: Nemesis Games",
       "series": "Expanse",
@@ -87,19 +100,6 @@
       "author": "C. Thi Nguyen",
       "when": "Reading now",
       "desc": "“Mind-expanding . . . The Score is so exuberant and readable that the depth and seriousness of its insights almost sneak up on you.” —Jennifer Szalai, The New York Times “Brilliant and wildly original . . . The Score is socially attentive, historically literate and imbued with sensual glee.” —Becca Rothfeld, The Washington Post “I give this excellent book five stars.” —Stuart Jeffries, Financial Times A philosophy…"
-    },
-    {
-      "id": "b-the-shining-stephen-king",
-      "title": "The Shining",
-      "keys": [
-        "the-shining-stephen-king"
-      ],
-      "reading": true,
-      "year": "Currently Reading",
-      "book": "The Shining",
-      "author": "Stephen King",
-      "when": "Reading now",
-      "desc": ""
     },
     {
       "id": "s-pendragon",
