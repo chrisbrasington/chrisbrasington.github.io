@@ -163,6 +163,8 @@ a.gallery__item { cursor: zoom-in; }
 @keyframes sheet-next { from { opacity: 0; translate: 40px 0; } }
 @keyframes sheet-prev { from { opacity: 0; translate: -40px 0; } }
 @media (min-width: 960px) and (hover: hover) { .wall-sheet { display: none !important; } }
+/* phones: covers fanned past the screen edge are clipped, not a reason to let the page pan sideways */
+@media not ((min-width: 960px) and (hover: hover)) { html, body { overflow-x: clip; } }
 
 /* the wall: every entry since books.py's SINCE, newest first; site.js sets --cols so it fills the pane */
 .reading { --pi: #fff; }
