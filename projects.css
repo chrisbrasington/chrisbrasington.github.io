@@ -423,7 +423,7 @@ img.lightbox__img[style*="--w"] {
 
     /* wide reading mode (experimental; the Expand button above the wall): the sidebar folds into a header bar
        holding the name and the pin, the pin's tab turns to point down into the pane, and the wall takes the full width */
-    :root { transition: --split .6s var(--ease), --top .6s var(--ease); }
+    :root { transition: --split .4s var(--ease), --top .4s var(--ease); }
     .reading-wide { --split: 0px; --top: var(--bar); }
     :root { --bar: 112px; }   /* header bar height in wide reading mode */
     .side > :is(main, footer), .intro__text { transition: opacity .3s var(--ease), visibility .3s; }
@@ -461,7 +461,7 @@ img.lightbox__img[style*="--w"] {
     .reading__secret { display: block; position: absolute; left: calc(100% + 36px); top: 50%; translate: 0 -50%; white-space: nowrap; pointer-events: none;
         font-size: clamp(1.125rem, 1.4vw, 1.5rem); font-weight: 450; font-style: italic; font-stretch: 92%; color: var(--quiet);
         opacity: 0; transform: translateX(-12px); transition: opacity .3s var(--ease), transform .3s var(--ease); }
-    .reading-wide .reading__secret { opacity: 1; transform: none; transition: opacity .9s .55s var(--ease), transform .9s .55s var(--ease); }
+    .reading-wide .reading__secret { opacity: 1; transform: none; transition: opacity .8s .4s var(--ease), transform .8s .4s var(--ease); }
 
     /* both media containers fill the remaining height */
     .gallery, .cards { flex: 1; min-height: 0; margin-top: clamp(24px, 4vh, 48px); margin-bottom: var(--pad); }

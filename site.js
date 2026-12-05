@@ -12,11 +12,12 @@
     // (name + pin) and gives the wall the full width. Once expanded, only clicking the pin collapses it;
     // hovering, arrow keys and Escape don't.
     let wide = false;
+    let morphWall = null;   // set up next to fitWall: keeps the covers steady while the sidebar folds
     const setWide = on => {
         on = !!on && !!reading && matchMedia('(min-width: 960px) and (hover: hover)').matches;
         if (on === wide) return;
         wide = on;
-        document.documentElement.classList.toggle('reading-wide', on);
+        if (!morphWall?.(on)) document.documentElement.classList.toggle('reading-wide', on);
         const btn = reading.querySelector('.wall-expand');
         if (btn) {
             btn.setAttribute('aria-pressed', on);
@@ -609,7 +610,65 @@
         wall.style.setProperty('--cols', cols);
         wall.style.setProperty('--gap', gap + 'px');
     };
-    const wallWatch = new ResizeObserver(entries => entries.forEach(e => fitWall(e.target)));
+    // Expand / collapse: refitting on every frame of the sidebar's slide made the covers jump between column
+    // counts, and waiting for the slide to end left a gap. Instead the final layout is measured up front
+    // (the class flipped once with the slide switched off), the grid is held at those final columns, and every
+    // cover flies from where it was to where it will be, in step with the slide (same duration and easing).
+    let frozen = null, settleTimer = 0, flights = [];
+    const settle = () => {
+        clearTimeout(settleTimer);
+        flights.forEach(f => f.finish());
+        flights = [];
+        if (!frozen) return;
+        const wall = frozen;
+        frozen = null;
+        wall.style.removeProperty('grid-template-columns');
+        fitWall(wall);
+    };
+    const rects = els => els.map(el => el.getBoundingClientRect());
+    morphWall = on => {
+        settle();   // a quick second toggle finishes the first one
+        const root = document.documentElement;
+        const wall = reading.querySelector('.wall');
+        if (!wall?.clientWidth || !twoPane.matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+        const cs = getComputedStyle(root);
+        const duration = parseFloat(cs.transitionDuration) * 1000;
+        const easing = cs.transitionTimingFunction.split(/,(?![^(]*\))/)[0];
+        if (!duration) return false;
+        const tiles = [...wall.querySelectorAll('.tile')], scroll = wall.scrollTop;
+        const before = rects(tiles), viewBefore = wall.getBoundingClientRect();
+        // the end state, measured without the slide
+        root.style.transition = 'none';
+        root.classList.toggle('reading-wide', on);
+        fitWall(wall);
+        wall.scrollTop = scroll;
+        const cols = getComputedStyle(wall).gridTemplateColumns;   // final column sizes, in px
+        const viewAfter = wall.getBoundingClientRect(), after = rects(tiles);
+        // back to the start, then run the slide for real with the grid held at the final columns
+        root.classList.toggle('reading-wide', !on);
+        getComputedStyle(root).getPropertyValue('--split');
+        root.style.removeProperty('transition');
+        getComputedStyle(root).getPropertyValue('--split');
+        wall.style.gridTemplateColumns = cols;
+        frozen = wall;
+        root.classList.toggle('reading-wide', on);
+        wall.scrollTop = scroll;
+        const start = rects(tiles);   // final grid, at the slide's first frame
+        const seen = (r, v) => r.width && r.bottom > v.top && r.top < v.bottom;
+        tiles.forEach((el, k) => {
+            const a = before[k], n = start[k];
+            if (!n.width || !(seen(a, viewBefore) || seen(after[k], viewAfter))) return;   // only covers you can see
+            const from = `translate(${a.left - n.left}px, ${a.top - n.top}px) scale(${a.width / n.width}, ${a.height / n.height})`;
+            flights.push(el.animate([{ transformOrigin: '0 0', transform: from }, { transformOrigin: '0 0', transform: 'none' }],
+                                    { duration, easing }));
+        });
+        settleTimer = setTimeout(settle, duration + 80);   // fallback if transitionend doesn't come
+        return true;
+    };
+    document.documentElement.addEventListener('transitionend', e => {
+        if (e.target === document.documentElement && e.propertyName === '--split') settle();
+    });
+    const wallWatch = new ResizeObserver(entries => entries.forEach(e => e.target !== frozen && fitWall(e.target)));
     document.querySelectorAll('.wall').forEach(w => wallWatch.observe(w));
 
     // Reading wall hover card: title, author, when, and the description, placed beside the cover
