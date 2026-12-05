@@ -335,6 +335,7 @@
         return true;
     };
     addEventListener('keydown', e => {
+        if (e.target.matches?.('input')) return;   // the cover size slider keeps its own arrow keys
         // Arrow keys, plus WASD and j/k/l
         const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
         const updown = { ArrowDown: 1, s: 1, j: 1, ArrowUp: -1, w: -1, k: -1 }[key];
@@ -568,9 +569,19 @@
     document.querySelectorAll('video[data-autoplay]').forEach(v => onScreen.observe(v));
 
     // Reading wall: pick the column count that draws the covers largest while every tile fits the pane,
-    // but never let a cover get smaller than MIN_COVER; past that the wall scrolls.
+    // but never let a cover get smaller than the slider's size (MIN_COVER by default); past that the wall scrolls.
     // A series tile takes two cells and is a little taller (4:3 across two cells).
     const MIN_COVER = 150;
+    // the cover size slider beside the StoryGraph line: the smallest cover allowed (bigger = fewer, larger covers)
+    const zoom = document.querySelector('.wall-zoom input');
+    let coverMin = MIN_COVER;   // not remembered: every visit starts at the default
+    if (zoom) {
+        zoom.value = coverMin;
+        zoom.addEventListener('input', () => {
+            coverMin = +zoom.value;
+            document.querySelectorAll('.wall').forEach(fitWall);
+        });
+    }
     const fitWall = wall => {
         const W = wall.clientWidth, H = wall.clientHeight;
         if (!W) return;
@@ -596,7 +607,7 @@
             const w = (W - gap * (c - 1)) / c;
             if (Math.ceil(cells / c) * (w * 1.5 + rowGap) <= H) break;
         }
-        cols = Math.max(2, Math.min(cols, Math.floor((W + gap) / (MIN_COVER + gap))));
+        cols = Math.max(2, Math.min(cols, Math.floor((W + gap) / (coverMin + gap))));
         // keep reading order exact: a series that would start in the last column takes one cell, not two
         let at = 0;
         tiles.forEach(el => {

@@ -287,6 +287,11 @@ EXPAND = ('<button class="wall-expand" type="button" aria-pressed="false" aria-l
           '<svg viewBox="0 0 16 24" aria-hidden="true"><path d="M9.5 6 4 12l5.5 6"/><path d="M14 6l-5.5 6 5.5 6"/></svg></button>')
 # fades into the header bar while the wall is expanded
 SECRET = '<p class="reading__secret" aria-hidden="true">I really like to read…</p>'
+# desktop: a slider for the cover size (site.js reads it, remembers it, and refits the wall)
+ZOOM = ('<label class="wall-zoom" title="Cover size">'
+        '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="4" width="6" height="8" rx="1"/></svg>'
+        '<input type="range" min="100" max="280" step="10" value="150" aria-label="Cover size">'
+        '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="1" width="11" height="14" rx="1.5"/></svg></label>')
 
 
 # Background of the reading wall (and the pin while it's selected). Midnight navy.
@@ -344,6 +349,7 @@ def render_reading(data: dict) -> str:
     sg = summary.get('storygraph')
     friend = (f'<p class="wall-friend">{BOOK_ICON.replace("reading__book", "wall-friend__icon")}Friend me on StoryGraph '
               f'<a href="{attr(sg["url"])}"{ext(sg["url"])}>@{text(sg["user"])}</a></p>') if sg else ''
+    head = f'<div class="wall-head">{friend}{ZOOM}</div>'
     return '\n'.join([
         f'<div class="reading" data-tab="reading" style="--pc:{READING_COLOR}">',
         f'    <a class="reading__pin" href="{attr(url)}" aria-label="What I\'m reading">{BOOK_ICON}'
@@ -351,7 +357,7 @@ def render_reading(data: dict) -> str:
         '    ' + EXPAND,
         '    ' + SECRET,
         '    <div class="plate plate--reading">',
-        *(['        ' + friend] if friend else []),
+        '        ' + head,
         '        <div class="wall">',
         *['    ' + l for l in tiles],
         '        </div>',

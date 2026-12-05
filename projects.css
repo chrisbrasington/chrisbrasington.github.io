@@ -145,10 +145,17 @@ a.gallery__item { cursor: zoom-in; }
 .tile--year::after { content: ''; position: absolute; left: 0; bottom: calc(100% + 7px); width: 200vw; height: 1px;
     background: linear-gradient(90deg, rgb(255 255 255 / 55%), rgb(255 255 255 / 18%) 60%); pointer-events: none; }
 /* StoryGraph line above the wall */
-.wall-friend { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; font-size: clamp(1.125rem, 1.35vw, 1.5rem); font-weight: 550; opacity: .92; }
+.wall-friend { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: clamp(1.125rem, 1.35vw, 1.5rem); font-weight: 550; opacity: .92; }
 .wall-friend a { font-weight: 750; text-underline-offset: 4px; }
 .wall-friend__icon { width: 1.4em; height: 1.4em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.reading.is-active .wall-friend { animation: tile-in .5s var(--ease) backwards; }
+.wall-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 32px; margin-bottom: 10px; }
+.reading.is-active .wall-head { animation: tile-in .5s var(--ease) backwards; }
+/* cover size slider: desktop only (phones pick their columns in CSS) */
+.wall-zoom { display: none; align-items: center; gap: 8px; color: var(--pi); opacity: .7; transition: opacity .2s; }
+.wall-zoom:hover, .wall-zoom:focus-within { opacity: 1; }
+.wall-zoom svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.wall-zoom input { width: clamp(100px, 10vw, 160px); accent-color: var(--pi); cursor: pointer; }
+@media (min-width: 960px) and (hover: hover) { .wall-zoom { display: flex; } }
 
 /* a series that would start in the last column folds into one cell instead of leaving a hole */
 .tile--series.tile--narrow { grid-column: span 1; aspect-ratio: 2 / 3; }
