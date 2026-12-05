@@ -285,6 +285,11 @@ ARROW = ('<svg class="reading__arrow" viewBox="0 0 40 30" aria-hidden="true">'
 
 # Expand / Collapse for the wide reading mode (site.js): a slim handle on the seam between sidebar and pane.
 # The double chevron points left (pull the wall over the sidebar); site.js flips it once expanded.
+# expanded wall only: a plain way back to the normal view (a link can open straight into the expanded wall)
+BACK = ('<button class="wall-back" type="button" aria-label="Back to the normal view">'
+        '<span class="wall-back__note" aria-hidden="true">back</span>'
+        '<svg class="wall-back__arrow" viewBox="0 0 40 30" aria-hidden="true">'   # hand-drawn, curling back left (the pin's arrow, mirrored)
+        '<path d="M35 2c.9 9-.5 17-9.3 19.2-6 1.5-13.4 1.1-20.6-.2"/><path d="M10 15.4l-5.8 5.4 6 4.7"/></svg></button>')
 EXPAND = ('<button class="wall-expand" type="button" aria-pressed="false" aria-label="Expand the reading wall" title="Expand">'
           '<svg viewBox="0 0 16 24" aria-hidden="true"><path d="M9.5 6 4 12l5.5 6"/><path d="M14 6l-5.5 6 5.5 6"/></svg></button>')
 # fades into the header bar while the wall is expanded
@@ -358,6 +363,7 @@ def render_reading(data: dict) -> str:
         f'    <a class="reading__pin" href="{attr(url)}" aria-label="What I\'m reading">{BOOK_ICON}'
         f'<span class="reading__note" aria-hidden="true">{ARROW}<span>what I\'m reading</span></span></a>',
         '    ' + EXPAND,
+        '    ' + BACK,
         '    ' + SECRET,
         '    <div class="plate plate--reading">',
         '        <div class="wall">',

@@ -289,6 +289,7 @@
         // leaving the phone layout drops its reading view (it would hide the project list on the desktop)
         twoPane.addEventListener('change', () => document.documentElement.classList.remove('reading-mobile'));
         reading.querySelector('.wall-expand')?.addEventListener('click', () => setWide(!wide));   // « expands, » collapses
+        reading.querySelector('.wall-back')?.addEventListener('click', () => setWide(false));
     }
     const wrap = i => (i + rows.length) % rows.length;  // the list loops: past the last row is the first
 
