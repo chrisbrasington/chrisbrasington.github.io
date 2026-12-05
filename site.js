@@ -212,6 +212,7 @@
     const select = i => {
         clearTimeout(timer);
         closeZoom();
+        document.documentElement.classList.remove('lost-on');   // 404: picking anything puts the note away
         projects[active].classList.remove('is-active');
         active = i;
         projects[i].classList.add('is-active');
@@ -861,7 +862,18 @@
     new ResizeObserver(place).observe(list);
     // Open the tab named in the link (falls back to the first project; drops unknown/hidden ids)
     const start = tabFromUrl();
-    select(start);
+    // 404.html (same layout): the pane shows the "checked out" note and nothing is selected until you pick
+    // something; the address keeps the missing path, which the note's slip names
+    const lost = document.querySelector('.lost');
+    if (lost) {
+        let path = location.pathname;
+        try { path = decodeURI(path); } catch { /* keep it encoded */ }
+        lost.querySelector('.lost__path').textContent = path;
+        lost.querySelector('.lost__when').textContent = new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+        document.querySelector('.intro')?.after(lost);   // phones: right under the header
+        projects[active].classList.remove('is-active');
+        document.documentElement.classList.add('lost-on');
+    } else select(start);
     // ?tab=reading&wide=1 opens the wall already expanded (desktop; phones ignore it)
     if (projects[start] === reading && new URLSearchParams(location.search).get('wide') === '1') setWide(true, true);
     writeUrl = true;
@@ -871,7 +883,7 @@
         fillWall();
         pin?.setAttribute('aria-expanded', 'true');
     } else if (start !== HOME && !twoPane.matches) projects[start].scrollIntoView({ block: 'start' });  // phones: jump to its band
-    syncUrl();   // tidy the address: /books/ for the wall, drops a ?wide=1 that didn't apply
+    if (!lost) syncUrl();   // tidy the address: /books/ for the wall, drops a ?wide=1 that didn't apply
     document.documentElement.classList.remove('booting');   // laid out: show the page (see the <head> script)
     requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('ready')));
 })();

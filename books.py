@@ -5,8 +5,12 @@ Reads book notes (any .md tagged #book) and the series tracks in
 Views/reading-plan.json, then writes:
 
   reading/index.html        the page (static HTML, styled by reading/reading.css)
-  _data/reading.json        the wall of covers portfolio.py draws beside the name on the homepage
-  assets/books/             cover images as WebP + manifest.json
+  _data/reading.json        the wall of covers portfolio.py draws beside the name on the homepage,
+                            and ("share") the preview tags Jekyll puts on chrisincode.com/books/
+  assets/books/             cover images as WebP + manifest.json, and share.jpg (the /books/ preview card)
+
+/books/ itself is books/index.html: front matter only, rendering the homepage layout
+(_layouts/home.html) with the "share" tags. books.py never writes it.
 
 Every run is a full refresh. Covers are downloaded only when new or changed, and
 covers of books that left the page (deleted, tagged #hide, out of range) are removed.
