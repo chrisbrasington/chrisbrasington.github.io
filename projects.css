@@ -168,12 +168,19 @@ a.gallery__item { cursor: zoom-in; }
     touch-action: none;
     background: rgb(8 12 28 / 78%); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .wall-big[hidden] { display: none; }
-.wall-big img { object-fit: cover; border-radius: 6px;   /* site.js sizes it to fit */
+.wall-big img { display: block; object-fit: cover; border-radius: 6px;   /* site.js sizes it to fit */
     box-shadow: 0 20px 50px rgb(0 0 0 / 55%); }
+/* the finger tilts it and moves a light across it (site.js sets --rx/--ry/--gx/--gy) */
+.wall-big__card { position: relative; display: block; transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform .4s var(--ease); }
+.wall-big__card.is-leaning { transition-duration: .08s; }
+.wall-big__light { position: absolute; inset: 0; border-radius: 6px; pointer-events: none; opacity: 0; transition: opacity .3s;
+    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 30%), rgb(255 255 255 / 32%), transparent 55%); }
+.wall-big__card.is-leaning .wall-big__light { opacity: 1; }
 .wall-big.is-on { animation: big-in .25s var(--ease); }
-.wall-big.is-on img { animation: big-grow .3s var(--ease); }
-.wall-big.is-next img { animation: sheet-next .22s var(--ease); }
-.wall-big.is-prev img { animation: sheet-prev .22s var(--ease); }
+.wall-big.is-on .wall-big__card { animation: big-grow .3s var(--ease); }
+.wall-big.is-next .wall-big__card { animation: sheet-next .22s var(--ease); }
+.wall-big.is-prev .wall-big__card { animation: sheet-prev .22s var(--ease); }
 @keyframes big-in { from { opacity: 0; } }
 @keyframes big-grow { from { scale: .85; } }
 @media (min-width: 960px) and (hover: hover) { .wall-sheet, .wall-big { display: none !important; } }

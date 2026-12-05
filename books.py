@@ -65,6 +65,8 @@ SINCE = dt.date(2018, 1, 1)       # default start; override per run with --since
 SKIP_DIRS = {'journal', '.obsidian', '.git', '.trash', '_inbox', '.vault-scripts', 'Views'}
 SKIP_TRACKS = {'psychology'}     # reading-plan tracks that are reading lists, not series (lowercase names)
 COVER_WIDTHS = (200, 400)
+BIG_WIDTH = 800                  # one sharper copy for the portfolio's large-cover view on phones; kept out of the
+                                 # srcset so the wall's small covers never pick it (only when the source is wider than 400)
 STACK_MAX = 10                   # covers drawn in a stack before "+N"
 WALL_STACK = 5                   # a series tile on the portfolio's reading wall fans at least this many covers
 WALL_FAN_MAX = 10                # ...and at most this many (every read in the series, latest kept)
@@ -476,7 +478,8 @@ class Covers:
         return key in self.entries
 
     def files(self, key) -> list[Path]:
-        return [COVER_DIR / f'{key}-{w}.webp' for w in self.entries[key]['widths']]
+        e = self.entries[key]
+        return [COVER_DIR / f'{key}-{w}.webp' for w in e['widths'] + ([e['big']] if e.get('big') else [])]
 
     def fresh(self, book: Book) -> bool:
         e = self.entries.get(book.key)
@@ -506,6 +509,11 @@ class Covers:
             images.save_still(img, COVER_DIR / f'{book.key}-{w}.webp', graphic=False)
         top = widths[-1]
         self.entries[book.key] = {'url': book.cover_url, 'width': top, 'height': round(h0 * top / w0), 'widths': widths}
+        if w0 > top:
+            big = min(BIG_WIDTH, w0)
+            images.save_still(im if big == w0 else images.shrink(im, (big, round(h0 * big / w0))),
+                              COVER_DIR / f'{book.key}-{big}.webp', graphic=False)
+            self.entries[book.key]['big'] = big
         log(f'  + cover {book.key}')
         return True
 

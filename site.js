@@ -925,7 +925,27 @@
         const big = Object.assign(document.createElement('div'), { className: 'wall-big', hidden: true });
         big.setAttribute('aria-hidden', 'true');   // a bigger copy of a cover; the sheet says what it is
         const bigImg = Object.assign(document.createElement('img'), { alt: '', decoding: 'async' });
-        big.append(bigImg);
+        // the cover leans toward the finger with a soft light under it, like the mouse does on desktop
+        const card = Object.assign(document.createElement('span'), { className: 'wall-big__card' });
+        card.append(bigImg, Object.assign(document.createElement('span'), { className: 'wall-big__light' }));
+        big.append(card);
+        const still = matchMedia('(prefers-reduced-motion: reduce)');
+        const lean = t => {
+            if (still.matches) return;
+            const r = card.getBoundingClientRect();
+            const x = Math.max(-.5, Math.min(.5, (t.clientX - r.left) / r.width - .5));
+            const y = Math.max(-.5, Math.min(.5, (t.clientY - r.top) / r.height - .5));
+            card.classList.add('is-leaning');
+            card.style.setProperty('--rx', `${(-y * 16).toFixed(2)}deg`);
+            card.style.setProperty('--ry', `${(x * 20).toFixed(2)}deg`);
+            card.style.setProperty('--gx', `${((x + .5) * 100).toFixed(1)}%`);
+            card.style.setProperty('--gy', `${((y + .5) * 100).toFixed(1)}%`);
+        };
+        const unlean = () => { card.classList.remove('is-leaning'); ['--rx', '--ry'].forEach(k => card.style.removeProperty(k)); };
+        big.addEventListener('touchstart', e => lean(e.touches[0]), { passive: true });
+        big.addEventListener('touchmove', e => lean(e.touches[0]), { passive: true });
+        big.addEventListener('touchend', unlean, { passive: true });
+        big.addEventListener('touchcancel', unlean, { passive: true });
         document.body.append(big);
         let tapped = null;   // the tapped cover: a single tile, or one cover inside a series fan
         // moving: another book replaces this one (a swipe), so the large cover stays up
@@ -951,7 +971,8 @@
             bigImg.style.width = `${Math.round(w * k)}px`;
             bigImg.style.height = `${Math.round(h * k)}px`;
             bigImg.sizes = bigImg.style.width;
-            bigImg.srcset = img.srcset;
+            // the 800px copy when books.py has one (a wider source), alongside the wall's 200/400
+            bigImg.srcset = img.dataset.big ? `${img.srcset}, ${img.dataset.big} ${img.dataset.big.match(/-(\d+)\.webp$/)[1]}w` : img.srcset;
             big.hidden = false;
             big.classList.remove('is-on', 'is-next', 'is-prev');
             void big.offsetWidth;
@@ -990,7 +1011,7 @@
             sheet.classList.remove('is-on', 'is-next', 'is-prev');
             void sheet.offsetWidth;   // replay the slide-in for each book
             sheet.classList.add(dir > 0 ? 'is-next' : dir < 0 ? 'is-prev' : 'is-on');
-            if (!big.hidden) { if (!showBig(cover, dir)) big.hidden = true; return; }   // the page is behind it: no scrolling
+            if (!big.hidden && !showBig(cover, dir)) big.hidden = true;   // (the page behind still follows, below)
             // keep the cover in sight above the sheet (it covers the bottom of the screen): a swipe onto another
             // row, or a tap on a cover low on the screen, scrolls just enough. Up and down only: scrollIntoView
             // would also slide the page sideways to fit a fanned cover past the edge, and a clipped edge is fine.
