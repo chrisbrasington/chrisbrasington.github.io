@@ -299,6 +299,9 @@ ZOOM = ('<label class="wall-zoom" title="Cover size">'
         '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="4" width="6" height="8" rx="1"/></svg>'
         '<input type="range" min="100" max="280" step="10" value="150" aria-label="Cover size">'
         '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="1" width="11" height="14" rx="1.5"/></svg></label>')
+# a switch that regroups the wall by genre (books.py's "genre"), the genre read most recently first (site.js)
+GENRE = ('<label class="wall-genre" title="Group by genre"><input type="checkbox" role="switch">'
+         '<span class="wall-genre__track" aria-hidden="true"></span>Group by genre</label>')
 
 
 # Background of the reading wall (and the pin while it's selected). Midnight navy.
@@ -353,13 +356,13 @@ def render_reading(data: dict) -> str:
         else:
             inner = cover(keys[0]) if keys else f'<span class="tile__none">{text(t["title"])}</span>'
         # what the hover card shows (site.js reads these)
-        info = ''.join(f' data-{k}="{attr(t[k])}"' for k in ('series', 'count', 'book', 'author', 'when', 'desc') if t.get(k))
+        info = ''.join(f' data-{k}="{attr(t[k])}"' for k in ('series', 'count', 'book', 'author', 'when', 'desc', 'genre') if t.get(k))
         tiles.append(f'    <a class="{cls}"{marker} style="--i:{i}" href="{attr(url)}#{attr(t["id"])}" tabindex="-1" '
                      f'aria-label="{attr(t["title"])}"{info}>{inner}</a>')
     sg = summary.get('storygraph')
     friend = (f'<p class="wall-friend">{BOOK_ICON.replace("reading__book", "wall-friend__icon")}Friend me on StoryGraph '
               f'<a href="{attr(sg["url"])}"{ext(sg["url"])}>@{text(sg["user"])}</a></p>') if sg else ''
-    head = f'<div class="wall-head">{friend}{ZOOM}</div>'
+    head = f'<div class="wall-head">{friend}<div class="wall-tools">{ZOOM}{GENRE}</div></div>'
     return '\n'.join([
         f'<div class="reading" data-tab="reading" style="--pc:{READING_COLOR}">',
         f'    <a class="reading__pin" href="{attr(url)}" aria-label="What I\'m reading">{BOOK_ICON}'

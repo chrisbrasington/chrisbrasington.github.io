@@ -614,6 +614,45 @@
             document.querySelectorAll('.wall').forEach(fitWall);
         });
     }
+    // Group by genre: each genre's covers in a box of their own (data-genre, from books.py). The wall is newest
+    // first, so a group's first tile is its latest read, and the boxes follow that order: whatever is being read now
+    // leads. Books with no genre go last, under "Other". Year markers step aside; off puts everything back as built.
+    const genreSwitch = document.querySelector('.wall-genre input');
+    if (genreSwitch) {
+        const wall = genreSwitch.closest('.wall');
+        const tiles = [...wall.querySelectorAll('.tile')];
+        const marked = tiles.filter(t => t.classList.contains('tile--year'));
+        genreSwitch.checked = false;   // like the slider, every visit starts as built
+        genreSwitch.addEventListener('change', () => {
+            wall.querySelectorAll('.wall-group').forEach(g => g.remove());
+            const on = genreSwitch.checked;
+            marked.forEach(t => t.classList.toggle('tile--year', !on));
+            wall.classList.toggle('is-grouped', on);
+            if (on) {
+                const groups = new Map();
+                tiles.forEach(t => {
+                    const g = t.dataset.genre || '';
+                    if (!groups.has(g)) groups.set(g, []);
+                    groups.get(g).push(t);
+                });
+                const other = groups.get('');
+                groups.delete('');
+                if (other) groups.set('', other);   // no genre: last, whatever its dates
+                wall.append(...[...groups].map(([g, ts]) => {
+                    const box = document.createElement('section');
+                    box.className = 'wall-group';
+                    box.dataset.genre = g || 'Other';
+                    box.setAttribute('aria-label', g || 'Other');
+                    box.append(...ts);
+                    return box;
+                }));
+            } else {
+                wall.append(...tiles);   // after the head, which stays first
+            }
+            wall.scrollTop = 0;
+            fitWall(wall);
+        });
+    }
     // Tell the browser how wide a cover is really drawn, so it loads the 200px file at the default size and
     // only fetches the 400px one once zoomed in (or on a high-density screen). Rounded up to 20px steps so
     // dragging the slider doesn't rewrite every image on each pixel; a browser never swaps back to a smaller file.
@@ -669,47 +708,50 @@
         const W = wall.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight),
               H = wall.clientHeight - parseFloat(pad.paddingTop) - parseFloat(pad.paddingBottom) - (head ? head.offsetHeight : 0);
         if (!W || !wall.clientWidth) return;
-        if (!twoPane.matches) {   // phones: CSS picks the columns; only fold a series that would start in the last one
-            const tracks = getComputedStyle(wall).gridTemplateColumns.split(' ');
-            const cols = tracks.length;
-            setSizes(wall, parseFloat(tracks[0]) || 120);
-            const cellW = parseFloat(tracks[0]) || 0, gapX = parseFloat(getComputedStyle(wall).columnGap) || 0;
+        // grouped by genre, each box is its own grid (same columns, a little narrower) that starts at column one
+        const boxes = [...wall.querySelectorAll('.wall-group')];
+        const runs = boxes.length ? boxes.map(g => [...g.querySelectorAll('.tile')]) : [[...wall.querySelectorAll('.tile')]];
+        const bs = boxes.length && getComputedStyle(boxes[0]);
+        const inset = bs ? ['paddingLeft', 'paddingRight', 'borderLeftWidth', 'borderRightWidth'].reduce((t, k) => t + parseFloat(bs[k]), 0) : 0,
+              insetY = bs ? ['paddingTop', 'paddingBottom', 'borderTopWidth', 'borderBottomWidth'].reduce((t, k) => t + parseFloat(bs[k]), 0) : 0;
+        // keep reading order exact: a series that would start in the last column takes one cell, not two
+        const fold = (cols, cellW, gapX) => runs.forEach(run => {
             let at = 0;
-            wall.querySelectorAll('.tile').forEach(el => {
+            run.forEach(el => {
                 const series = el.classList.contains('tile--series');
                 const narrow = series && at % cols === cols - 1;
                 el.classList.toggle('tile--narrow', narrow);
                 yearLine(el, at % cols, cols, cellW, gapX);
                 at += series && !narrow ? 2 : 1;
             });
+        });
+        if (!twoPane.matches) {   // phones: CSS picks the columns; only fold a series that would start in the last one
+            const grid = boxes[0] || wall;
+            const tracks = getComputedStyle(grid).gridTemplateColumns.split(' ');
+            setSizes(wall, parseFloat(tracks[0]) || 120);
+            fold(tracks.length, parseFloat(tracks[0]) || 0, parseFloat(getComputedStyle(grid).columnGap) || 0);
             return;
         }
         if (!H) return;
-        const tiles = [...wall.querySelectorAll('.tile')];
-        const cells = tiles.reduce((t, el) => t + (el.classList.contains('tile--series') ? 2 : 1), 0);
+        const cellsOf = run => run.reduce((t, el) => t + (el.classList.contains('tile--series') ? 2 : 1), 0);
+        const counts = runs.map(cellsOf), cells = Math.max(...counts, 0);
+        const Wi = W - inset;   // the width the covers get (inside the boxes, when grouped)
         const gap = Math.round(Math.min(14, Math.max(6, W / 110)));
         const rowGap = gap + 16;   // room for the year labels
         let cols = 2;
         for (let c = 2; c <= cells; c++) {
             cols = c;
-            const w = (W - gap * (c - 1)) / c;
-            if (Math.ceil(cells / c) * (w * 1.5 + rowGap) <= H) break;
+            const w = (Wi - gap * (c - 1)) / c;
+            const rows = counts.reduce((t, n) => t + Math.ceil(n / c), 0);
+            if (rows * (w * 1.5 + rowGap) + boxes.length * insetY <= H) break;
         }
-        cols = Math.max(2, Math.min(cols, Math.floor((W + gap) / (coverMin + gap))));
-        // keep reading order exact: a series that would start in the last column takes one cell, not two
-        const cellW = (W - gap * (cols - 1)) / cols;
-        let at = 0;
-        tiles.forEach(el => {
-            const series = el.classList.contains('tile--series');
-            const narrow = series && at % cols === cols - 1;
-            el.classList.toggle('tile--narrow', narrow);
-            yearLine(el, at % cols, cols, cellW, gap);
-            at += series && !narrow ? 2 : 1;
-        });
+        cols = Math.max(2, Math.min(cols, Math.floor((Wi + gap) / (coverMin + gap))));
+        const cellW = (Wi - gap * (cols - 1)) / cols;
+        fold(cols, cellW, gap);
         wall.style.setProperty('--row-gap', rowGap + 'px');
         wall.style.setProperty('--cols', cols);
         wall.style.setProperty('--gap', gap + 'px');
-        setSizes(wall, (W - gap * (cols - 1)) / cols);
+        setSizes(wall, cellW);
         // bigger covers fan out further on hover (1 at the default size)
         wall.style.setProperty('--fan', Math.max(1, ((W - gap * (cols - 1)) / cols / MIN_COVER) ** 1.5).toFixed(2));
     };

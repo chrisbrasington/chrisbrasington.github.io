@@ -63,6 +63,7 @@ DEFAULT_VAULT = Path(os.environ.get('OBSIDIAN_VAULT', '~/obsidian')).expanduser(
 PLAN_FILE = 'Views/reading-plan.json'
 SINCE = dt.date(2018, 1, 1)       # default start; override per run with --since YEAR
 SKIP_DIRS = {'journal', '.obsidian', '.git', '.trash', '_inbox', '.vault-scripts', 'Views'}
+GENRES = ('fantasy', 'horror', 'sci-fi', 'psychology', 'non-fiction', 'contemporary-fiction', 'light-novel')   # tags that count as a genre; a book's first one wins (genres.py sets them)
 SKIP_TRACKS = {'psychology'}     # reading-plan tracks that are reading lists, not series (lowercase names)
 COVER_WIDTHS = (200, 400)
 BIG_WIDTH = 800                  # one sharper copy for the portfolio's large-cover view on phones; kept out of the
@@ -87,11 +88,12 @@ class BookError(Exception):
 
 # ---------------------------------------------------------------- vault
 class Book:
-    def __init__(self, path: Path, fm: dict, tags: set[str]):
+    def __init__(self, path: Path, fm: dict, tags: list[str]):
         self.path = path
         self.name = path.stem                     # note name, as reading-plan.json refers to it
         self.key = images.slug(self.name)
-        self.tags = tags
+        self.tag_list = tags                      # in note order: frontmatter first, then #tags in the body
+        self.tags = set(tags)
         self.title = str(fm.get('title') or self.name).strip()
         self.author = author_of(fm)
         self.completed = to_date(fm.get('completed'))
@@ -104,6 +106,11 @@ class Book:
         self.order = to_number(fm.get('order'))
         self.series_num = to_number(fm.get('seriesSort', fm.get('series_number')))
         self.sort = to_number(fm.get('sort'))      # manual order for "Reading now" (lowest first)
+
+    @property
+    def genre(self) -> str:
+        """The first tag that is a known genre (book, read, fiction, series tags... are skipped), or ''."""
+        return next((t for t in self.tag_list if t in GENRES), '')
 
     @property
     def hidden(self):
@@ -178,13 +185,14 @@ def cover_url_of(fm) -> str | None:
     return None
 
 
-def tags_of(fm: dict, body: str) -> set[str]:
+def tags_of(fm: dict, body: str) -> list[str]:
+    """Tags in order (frontmatter, then the body), lowercase, each once."""
     raw = fm.get('tags') or []
     if isinstance(raw, str):
         raw = re.split(r'[,\s]+', raw)
-    tags = {str(t).strip().lstrip('#').lower() for t in raw if t}
-    tags |= {t.lower() for t in re.findall(r'(?<![\w#/])#([\w/-]+)', body)}
-    return tags
+    tags = [str(t).strip().lstrip('#').lower() for t in raw if t]
+    tags += [t.lower() for t in re.findall(r'(?<![\w#/])#([\w/-]+)', body)]
+    return list(dict.fromkeys(t for t in tags if t))
 
 
 FM_RE = re.compile(r'\A---\r?\n(.*?)\r?\n---\s*(?:\r?\n|\Z)', re.S)
@@ -292,6 +300,11 @@ class Series:
         return any(b.reading for b in self.current)
 
     @property
+    def genre(self) -> str:
+        """The current book's genre, else the first one found across the series."""
+        return next((b.genre for b in self.current + self.members if b.genre), '')
+
+    @property
     def anchor(self):
         """Date that files the block: latest finish of a book read in the window."""
         dates = [b.completed for b in self.members if b.in_window and b.completed]
@@ -339,6 +352,15 @@ class Single:
     @property
     def anchor(self):
         return self.book.completed
+
+    @property
+    def genre(self) -> str:
+        return self.book.genre
+
+
+def genre_label(tag: str) -> str:
+    """sci-fi -> Sci-Fi; '' stays '' (the wall files it under Other)"""
+    return '-'.join(w.capitalize() for w in tag.split('-'))
 
 
 def build_entries(books: list[Book], series: list[Series]):
@@ -747,7 +769,7 @@ def summary(now, done, per_year) -> dict:
         if isinstance(e, Single):
             b = e.book
             wall.append({'id': f'b-{b.key}', 'title': b.title, 'keys': [b.key], 'reading': e.reading, 'year': year,
-                         **about(b)})
+                         'genre': genre_label(e.genre), **about(b)})
         else:
             # every book of the series you've read, whenever (SINCE only decides which series show up),
             # the latest (or the one being read) on top; past WALL_FAN_MAX the oldest drop off
@@ -760,7 +782,7 @@ def summary(now, done, per_year) -> dict:
                 ahead = [b.key for b in e.ahead if b.cover_url]
             wall.append({'id': series_id(e), 'title': f'{e.name}: {e.current[0].title}', 'series': e.name,
                          'count': f'{e.read_count}/{e.total}', 'keys': read, 'ahead': ahead, 'reading': e.reading,
-                         'year': year, **about(e.current[0]),
+                         'year': year, 'genre': genre_label(e.genre), **about(e.current[0]),
                          # per-cover details, so the hover card can follow the mouse across the fan
                          'books': {k: about(by_key[k]) for k in read}
                                   | {k: {**about(by_key[k]), 'when': 'Up next' if i == 0 else 'Not read yet'}

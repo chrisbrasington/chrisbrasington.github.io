@@ -230,6 +230,29 @@ a.gallery__item { cursor: zoom-in; }
 .wall-zoom svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; }
 .wall-zoom input { width: clamp(100px, 10vw, 160px); accent-color: var(--pi); cursor: pointer; }
 @media (min-width: 960px) and (hover: hover) { .wall-zoom { display: flex; } }
+.wall-tools { display: flex; align-items: center; gap: 24px; }
+/* genre switch: regroups the wall by genre (site.js); phones get it too */
+/* same type as the StoryGraph line beside it */
+.wall-genre { display: flex; align-items: center; gap: 10px; font-size: clamp(1.125rem, 1.35vw, 1.5rem); font-weight: 550;
+    color: var(--pi); opacity: .92; cursor: pointer; transition: opacity .2s; }
+.wall-genre:hover, .wall-genre:focus-within { opacity: 1; }
+.wall-genre input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.wall-genre__track { position: relative; flex: none; width: 1.75em; height: 1em; border-radius: 99px; border: 1.6px solid currentColor; transition: background .2s; }
+.wall-genre__track::after { content: ''; position: absolute; top: .12em; left: .12em; width: calc(1em - .24em - 3.2px); aspect-ratio: 1; border-radius: 50%;
+    background: currentColor; transition: translate .2s var(--ease); }
+.wall-genre input:checked + .wall-genre__track { background: rgb(255 255 255 / 22%); }
+.wall-genre input:checked + .wall-genre__track::after { translate: .75em 0; }
+.wall-genre input:focus-visible + .wall-genre__track { outline: 2px solid currentColor; outline-offset: 2px; }
+/* grouped by genre: each genre's covers in an outlined box of their own, its name large on the top edge */
+.wall-group { grid-column: 1 / -1; position: relative; display: grid; grid-template-columns: repeat(var(--cols, 8), minmax(0, 1fr));
+    gap: var(--gap, 10px); margin-top: 22px; padding: clamp(30px, 3vw, 42px) 14px 14px;
+    border: 1.5px solid rgb(255 255 255 / 40%); border-radius: 14px; }
+.wall-group::before { content: attr(data-genre); position: absolute; top: 0; left: 18px; translate: 0 -50%; padding: 0 12px;
+    background: var(--pc); white-space: nowrap; font-size: clamp(1.75rem, 2.6vw, 2.75rem); line-height: 1; font-weight: 800;
+    letter-spacing: .02em; color: #fff; text-shadow: 0 1px 8px rgb(0 0 0 / 35%); }
+.reading.is-active .wall-group { animation: tile-in .4s var(--ease) backwards; }
+.reading-mobile .wall-group { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; padding: 30px 10px 10px; }
+.reading-mobile .wall-group::before { font-size: 1.75rem; left: 12px; }
 
 /* a series that would start in the last column folds into one cell instead of leaving a hole */
 .tile--series.tile--narrow { grid-column: span 1; aspect-ratio: 2 / 3; }
