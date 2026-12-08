@@ -676,6 +676,7 @@
             flying.forEach(f => f.cancel());   // positions are measured without any flight in progress
             flying = [];
             const calm = instant || matchMedia('(prefers-reduced-motion: reduce)').matches;
+            endFill(wall);
             const before = calm ? null : tiles.map(t => t.getBoundingClientRect()), viewBefore = calm ? null : view();
             wall.querySelectorAll('.wall-group').forEach(g => g.remove());
             marked.forEach(t => t.classList.toggle('tile--year', !on));
@@ -734,8 +735,9 @@
             if (run !== fillRun) return;
             if (k >= tiles.length) { setTimeout(() => run === fillRun && wall.classList.remove('is-filling'), 500); return; }
             const tile = tiles[k];
-            const view = wall.getBoundingClientRect(), r = tile.getBoundingClientRect();
-            const seen = r.bottom > view.top && r.top < view.bottom;
+            // what's on screen: the wall scrolls on the desktop, the page does on phones
+            const w = wall.getBoundingClientRect(), r = tile.getBoundingClientRect();
+            const seen = r.bottom > Math.max(w.top, 0) && r.top < Math.min(w.bottom, innerHeight);
             const go = () => {
                 if (run !== fillRun || tile.classList.contains('is-in')) return;
                 tile.classList.add('is-in');
@@ -752,6 +754,12 @@
             setTimeout(go, 1200);
         };
         next();
+    };
+    // stop a fill part way and show every cover (regrouping moves covers the fill hasn't reached into view)
+    const endFill = wall => {
+        fillRun++;
+        wall.querySelectorAll('.tile').forEach(t => t.classList.add('is-in'));
+        wall.classList.remove('is-filling');
     };
     // a year marker's hairline runs from its cover to the end of the last column, not on into the pane's margin
     const yearLine = (el, col, cols, cellW, gap) => {
