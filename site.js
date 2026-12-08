@@ -225,10 +225,11 @@
     };
 
     // Shareable links: the selected project lives in ?tab=ID, and the reading wall shows as /books/
-    // (?wide=1 when expanded). That page (written by books.py) carries the book preview card for Discord
+    // (?wide=1 when expanded, &group=genre when grouped by genre). That page (written by books.py) carries the book preview card for Discord
     // and texts, then opens the wall here, so copying the address bar shares the card. replaceState (not
     // push) so browsing the list doesn't flood the back button. Opened from a file, only ?tab= is used.
     let writeUrl = false;
+    let grouped = false, groupWall = null;   // the wall grouped by genre (set up beside the zoom slider)
     const syncUrl = () => {
         if (!writeUrl) return;
         const onWall = !!reading && (twoPane.matches ? projects[active] === reading
@@ -240,11 +241,13 @@
             url.search = '';
             url.pathname = onWall ? '/books/' : '/';
             if (onWall && wide) url.searchParams.set('wide', '1');
+            if (onWall && grouped) url.searchParams.set('group', 'genre');
             if (!onWall && tab) url.searchParams.set('tab', tab);
         } else {
-            ['tab', 'wide'].forEach(k => url.searchParams.delete(k));
+            ['tab', 'wide', 'group'].forEach(k => url.searchParams.delete(k));
             if (tab) url.searchParams.set('tab', tab);
             if (onWall && wide) url.searchParams.set('wide', '1');
+            if (onWall && grouped) url.searchParams.set('group', 'genre');
         }
         if (url.href !== location.href) try { history.replaceState(null, '', url); } catch { /* some browsers on file:// */ }
     };
@@ -622,10 +625,59 @@
         const wall = genreSwitch.closest('.wall');
         const tiles = [...wall.querySelectorAll('.tile')];
         const marked = tiles.filter(t => t.classList.contains('tile--year'));
-        genreSwitch.checked = false;   // like the slider, every visit starts as built
-        genreSwitch.addEventListener('change', () => {
+        genreSwitch.checked = false;   // as built, unless the address says otherwise (?group=genre, at the bottom)
+        // The shuffle: every cover lifts off with a little tilt and flies to its new place, genre by genre, while
+        // the boxes draw in around them (and back to the timeline when switched off). Only covers in view fly;
+        // ones arriving from out of view drop in. A second click mid-shuffle starts from where things are.
+        let flying = [];
+        const view = () => {
+            const r = wall.getBoundingClientRect();
+            return twoPane.matches ? r : { top: 0, bottom: innerHeight };   // phones: the page scrolls, not the wall
+        };
+        const shuffle = (before, viewBefore) => {
+            const after = tiles.map(t => t.getBoundingClientRect()), viewAfter = view();
+            const seen = (r, v) => r.width && r.bottom > v.top && r.top < v.bottom;
+            const groupOf = new Map();
+            wall.querySelectorAll('.wall-group').forEach((g, gi) => {
+                g.querySelectorAll('.tile').forEach((t, i) => groupOf.set(t, [gi, i]));
+                // only the outline and the name fade in: the box's covers are mid-flight inside it
+                const timing = { duration: 500, delay: 200 + gi * 90, easing: 'cubic-bezier(.2, .8, .2, 1)', fill: 'backwards' };
+                flying.push(g.animate([{ borderColor: 'transparent' }, {}], timing),
+                            g.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }],
+                                      { ...timing, pseudoElement: '::before' }));
+            });
+            let order = 0;
+            tiles.forEach((el, k) => {
+                const a = before[k], n = after[k];
+                if (!seen(n, viewAfter)) return;   // lands out of view: no need to fly
+                const [gi, i] = groupOf.get(el) || [0, order];
+                order++;
+                const delay = Math.min(gi * 90 + i * 22, 700);
+                if (!seen(a, viewBefore) || !n.width) {   // came from out of view: drop into place
+                    flying.push(el.animate([{ opacity: 0, transform: 'translateY(-24px) scale(.85)' }, { opacity: 1, transform: 'none' }],
+                        { duration: 500, delay: delay + 200, easing: 'cubic-bezier(.2, .8, .2, 1)', fill: 'backwards' }));
+                    return;
+                }
+                const dx = a.left - n.left, dy = a.top - n.top, sx = a.width / n.width, sy = a.height / n.height;
+                const tilt = (k * 37 % 9) - 4;   // -4..4 degrees, the same each time
+                el.style.zIndex = 5;
+                const f = el.animate([
+                    { transformOrigin: '0 0', transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})` },
+                    { transformOrigin: '0 0', offset: .45, boxShadow: '0 22px 40px rgb(0 0 0 / 45%)',
+                      transform: `translate(${dx * .5}px, ${dy * .5 - 36}px) scale(${(sx + 1) / 2 * 1.06}, ${(sy + 1) / 2 * 1.06}) rotate(${tilt}deg)` },
+                    { transformOrigin: '0 0', transform: 'none' },
+                ], { duration: 720, delay, easing: 'cubic-bezier(.45, 0, .2, 1)', fill: 'backwards' });
+                f.finished.then(() => el.style.removeProperty('z-index'), () => el.style.removeProperty('z-index'));
+                flying.push(f);
+            });
+        };
+        groupWall = (on, instant) => {
+            genreSwitch.checked = grouped = on;
+            flying.forEach(f => f.cancel());   // positions are measured without any flight in progress
+            flying = [];
+            const calm = instant || matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const before = calm ? null : tiles.map(t => t.getBoundingClientRect()), viewBefore = calm ? null : view();
             wall.querySelectorAll('.wall-group').forEach(g => g.remove());
-            const on = genreSwitch.checked;
             marked.forEach(t => t.classList.toggle('tile--year', !on));
             wall.classList.toggle('is-grouped', on);
             if (on) {
@@ -651,7 +703,10 @@
             }
             wall.scrollTop = 0;
             fitWall(wall);
-        });
+            if (before) shuffle(before, viewBefore);
+            syncUrl();   // /books/?group=genre
+        };
+        genreSwitch.addEventListener('change', () => groupWall(genreSwitch.checked));
     }
     // Tell the browser how wide a cover is really drawn, so it loads the 200px file at the default size and
     // only fetches the 400px one once zoomed in (or on a high-density screen). Rounded up to 20px steps so
@@ -1136,6 +1191,8 @@
     } else select(start);
     // ?tab=reading&wide=1 opens the wall already expanded (desktop; phones ignore it)
     if (projects[start] === reading && new URLSearchParams(location.search).get('wide') === '1') setWide(true, true);
+    // ?group=genre opens the wall grouped by genre
+    if (projects[start] === reading && new URLSearchParams(location.search).get('group') === 'genre') groupWall?.(true, true);
     writeUrl = true;
     // phones / touch screens: ?tab=reading opens the wall in place of the project list (header stays in view)
     if (projects[start] === reading && !twoPane.matches) {
@@ -1143,7 +1200,7 @@
         fillWall();
         pin?.setAttribute('aria-expanded', 'true');
     } else if (start !== HOME && !twoPane.matches) projects[start].scrollIntoView({ block: 'start' });  // phones: jump to its band
-    if (!lost) syncUrl();   // tidy the address: /books/ for the wall, drops a ?wide=1 that didn't apply
+    if (!lost) syncUrl();   // tidy the address: /books/ for the wall, drops a ?wide=1 or ?group= that didn't apply
     document.documentElement.classList.remove('booting');   // laid out: show the page (see the <head> script)
     requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('ready')));
 })();

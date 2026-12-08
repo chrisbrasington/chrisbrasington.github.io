@@ -250,7 +250,6 @@ a.gallery__item { cursor: zoom-in; }
 .wall-group::before { content: attr(data-genre); position: absolute; top: 0; left: 18px; translate: 0 -50%; padding: 0 12px;
     background: var(--pc); white-space: nowrap; font-size: clamp(1.75rem, 2.6vw, 2.75rem); line-height: 1; font-weight: 800;
     letter-spacing: .02em; color: #fff; text-shadow: 0 1px 8px rgb(0 0 0 / 35%); }
-.reading.is-active .wall-group { animation: tile-in .4s var(--ease) backwards; }
 .reading-mobile .wall-group { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; padding: 30px 10px 10px; }
 .reading-mobile .wall-group::before { font-size: 1.75rem; left: 12px; }
 
