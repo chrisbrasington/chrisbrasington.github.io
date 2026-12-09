@@ -40,23 +40,6 @@
               "url_label": "dmns.org"
             },
             {
-              "id": "learning-portal",
-              "visible": true,
-              "title": "Learning Portal",
-              "image": "learningwizard",
-              "alt": "DMNS School Programs portal",
-              "tech": [
-                "C#",
-                "Blazor",
-                "Umbraco",
-                "OIDC",
-                "Azure DevOps"
-              ],
-              "desc": "Booking and invoicing for schools and teachers across the Denver area.",
-              "url": "https://learning.dmns.org",
-              "url_label": "learning.dmns.org"
-            },
-            {
               "id": "enterprise-ci-cd",
               "visible": true,
               "title": "Enterprise CI/CD",
@@ -108,6 +91,23 @@
               "desc": "A roving science outreach program.",
               "url": "https://www.cbsnews.com/colorado/news/curiosity-cruiser-museum-wheels-kids-colorado/",
               "url_label": "CBS News"
+            },
+            {
+              "id": "learning-portal",
+              "visible": true,
+              "title": "Learning Portal",
+              "image": "learningwizard",
+              "alt": "DMNS School Programs portal",
+              "tech": [
+                "C#",
+                "Blazor",
+                "Umbraco",
+                "OIDC",
+                "Azure DevOps"
+              ],
+              "desc": "Booking and invoicing for schools and teachers across the Denver area.",
+              "url": "https://learning.dmns.org",
+              "url_label": "learning.dmns.org"
             }
           ],
           "shots": []
