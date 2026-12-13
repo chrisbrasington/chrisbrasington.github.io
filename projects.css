@@ -55,7 +55,7 @@ a:focus-visible, .row:focus-visible { outline: 3px solid currentColor; outline-o
 
 .intro { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 18px; padding-top: 40px; }
 .intro__avatar { display: block; width: fit-content; border-radius: 50%; }   /* links home, like the name */
-.intro__avatar img { width: 72px; height: 72px; border-radius: 50%; }
+.intro__avatar img { width: 72px; height: 72px; max-width: none; border-radius: 50%; }   /* fixed size: never squashed into an oval */
 .intro__text { grid-column: 1 / -1; margin-top: 18px; font-size: 1.125rem; line-height: 1.4; color: var(--quiet); text-wrap: balance; }
 h1 { font-size: clamp(2rem, 8vw, 2.75rem); line-height: 1; font-weight: 800; font-stretch: 112%; letter-spacing: -.025em; }
 .home-link { color: inherit; text-decoration: none; }   /* the name goes home; no link styling */
@@ -468,6 +468,7 @@ img.lightbox__img[style*="--w"] {
     .intro, .project-group > h3, footer { margin-inline: 0; }
     .intro { padding: clamp(20px, 3.4vh, 44px) 24px 0 0; }
     .intro__avatar img { width: 64px; height: 64px; }
+    .side { container: side / inline-size; }   /* width is set by --side, so containment is safe */
     /* scales with the sidebar so a one-sentence intro stays on one line */
     .intro__text { margin-top: clamp(12px, 1.8vh, 20px); font-size: clamp(.9375rem, 1.05vw, 1.125rem); }
     .project-group > h3 { padding: clamp(10px, 2vh, 26px) 0 clamp(2px, .6vh, 8px); }
@@ -718,6 +719,10 @@ img.lightbox__img[style*="--w"] {
     .live__arrow path { stroke-dasharray: 50; stroke-dashoffset: 50; animation: draw .25s .05s var(--ease) forwards; }
     .live__arrow path + path { animation-delay: .3s; animation-duration: .12s; }
     @keyframes live-nudge { 50% { transform: translateX(5px); } }
+}
+/* tall windows use the big name; in a narrow sidebar it leaves no room, so the avatar steps aside */
+@media (min-width: 960px) and (hover: hover) and (min-height: 801px) {
+    @container side (max-width: 490px) { .intro__avatar { display: none; } }
 }
 @media (min-width: 960px) and (hover: hover) and (max-height: 800px) {
     h1 { font-size: 2.25rem; }
