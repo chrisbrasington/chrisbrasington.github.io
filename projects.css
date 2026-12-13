@@ -476,6 +476,15 @@ img.lightbox__img[style*="--w"] {
     footer .fine { flex-basis: 100%; }
     .js .hint { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 0; font-size: .875rem; color: var(--quiet); }
     .hint span { display: inline-flex; align-items: center; gap: 4px; }
+    /* embed tabs (site.js sets the classes): Right goes into the site instead of the images, and once the
+       keyboard is in there, Escape comes back */
+    /* all three share one slot, as wide as the widest, so "click around" never moves */
+    .hint .hint__swap { display: inline-grid; }
+    .hint__swap > span { grid-area: 1 / 1; }
+    .hint__swap > .hint__back { justify-self: end; }   /* ends where "into site" ends */
+    .hint .hint__site, .hint .hint__back, .embed-tab .hint .hint__images, .embed-in .hint .hint__site { visibility: hidden; }
+    .embed-tab:not(.embed-in) .hint .hint__site, .embed-in .hint .hint__back { visibility: visible; }
+    .hint__ghost { visibility: hidden; }   /* keeps the left key's space, so → stays where it is in "←→ images" */
     .hint__mouse { width: 14px; height: 20px; fill: none; stroke: var(--ink); stroke-width: 1.5; }
     .hint kbd {
         display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 4px;

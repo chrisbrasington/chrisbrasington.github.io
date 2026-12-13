@@ -227,6 +227,18 @@
     const preloads = [...document.querySelectorAll('.plate--preload')];
     const syncPreload = () => preloads.forEach(p => { p.inert = !p.closest('.project').classList.contains('is-active'); });
     let entered = null;   // the embed frame Right handed the keyboard to (see RELAY below)
+    // the footer's key hints: on an embed tab "→ into site", and "esc portfolio" once the keyboard is in the
+    // site (handed over by Right, or clicked into: the frame is then this page's focused element)
+    const syncHint = () => {
+        const frame = twoPane.matches && projects[active].querySelector('.plate--embed > iframe');
+        const root = document.documentElement.classList;
+        root.toggle('embed-tab', !!frame);
+        root.toggle('embed-in', !!frame && (entered === frame || document.activeElement === frame));
+    };
+    document.addEventListener('focusin', () => setTimeout(syncHint));
+    addEventListener('blur', () => setTimeout(syncHint));
+    addEventListener('focus', () => setTimeout(syncHint));
+    twoPane.addEventListener('change', syncHint);
     const select = i => {
         clearTimeout(timer);
         entered = null;
@@ -243,9 +255,11 @@
         syncUrl();
         syncPreload();
         loadEmbeds();
+        syncHint();
     };
     syncPreload();
     loadEmbeds();
+    syncHint();
 
     // Shareable links: the selected project lives in ?tab=ID, and the reading wall shows as /books/
     // (?wide=1 when expanded, &group=genre when grouped by genre). That page (written by books.py) carries the book preview card for Discord
@@ -288,6 +302,7 @@
         const frame = projects[active].querySelector('.plate--embed > iframe');
         if (!frame || e.source !== frame.contentWindow) return;
         entered = null;
+        syncHint();
         window.focus();
         rows[active].focus();
     });
@@ -301,7 +316,7 @@
     const relayKey = (frame, key) => {
         try { frame.contentWindow?.postMessage({ type: 'portfolio:key', key }, new URL(frame.dataset.src).origin); } catch { /* not loaded */ }
     };
-    addEventListener('pointerdown', () => { entered = null; }, true);
+    addEventListener('pointerdown', () => { entered = null; setTimeout(syncHint); }, true);
 
     // Links to another view of this page (./books, /books/, /?tab=ID, like Obsidian's) switch the preview
     // in place, as picking it from the list would, instead of loading the page again
@@ -505,6 +520,7 @@
                 frame.contentWindow?.focus();
                 relayKey(frame, 'ArrowRight');
                 entered = frame;
+                syncHint();
                 return;
             }
             const first = projects[active].querySelector('[data-zoom]');
