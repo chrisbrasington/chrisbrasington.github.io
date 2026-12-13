@@ -1366,6 +1366,22 @@
     let moved = false;
     ['wheel', 'touchstart', 'keydown'].forEach(t => addEventListener(t, () => { moved = true; }, { once: true, passive: true }));
     addEventListener('load', () => moved || requestAnimationFrame(toTop), { once: true });
+    // Desktop: once the page has loaded, fetch the hidden tabs' lazy images one tab at a time, top to bottom,
+    // so a tab's preview is ready when it slides in. (Hidden previews are display:none, so lazy ones would
+    // otherwise wait until opened.) Phones scroll through every band and keep the browser's own lazy loading;
+    // the reading wall's covers are sized as the wall is laid out, so they're left to it too.
+    addEventListener('load', async () => {
+        if (!twoPane.matches || navigator.connection?.saveData) return;
+        for (const p of projects) {
+            if (p === reading) continue;
+            const imgs = [...p.querySelectorAll('img[loading="lazy"]')];
+            imgs.forEach(img => { img.loading = 'eager'; });
+            await Promise.all(imgs.map(img => img.complete ? null : new Promise(done => {
+                img.addEventListener('load', done, { once: true });
+                img.addEventListener('error', done, { once: true });
+            })));
+        }
+    }, { once: true });
     const start = tabFromUrl();
     // 404.html (same layout): the pane shows the "checked out" note and nothing is selected until you pick
     // something; the address keeps the missing path, which the note's slip names
