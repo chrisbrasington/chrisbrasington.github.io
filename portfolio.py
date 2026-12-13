@@ -269,9 +269,11 @@ class Renderer:
         elif t.get('shots'):
             body += self.gallery(t['shots'])
         if embed:
-            # loading="lazy": a hidden pane doesn't fetch the site until it's opened. embed_load=eager fetches it
-            # with the page, and keeps the pane laid out (transparent) while hidden, so it's drawn and ready on open
-            body.append(f'<iframe src="{attr(t["url"])}" title="{attr(t["name"])}" '
+            # data-src: site.js sets src only on the desktop layout, so phones (which show the normal preview)
+            # never download the site. loading="lazy": a hidden pane doesn't fetch it until it's opened.
+            # embed_load=eager fetches it with the page, and keeps the pane laid out (transparent) while hidden,
+            # so it's drawn and ready on open
+            body.append(f'<iframe data-src="{attr(t["url"])}" title="{attr(t["name"])}" '
                         f'loading="{"eager" if t.get("embed_load") == "eager" else "lazy"}" '
                         f'referrerpolicy="strict-origin-when-cross-origin"></iframe>')
         lines += ['        ' + l for l in body]

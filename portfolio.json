@@ -113,7 +113,8 @@
             }
           ],
           "shots": [],
-          "card_size": "small"
+          "card_size": "small",
+          "embed": "false"
         },
         {
           "id": "mitek",

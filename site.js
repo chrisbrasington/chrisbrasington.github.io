@@ -209,6 +209,17 @@
             : rows[active].getBoundingClientRect().top - list.getBoundingClientRect().top;
         cursor.style.setProperty('--y', y + 'px');
     };
+    // Embeds (embed=true) are desktop only: the iframe gets its src (from data-src) only on the two-pane layout,
+    // so phones, which show the normal preview, never download the site. loading="eager" frames load at once;
+    // lazy ones when their tab is first opened (the browser's own lazy loading doesn't hold for a src set here)
+    const embedFrames = [...document.querySelectorAll('.plate--embed > iframe[data-src]')];
+    const loadEmbeds = () => {
+        if (!twoPane.matches) return;
+        embedFrames.forEach(f => {
+            if (!f.getAttribute('src') && (f.loading === 'eager' || f.closest('.project').classList.contains('is-active'))) f.src = f.dataset.src;
+        });
+    };
+    twoPane.addEventListener('change', loadEmbeds);
     // embed_load=eager panes stay laid out while hidden (projects.css); inert keeps Tab and screen readers out of them
     const preloads = [...document.querySelectorAll('.plate--preload')];
     const syncPreload = () => preloads.forEach(p => { p.inert = !p.closest('.project').classList.contains('is-active'); });
@@ -226,8 +237,10 @@
         place();
         syncUrl();
         syncPreload();
+        loadEmbeds();
     };
     syncPreload();
+    loadEmbeds();
 
     // Shareable links: the selected project lives in ?tab=ID, and the reading wall shows as /books/
     // (?wide=1 when expanded, &group=genre when grouped by genre). That page (written by books.py) carries the book preview card for Discord
@@ -457,7 +470,7 @@
                 e.preventDefault();
                 frame.focus();
                 frame.contentWindow?.focus();
-                try { frame.contentWindow?.postMessage({ type: 'portfolio:key', key: 'ArrowRight' }, new URL(frame.src).origin); } catch { /* not loaded yet */ }
+                try { frame.contentWindow?.postMessage({ type: 'portfolio:key', key: 'ArrowRight' }, new URL(frame.dataset.src).origin); } catch { /* not loaded yet */ }
                 return;
             }
             const first = projects[active].querySelector('[data-zoom]');
