@@ -580,6 +580,21 @@
         const dpr = Math.min(Math.max(devicePixelRatio || 1, 1), 1.5);
         return w && h ? { r: w / h, w: w / dpr, h: h / dpr } : { r: 16 / 9, w: Infinity, h: Infinity };
     };
+    // The static sizes attribute guesses a grid width; once a box is laid out, tell the
+    // browser its real drawn width so srcset picks a sharp enough file (cover fills the
+    // box and may overflow it; contain fits inside it).
+    const fitSizes = (el, w, h, contain) => {
+        const img = el.querySelector('img[srcset]');
+        if (!img) return;
+        if (!('sizes' in img.dataset)) img.dataset.sizes = img.getAttribute('sizes') || '';
+        const r = +img.getAttribute('width') / +img.getAttribute('height');
+        const drawn = !r ? w : contain ? Math.min(w, h * r) : Math.max(w, h * r);
+        img.sizes = Math.ceil(drawn) + 'px';
+    };
+    const resetSizes = el => {
+        const img = el.querySelector('img[srcset]');
+        if (img && 'sizes' in img.dataset) img.sizes = img.dataset.sizes;
+    };
     const BIG_MIN_SCALE = 0.4;  // image size=large: how far its row may shrink when nothing else fits
     const LEAD = 0.85;  // each later image counts this much less, so the first ones get the room
     // every way to cut [0..n) into consecutive, non-empty groups
@@ -639,7 +654,7 @@
     };
     const clearGallery = g => {
         g.classList.remove('is-laid');
-        [...g.children].forEach(el => el.removeAttribute('style'));
+        [...g.children].forEach(el => { el.removeAttribute('style'); resetSizes(el); });
     };
     const fitGallery = g => {
         const items = [...g.children], n = items.length;
@@ -666,6 +681,7 @@
         items.forEach((el, i) => {
             const b = best.boxes[i];
             el.style.cssText = `left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px`;
+            fitSizes(el, b.w, b.h, el.classList.contains('gallery__item--contain'));
         });
     };
     // Cards: the same idea in rows only, since each card's text sits under its image.
@@ -684,7 +700,7 @@
     ];
     const clearCards = c => {
         c.classList.remove('is-laid');
-        [...c.children].forEach(el => el.removeAttribute('style'));
+        [...c.children].forEach(el => { el.removeAttribute('style'); resetSizes(el); });
     };
     const fitCards = c => {
         const cards = [...c.children], n = cards.length;
@@ -786,6 +802,7 @@
             const mh = best.shown[gi];
             best.groups[gi].forEach((i, j) => {
                 cards[i].style.cssText = `left:${x}px;top:${y}px;width:${r.ws[j]}px;height:${mh + r.t}px;--mh:${mh}px`;
+                fitSizes(cards[i], r.ws[j], mh, cards[i].classList.contains('card--contain'));
                 x += r.ws[j] + gap;
             });
             y += mh + r.t + gap;
