@@ -338,7 +338,8 @@
     // here. While a frame is "entered", any key that still lands on this page is relayed to it as a
     // 'portfolio:key' message instead. Where focus did move (Chromium), no keys arrive and this never acts.
     // Clicking this page, picking another tab, or the site's Escape handoff ends it.
-    const RELAY = ['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'Enter', 'Escape'];
+    // h/j/k/l and [ ] too: sites with their own vim keys (blog.chrisincode.com) act on them
+    const RELAY = ['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'Enter', 'Escape', 'h', 'j', 'k', 'l', '[', ']'];
     const relayKey = (frame, key) => {
         try { frame.contentWindow?.postMessage({ type: 'portfolio:key', key }, new URL(frame.dataset.src).origin); } catch { /* not loaded */ }
     };
@@ -501,7 +502,7 @@
         if (entered && entered.closest('.project') !== projects[active]) entered = null;
         if (entered && !(e.ctrlKey || e.metaKey || e.altKey)) {
             if (RELAY.includes(e.key)) { e.preventDefault(); relayKey(entered, e.key); return; }
-            // the letter shortcuts (WASD, h/j/k/l) don't browse the tabs while the keyboard belongs to the embed
+            // the other letter shortcuts (WASD, shifted h/j/k/l) don't browse the tabs while the keyboard belongs to the embed
             if (['w', 'a', 's', 'd', 'h', 'j', 'k', 'l'].includes(e.key.toLowerCase())) return;
         }
         // Arrow keys, plus WASD and h/j/k/l
