@@ -705,9 +705,10 @@ img.lightbox__img[style*="--w"] {
     /* after the light rule, so it wins in dark mode */
     @media (prefers-color-scheme: dark) { .plate--embed-below { background: var(--embed-bg-dark, var(--pc)); } }
     .project .plate--embed-below > iframe { grid-column: 1; grid-row: 2; }
-    /* embed_load=eager: while its tab isn't selected the pane stays laid out but invisible, under everything,
-       so the site inside is already rendered when the tab opens (display:none would skip that) */
-    .project:not(.is-active) .plate--preload { display: grid; opacity: 0; pointer-events: none; z-index: -1; }
+    /* the tab just below the selected one (.is-next, site.js warmNext): its embed pane stays laid out but
+       invisible, under everything, so the site inside is already rendered when the tab opens (display:none
+       would skip that). Any other unselected embed is display:none, which pauses its rendering. */
+    .project.is-next:not(.is-active) .plate--embed { display: grid; opacity: 0; pointer-events: none; z-index: -1; }
     /* embed tabs: once the site has loaded (.is-live, site.js) the selected row swaps its tech tags for a
        hand-drawn note and an arrow that draws itself toward the site, then nudges. Replays on every selection. */
     .is-active.is-live .row .tech { display: none; }

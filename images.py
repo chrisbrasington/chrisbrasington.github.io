@@ -38,7 +38,7 @@ MANIFEST_FILE = OUT_DIR / 'manifest.json'
 WIDTHS = (400, 800, 1200, 1800)   # variant widths; the largest also caps "full size"
 CAP_SLACK = 1.15                  # keep native width if within 15% of the cap (avoids a soft near-1:1 resample)
 FALLBACK_WIDTH = 800              # src= for browsers without srcset support
-QUALITY_PHOTO = 85                # lossy quality for photos (JPEG sources)
+QUALITY_PHOTO = 75                # lossy quality for photos (JPEG sources) (85 made busy photos like manga4 ~40% bigger for no visible gain)
 QUALITY_GRAPHIC = 90              # lossy quality for screenshots/graphics when lossless is too big
 LOSSLESS_MAX_RATIO = 1.6          # graphics stay lossless (crisp text) unless that is >1.6x the lossy size
 SHARPEN = (0.6, 70, 2)            # UnsharpMask(radius, percent, threshold) after shrinking; None to disable

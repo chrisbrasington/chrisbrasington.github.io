@@ -29,7 +29,6 @@ Examples
   python portfolio.py set tab blog-chrisincode-com embed=true      # preview pane shows the live site
   python portfolio.py set tab blog-chrisincode-com embed_link=above   # ...below a bar with the link pill
   python portfolio.py set tab blog-chrisincode-com embed_bg="#e8ebf0 #161821"   # bar colour: light, dark
-  python portfolio.py set tab blog embed_load=eager                # load the embedded site in the background
   python portfolio.py image size blog 3 large        # screenshot 3 gets a full-width row
   python portfolio.py image fit blog 3 contain       # ...letterboxed rather than cropped if it must squeeze
   python portfolio.py move tab youtube-zero --into passion --first
@@ -80,10 +79,7 @@ FIELDS = {
             'embed_link': ('over', 'above'),    # embed: the link pill floats over the site, or sits in a bar above it
             # embed_link=above: the bar's colour, to match the embedded site. "LIGHT DARK" (two colours, picked by
             # the visitor's light/dark setting, as most sites do) or one colour for both; unset = the tab colour
-            'embed_bg': str,
-            # embed: lazy = the site loads when its tab is first opened; eager = loads and renders in the background
-            # with the homepage (the pane stays laid out, invisible), so it shows at once
-            'embed_load': ('lazy', 'eager')},
+            'embed_bg': str},
     'card': {'title': str, 'tech': list, 'desc': str, 'url': str, 'url_label': str,
              'image': str, 'alt': str, 'size': ('normal', 'large'),
              'fit': ('cover', 'contain')},
@@ -252,8 +248,7 @@ class Renderer:
         embed = t.get('embed') == 'true' and bool(t.get('url'))
         embed_cls = ''
         if embed:
-            embed_cls = ' plate--embed' + (' plate--embed-below' if t.get('embed_link') == 'above' else '') \
-                + (' plate--preload' if t.get('embed_load') == 'eager' else '')
+            embed_cls = ' plate--embed' + (' plate--embed-below' if t.get('embed_link') == 'above' else '')
         lines += ['    </button>',
                   # card_size=small: narrower cards are allowed, so more fit in a row (site.js)
                   f'    <div class="plate{" plate--group" if cards else ""}'
@@ -272,11 +267,9 @@ class Renderer:
             body += self.gallery(t['shots'])
         if embed:
             # data-src: site.js sets src only on the desktop layout, so phones (which show the normal preview)
-            # never download the site. loading="lazy": a hidden pane doesn't fetch it until it's opened.
-            # embed_load=eager fetches it with the page, and keeps the pane laid out (transparent) while hidden,
-            # so it's drawn and ready on open
+            # never download the site. It loads when its tab is opened, or ahead of time when its tab is the one
+            # just below the selected one (site.js warmNext)
             body.append(f'<iframe data-src="{attr(t["url"])}" title="{attr(t["name"])}" '
-                        f'loading="{"eager" if t.get("embed_load") == "eager" else "lazy"}" '
                         f'referrerpolicy="strict-origin-when-cross-origin"></iframe>')
         lines += ['        ' + l for l in body]
         lines += ['    </div>', '</li>']

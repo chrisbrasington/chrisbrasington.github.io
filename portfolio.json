@@ -227,8 +227,7 @@
               "size": "large"
             }
           ],
-          "embed": "true",
-          "embed_load": "eager"
+          "embed": "true"
         },
         {
           "id": "blog-chrisincode-com",
@@ -252,8 +251,7 @@
           "desc": "Homelab, self-hosting and programming notes.",
           "embed": "true",
           "embed_link": "above",
-          "embed_bg": "#e8ebf0 #161821",
-          "embed_load": "eager"
+          "embed_bg": "#e8ebf0 #161821"
         }
       ]
     },
@@ -345,8 +343,7 @@
           "url_style": "visit",
           "embed": "true",
           "embed_link": "above",
-          "embed_bg": "#111410",
-          "embed_load": "eager"
+          "embed_bg": "#111410"
         },
         {
           "id": "youtube-zero",

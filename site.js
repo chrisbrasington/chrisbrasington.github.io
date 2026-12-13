@@ -215,21 +215,38 @@
         cursor.style.setProperty('--y', y + 'px');
     };
     // Embeds (embed=true) are desktop only: the iframe gets its src (from data-src) only on the two-pane layout,
-    // so phones, which show the normal preview, never download the site. loading="eager" frames load at once;
-    // lazy ones when their tab is first opened (the browser's own lazy loading doesn't hold for a src set here)
+    // so phones, which show the normal preview, never download the site. A frame loads when its tab is opened,
+    // or ahead of time when its tab is the one just below the selected one (see warmNext). A frame you've left
+    // keeps its page but goes display:none, which stops it rendering until you come back.
     const embedFrames = [...document.querySelectorAll('.plate--embed > iframe[data-src]')];
     const loadEmbeds = () => {
         if (!twoPane.matches) return;
         embedFrames.forEach(f => {
-            if (f.getAttribute('src') || !(f.loading === 'eager' || f.closest('.project').classList.contains('is-active'))) return;
+            const p = f.closest('.project');
+            if (f.getAttribute('src') || !(p.classList.contains('is-active') || p.classList.contains('is-next'))) return;
             // loaded: the row shows its "live site, play around!" note (projects.css)
-            f.addEventListener('load', () => f.closest('.project').classList.add('is-live'), { once: true });
+            f.addEventListener('load', () => p.classList.add('is-live'), { once: true });
             f.src = f.dataset.src;
         });
     };
     twoPane.addEventListener('change', loadEmbeds);
-    // embed_load=eager panes stay laid out while hidden (projects.css); inert keeps Tab and screen readers out of them
-    const preloads = [...document.querySelectorAll('.plate--preload')];
+    // Desktop: the tab just below the selected one is warmed once the page has loaded: its images are fetched
+    // and its embed (if any) loads, laid out but invisible (projects.css .is-next), so it's ready when you
+    // step down to it. Tabs above aren't warmed. Phones scroll through every band and keep lazy loading;
+    // the reading wall sizes its own covers, so it's never warmed.
+    const warmNext = () => {
+        projects.forEach(p => p.classList.remove('is-next'));
+        const next = projects[active + 1];
+        if (!next || next === reading || !twoPane.matches || document.readyState !== 'complete'
+            || navigator.connection?.saveData) return;
+        next.classList.add('is-next');
+        next.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = 'eager'; });
+        loadEmbeds();
+    };
+    addEventListener('load', () => { warmNext(); syncPreload(); }, { once: true });
+    twoPane.addEventListener('change', warmNext);
+    // the warmed tab's embed pane is laid out while hidden; inert keeps Tab and screen readers out of it
+    const preloads = [...document.querySelectorAll('.plate--embed')];
     const syncPreload = () => preloads.forEach(p => { p.inert = !p.closest('.project').classList.contains('is-active'); });
     let entered = null;   // the embed frame Right handed the keyboard to (see RELAY below)
     // the footer's key hints: on an embed tab "→ into site", and "esc portfolio" once the keyboard is in the
@@ -258,6 +275,7 @@
         if (projects[i] !== reading) setWide(false);
         place();
         syncUrl();
+        warmNext();
         syncPreload();
         loadEmbeds();
         syncHint();
@@ -1366,22 +1384,6 @@
     let moved = false;
     ['wheel', 'touchstart', 'keydown'].forEach(t => addEventListener(t, () => { moved = true; }, { once: true, passive: true }));
     addEventListener('load', () => moved || requestAnimationFrame(toTop), { once: true });
-    // Desktop: once the page has loaded, fetch the hidden tabs' lazy images one tab at a time, top to bottom,
-    // so a tab's preview is ready when it slides in. (Hidden previews are display:none, so lazy ones would
-    // otherwise wait until opened.) Phones scroll through every band and keep the browser's own lazy loading;
-    // the reading wall's covers are sized as the wall is laid out, so they're left to it too.
-    addEventListener('load', async () => {
-        if (!twoPane.matches || navigator.connection?.saveData) return;
-        for (const p of projects) {
-            if (p === reading) continue;
-            const imgs = [...p.querySelectorAll('img[loading="lazy"]')];
-            imgs.forEach(img => { img.loading = 'eager'; });
-            await Promise.all(imgs.map(img => img.complete ? null : new Promise(done => {
-                img.addEventListener('load', done, { once: true });
-                img.addEventListener('error', done, { once: true });
-            })));
-        }
-    }, { once: true });
     const start = tabFromUrl();
     // 404.html (same layout): the pane shows the "checked out" note and nothing is selected until you pick
     // something; the address keeps the missing path, which the note's slip names
