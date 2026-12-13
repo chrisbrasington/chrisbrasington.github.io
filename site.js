@@ -216,7 +216,10 @@
     const loadEmbeds = () => {
         if (!twoPane.matches) return;
         embedFrames.forEach(f => {
-            if (!f.getAttribute('src') && (f.loading === 'eager' || f.closest('.project').classList.contains('is-active'))) f.src = f.dataset.src;
+            if (f.getAttribute('src') || !(f.loading === 'eager' || f.closest('.project').classList.contains('is-active'))) return;
+            // loaded: the row shows its "live site, play around!" note (projects.css)
+            f.addEventListener('load', () => f.closest('.project').classList.add('is-live'), { once: true });
+            f.src = f.dataset.src;
         });
     };
     twoPane.addEventListener('change', loadEmbeds);

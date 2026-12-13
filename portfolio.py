@@ -245,6 +245,8 @@ class Renderer:
                  f'        <span class="name">{text(t["name"])}</span>']
         if t.get('tech'):
             lines.append(f'        <span class="tech">{text(SEP.join(t["tech"]))}</span>')
+        if t.get('embed') == 'true' and t.get('url'):
+            lines.append('        ' + LIVE)
         # embed=true (desktop only): the preview pane is the live site (the tab's url) with just its link pill.
         # The normal preview is rendered too; phones show that instead (projects.css), and the iframe stays hidden.
         embed = t.get('embed') == 'true' and bool(t.get('url'))
@@ -341,6 +343,13 @@ BOOK_ICON = ('<svg class="reading__book" viewBox="0 0 24 24" aria-hidden="true">
 # a hand-drawn line from under the note: down (south), then curving right (east) into the book icon
 ARROW = ('<svg class="reading__arrow" viewBox="0 0 40 30" aria-hidden="true">'
          '<path d="M4 1.5c-.8 9 .6 17.5 9.5 19.6 6 1.4 14.5 1 22-.3"/><path d="M30.5 15.6l5.6 5.1-5.9 4.8"/></svg>')
+
+
+# embed tabs: a hand-drawn note in the row, swapped in for the tech tags once the site has loaded (site.js adds
+# .is-live), with an arrow that draws itself toward the embedded site
+LIVE = ('<span class="live" aria-hidden="true"><span class="live__text">live site, play around!</span>'
+        '<svg class="live__arrow" viewBox="0 0 40 24" aria-hidden="true">'
+        '<path d="M2 15c7-6 17-8 33-3"/><path d="M29 6.5l6.5 5.6-7 4.6"/></svg></span>')
 
 
 # Expand / Collapse for the wide reading mode (site.js): a slim handle on the seam between sidebar and pane.

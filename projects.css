@@ -109,6 +109,7 @@ a.gallery__item { cursor: zoom-in; }
 .gallery__item--large { grid-column: 1 / -1; }
 /* embed=true (portfolio.py) is desktop only: phones show the normal preview rendered beside the iframe */
 .plate > iframe { display: none; }
+.live { display: none; }   /* the "live site" note in an embed tab's row: desktop only, see section 5 */
 
 /* ---------- 4c'. Reading: the pin beside the name, and its wall of covers (index.html region from books.py data) ---------- */
 .intro { position: relative; }
@@ -692,6 +693,17 @@ img.lightbox__img[style*="--w"] {
     /* embed_load=eager: while its tab isn't selected the pane stays laid out but invisible, under everything,
        so the site inside is already rendered when the tab opens (display:none would skip that) */
     .project:not(.is-active) .plate--preload { display: grid; opacity: 0; pointer-events: none; z-index: -1; }
+    /* embed tabs: once the site has loaded (.is-live, site.js) the selected row swaps its tech tags for a
+       hand-drawn note and an arrow that draws itself toward the site, then nudges. Replays on every selection. */
+    .is-active.is-live .row .tech { display: none; }
+    .is-active.is-live .row .live { display: flex; align-items: center; gap: 4px; margin-left: auto; white-space: nowrap;
+        font-size: .875rem; font-weight: 560; font-stretch: 88%; font-style: italic; animation: card-in .2s var(--ease) both; }
+    .live__text { transform: rotate(-4deg) translateY(-1px); }
+    .live__arrow { width: 34px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
+        animation: live-nudge .4s .5s var(--ease) 2; }
+    .live__arrow path { stroke-dasharray: 50; stroke-dashoffset: 50; animation: draw .25s .05s var(--ease) forwards; }
+    .live__arrow path + path { animation-delay: .3s; animation-duration: .12s; }
+    @keyframes live-nudge { 50% { transform: translateX(5px); } }
 }
 @media (min-width: 960px) and (hover: hover) and (max-height: 800px) {
     h1 { font-size: 2.25rem; }
@@ -749,5 +761,5 @@ img.lightbox__img[style*="--w"] {
 
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; animation: none !important; }
-    .reading__arrow path { stroke-dashoffset: 0 !important; }
+    .reading__arrow path, .live__arrow path { stroke-dashoffset: 0 !important; }
 }
