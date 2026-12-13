@@ -240,7 +240,10 @@
         if (!next || next === reading || !twoPane.matches || document.readyState !== 'complete'
             || navigator.connection?.saveData) return;
         next.classList.add('is-next');
-        next.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = 'eager'; });
+        // an embed tab's own preview (cards, gallery) is the phone fallback, hidden here: leave its images alone
+        next.querySelectorAll('img[loading="lazy"]').forEach(img => {
+            if (!img.closest('.plate--embed')) img.loading = 'eager';
+        });
         loadEmbeds();
     };
     addEventListener('load', () => { warmNext(); syncPreload(); }, { once: true });
