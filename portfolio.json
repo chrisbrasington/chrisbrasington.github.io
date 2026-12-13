@@ -135,7 +135,7 @@
             {
               "id": "mitek-modular-r-d",
               "visible": true,
-              "title": "MiTek Modular R&D",
+              "title": "Mitek Modular Research & Development",
               "tech": [
                 "C#",
                 "Blazor",
