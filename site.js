@@ -501,14 +501,14 @@
         if (entered && entered.closest('.project') !== projects[active]) entered = null;
         if (entered && !(e.ctrlKey || e.metaKey || e.altKey)) {
             if (RELAY.includes(e.key)) { e.preventDefault(); relayKey(entered, e.key); return; }
-            // the letter shortcuts (WASD, j/k/l) don't browse the tabs while the keyboard belongs to the embed
-            if (['w', 'a', 's', 'd', 'j', 'k', 'l'].includes(e.key.toLowerCase())) return;
+            // the letter shortcuts (WASD, h/j/k/l) don't browse the tabs while the keyboard belongs to the embed
+            if (['w', 'a', 's', 'd', 'h', 'j', 'k', 'l'].includes(e.key.toLowerCase())) return;
         }
-        // Arrow keys, plus WASD and j/k/l
+        // Arrow keys, plus WASD and h/j/k/l
         const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
         const updown = { ArrowDown: 1, s: 1, j: 1, ArrowUp: -1, w: -1, k: -1 }[key];
         const right = key === 'ArrowRight' || key === 'd' || key === 'l';
-        const left = key === 'ArrowLeft' || key === 'a';
+        const left = key === 'ArrowLeft' || key === 'a' || key === 'h';
         // Enter opens the link that goes with what is showing, in a new tab
         const openLink = a => { if (!a) return false; e.preventDefault(); if (!goInPage(a)) window.open(a.href, '_blank', 'noopener'); return true; };
         if (!box.hidden) {
