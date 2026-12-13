@@ -45,6 +45,17 @@
     "animated": false,
     "encoding": "lossy"
   },
+  "blog202612": {
+    "source": "blog202612.png",
+    "width": 864,
+    "height": 784,
+    "widths": [
+      400,
+      864
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
   "blog3": {
     "source": "blog3.png",
     "width": 1800,
