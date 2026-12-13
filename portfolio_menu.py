@@ -288,7 +288,7 @@ class Menu:
                 print(f'  {i:>2}) {s["src"]:<28} {short(s.get("alt"), WIDTH - 36)}')
             if not shots:
                 print('  (none)')
-            print('\n  a) add   r) remove   m) move   t) alt text   b) back')
+            print('\n  a) add   r) remove   m) move   t) alt text   s) size   f) fit   b) back')
             raw = ask('> ').lower()
             if raw == 'b':
                 return
@@ -297,7 +297,7 @@ class Menu:
                 if src:
                     alt = ask('  Alt text (describe the image): ')
                     self.apply(P.cmd_image, action='add', tab=tid, src=src, alt=alt, at=None)
-            elif raw in ('r', 'm', 't') and shots:
+            elif raw in ('r', 'm', 't', 's', 'f') and shots:
                 n = pick_number(ask(f'  Which image (1-{len(shots)})? '), len(shots))
                 if n is None:
                     continue
@@ -307,6 +307,13 @@ class Menu:
                     to = pick_number(ask(f'  New position (1-{len(shots)}): '), len(shots))
                     if to is not None:
                         self.apply(P.cmd_image, action='move', tab=tid, index=n + 1, to=to + 1)
+                elif raw in ('s', 'f'):
+                    key = 'size' if raw == 's' else 'fit'
+                    choices = P.SHOT_OPTIONS[key]
+                    print(f'  Current: {shots[n].get(key, choices[0])}')
+                    val = ask(f'  New {key} ({"/".join(choices)}): ').lower()
+                    if val:
+                        self.apply(P.cmd_image, action=key, tab=tid, index=n + 1, value=val)
                 else:
                     print(f'  Current: {shots[n].get("alt") or "-"}')
                     alt = ask('  New alt text: ')

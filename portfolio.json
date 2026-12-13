@@ -26,7 +26,7 @@
               "id": "ecommerce",
               "visible": true,
               "title": "Ecommerce & Ticketing",
-              "image": "dmnswide",
+              "image": "dmnswideslim",
               "alt": "DMNS ecommerce landing page",
               "tech": [
                 "C#",
@@ -37,7 +37,9 @@
               ],
               "desc": "Custom ecommerce built into Umbraco CMS for museum ticket sales.",
               "url": "https://www.dmns.org/",
-              "url_label": "dmns.org"
+              "url_label": "dmns.org",
+              "size": "large",
+              "fit": "contain"
             },
             {
               "id": "enterprise-ci-cd",
@@ -110,7 +112,8 @@
               "url_label": "learning.dmns.org"
             }
           ],
-          "shots": []
+          "shots": [],
+          "card_size": "small"
         },
         {
           "id": "mitek",
@@ -123,7 +126,7 @@
             "AutoCAD",
             "Revit"
           ],
-          "desc": "Engineering and construction software: CAD automation, enterprise web apps, and quoting tools.",
+          "desc": "Engineering and construction software: CAD automation and enterprise web apps.",
           "url": "https://www.mitek-us.com/",
           "url_label": "MiTek",
           "url_style": "visit",
@@ -219,15 +222,8 @@
           "shots": [
             {
               "src": "./assets/shots/blog-trimmed-2.webm",
-              "alt": "Photography blog walkthrough"
-            },
-            {
-              "src": "blog2",
-              "alt": ""
-            },
-            {
-              "src": "blog3",
-              "alt": ""
+              "alt": "Photography blog walkthrough",
+              "size": "large"
             }
           ]
         },

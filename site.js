@@ -433,6 +433,7 @@
         const dpr = Math.min(Math.max(devicePixelRatio || 1, 1), 1.5);
         return w && h ? { r: w / h, w: w / dpr, h: h / dpr } : { r: 16 / 9, w: Infinity, h: Infinity };
     };
+    const BIG_MIN_SCALE = 0.4;  // image size=large: how far its row may shrink when nothing else fits
     const LEAD = 0.85;  // each later image counts this much less, so the first ones get the room
     // every way to cut [0..n) into consecutive, non-empty groups
     const splits = n => {
@@ -446,25 +447,39 @@
     };
     // lay groups out as rows across width W (or, transposed, columns down height H).
     // Groups before `keep` stay full size; the rest shrink together to fit what's left.
-    const pack = (groups, dims, W, H, gap, vertical, keep) => {
+    // big[i]: a size=large item, alone in a full-width row that keeps its full size while the
+    // other rows shrink; with squeezeBig the others stay full size and big rows shrink instead
+    // (the media then crops, or letterboxes with fit=contain).
+    const pack = (groups, dims, W, H, gap, vertical, keep, big = null, squeezeBig = false) => {
         const main = vertical ? H : W, cross = vertical ? W : H;
         const r = i => vertical ? 1 / dims[i].r : dims[i].r;      // main-axis length per unit of cross size
         const cap = i => vertical ? dims[i].w : dims[i].h;        // largest cross size before upscaling
         const sizes = groups.map(g => Math.min(
             (main - gap * (g.length - 1)) / g.reduce((t, i) => t + r(i), 0),
             ...g.map(cap)));
-        const fixed = sizes.slice(0, keep).reduce((t, x) => t + x, 0);
-        const rest = sizes.slice(keep).reduce((t, x) => t + x, 0);
-        const room = cross - gap * (groups.length - 1) - fixed;
-        if (room <= 0 || (keep === groups.length && room < 0)) return null;
-        const k = rest ? Math.min(1, room / rest) : 1;
+        const isBig = groups.map(g => !!big && g.length === 1 && big[g[0]]);
+        const sum = pick => sizes.reduce((t, x, gi) => t + (pick(gi) ? x : 0), 0);
+        const bigTotal = sum(gi => isBig[gi]);
+        const fixed = sum(gi => !isBig[gi] && gi < keep);
+        const rest = sum(gi => !isBig[gi] && gi >= keep);
+        const room = cross - gap * (groups.length - 1);
+        let k = 1, bigScale = 1;
+        if (squeezeBig) {
+            if (!bigTotal) return null;
+            bigScale = Math.min(1, (room - fixed - rest) / bigTotal);
+            if (bigScale < BIG_MIN_SCALE) return null;
+        } else {
+            const left = room - bigTotal - fixed;
+            if (left < 0 || (rest && left <= 0)) return null;
+            k = rest ? Math.min(1, left / rest) : 1;
+        }
         const boxes = [];
         let c = 0;
         groups.forEach((g, gi) => {
-            const size = sizes[gi] * (gi < keep ? 1 : k);
+            const size = sizes[gi] * (isBig[gi] ? bigScale : gi < keep ? 1 : k);
             let m = 0;
             g.forEach(i => {
-                const len = size * r(i);
+                const len = isBig[gi] ? main : size * r(i);   // a large item always spans the full width
                 boxes[i] = vertical ? { x: c, y: m, w: size, h: len } : { x: m, y: c, w: len, h: size };
                 m += len + gap;
             });
@@ -486,10 +501,18 @@
         if (!W || !H) return;
         const gap = parseFloat(getComputedStyle(g).columnGap) || 0;
         const dims = items.map(sizeOf);
+        // image size=large (portfolio.py): that item sits alone in a full-width row
+        const big = items.map(el => el.classList.contains('gallery__item--large'));
+        const anyBig = big.includes(true);
         let best = null;
-        for (const groups of splits(n)) for (const vertical of [false, true]) for (let keep = 0; keep < (vertical ? 1 : groups.length); keep++) {
-            const p = pack(groups, dims, W, H, gap, vertical, keep);
-            if (p && (!best || p.area > best.area * 1.001)) best = p;
+        // large items keep their full size if any layout allows it; only then are they squeezed
+        for (const squeezeBig of anyBig ? [false, true] : [false]) {
+            for (const groups of splits(n)) for (const vertical of anyBig ? [false] : [false, true]) for (let keep = 0; keep < (vertical ? 1 : groups.length); keep++) {
+                if (anyBig && groups.some(gr => gr.length > 1 && gr.some(i => big[i]))) continue;
+                const p = pack(groups, dims, W, H, gap, vertical, keep, anyBig ? big : null, squeezeBig);
+                if (p && (!best || p.area > best.area * 1.001)) best = p;
+            }
+            if (best) break;
         }
         if (!best) return clearGallery(g);
         g.classList.add('is-laid');
@@ -502,13 +525,23 @@
     // Each row fills the width edge to edge, cards sized by their image's shape (clamped,
     // and never narrower than readable text). Squeezing a row only shortens its images
     // (a light top/bottom crop), so card widths and text heights stay fixed.
-    const CARD_MIN_W = 200, CARD_R = [1.2, 2.4], TEXT_ONLY_R = 1.3, CARD_BALANCE = 0.4, MAX_CROP = 0.45;
+    const CARD_MIN_W_NORMAL = 200, CARD_MIN_W_SMALL = 150, CARD_R = [1.2, 2.4], TEXT_ONLY_R = 1.3, CARD_BALANCE = 0.4, MAX_CROP = 0.45;
+    // a size=large card's image takes what height the other rows leave, between these two
+    const LARGE_MAX_H = 0.5;  // share of the pane's height (an upper bound; it shrinks first when space is short)
+    // tried in order until a layout fits: how much rows may crop, how uneven rows may be,
+    // the smallest image height, and the smallest image height of a large card
+    const CARD_LIMITS = [
+        { crop: MAX_CROP, balance: CARD_BALANCE, minImg: 90, bigMinH: 140 },
+        { crop: 0.6, balance: 0.25, minImg: 70, bigMinH: 100 },
+        { crop: 0.75, balance: 0, minImg: 50, bigMinH: 70 },
+    ];
     const clearCards = c => {
         c.classList.remove('is-laid');
         [...c.children].forEach(el => el.removeAttribute('style'));
     };
     const fitCards = c => {
         const cards = [...c.children], n = cards.length;
+        const CARD_MIN_W = c.closest('.plate--small-cards') ? CARD_MIN_W_SMALL : CARD_MIN_W_NORMAL;
         if (!twoPane.matches || !n || n > 10) return clearCards(c);
         const W = c.clientWidth, H = c.clientHeight;
         if (!W || !H) return;
@@ -547,29 +580,44 @@
                 h = (avail - CARD_MIN_W * held.length) / free.reduce((t, i) => t + dims[i].r, 0);
             }
             h = Math.min(h, ...g.map(i => dims[i].h));
-            const ws = g.map(i => Math.max(h * dims[i].r, CARD_MIN_W));
+            // a large card stays full width but its image is capped in height (cropped, or letterboxed with fit=contain)
+            const big = g.length === 1 && large[g[0]];
+            if (big) h = Math.min(h, H * LARGE_MAX_H);
+            const ws = big ? [avail] : g.map(i => Math.max(h * dims[i].r, CARD_MIN_W));
             const fitsW = ws.reduce((t, w) => t + w, 0) <= avail + 0.5;
             const img = g.some(i => dims[i].img);
             const r = fitsW && { ws, h: img ? h : 0, t: Math.max(...g.map((i, j) => textH(i, ws[j]))) };
             rowCache.set(key, r);
             return r;
         };
+        // try the strict limits first; if nothing fits, loosen them before giving up to the plain grid
+        const search = ({ crop, balance, minImg, bigMinH }) => {
         let best = null;
         for (const groups of splits(n)) {
             if (groups.some(g => g.length > 1 && g.some(i => large[i]))) continue;
             const rows = groups.map(rowOf);
             if (rows.some(r => !r)) continue;
             const text = rows.reduce((t, r) => t + r.t, 0) + gap * (groups.length - 1);
+            // large rows give way first: they start at their minimum and grow into what the others leave
+            const big = groups.map(g => g.length === 1 && large[g[0]]);
+            const bigMin = rows.map((r, gi) => big[gi] ? Math.min(r.h, bigMinH) : 0);
+            const room = H - text - bigMin.reduce((t, h) => t + h, 0);
             for (let keep = 0; keep < groups.length; keep++) {
                 // top `keep` rows keep full images; the rest shorten together to fit
-                const fixed = rows.slice(0, keep).reduce((t, r) => t + r.h, 0);
-                const rest = rows.slice(keep).reduce((t, r) => t + r.h, 0);
-                const k = rest ? Math.min(1, (H - text - fixed) / rest) : (H - text - fixed >= 0 ? 1 : -1);
-                if (k < 1 - MAX_CROP) continue;
-                const shown = rows.map((r, gi) => r.h * (gi < keep ? 1 : k));
+                const fixed = rows.slice(0, keep).reduce((t, r, gi) => t + (big[gi] ? 0 : r.h), 0);
+                const rest = rows.slice(keep).reduce((t, r, j) => t + (big[keep + j] ? 0 : r.h), 0);
+                const k = rest ? Math.min(1, (room - fixed) / rest) : (room - fixed >= 0 ? 1 : -1);
+                if (k < 1 - crop) continue;
+                let spare = Math.max(0, room - fixed - rest * k);
+                const shown = rows.map((r, gi) => {
+                    if (!big[gi]) return r.h * (gi < keep ? 1 : k);
+                    const grow = Math.min(r.h - bigMin[gi], spare);
+                    spare -= grow;
+                    return bigMin[gi] + grow;
+                });
                 // balance only compares normal rows; a large card's row is meant to be taller
                 const hs = shown.filter((h, gi) => h > 0 && !groups[gi].some(i => large[i]));
-                if (hs.length && (Math.min(...hs) < 90 || Math.min(...hs) < CARD_BALANCE * Math.max(...hs))) continue;
+                if (hs.length && (Math.min(...hs) < minImg || Math.min(...hs) < balance * Math.max(...hs))) continue;
                 let area = 0;
                 rows.forEach((r, gi) => groups[gi].forEach((i, j) => {
                     if (dims[i].img) area += r.ws[j] * shown[gi] * LEAD ** i;
@@ -578,6 +626,10 @@
                 if (k >= 1) break;  // nothing to squeeze, so keeping more rows changes nothing
             }
         }
+        return best;
+        };
+        let best = null;
+        for (const limits of CARD_LIMITS) if ((best = search(limits))) break;
         probes.forEach(p => p.remove());
         if (!best) return clearCards(c);
         c.classList.add('is-laid');

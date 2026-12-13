@@ -80,6 +80,19 @@
     "animated": false,
     "encoding": "lossless/lossy"
   },
+  "ccultrawide": {
+    "source": "ccultrawide.png",
+    "width": 1833,
+    "height": 498,
+    "widths": [
+      400,
+      800,
+      1200,
+      1833
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
   "cicd": {
     "source": "cicd.png",
     "width": 814,
@@ -151,6 +164,19 @@
       800,
       1200,
       1920
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
+  "dmnswideslim": {
+    "source": "dmnswideslim.png",
+    "width": 1544,
+    "height": 638,
+    "widths": [
+      400,
+      800,
+      1200,
+      1544
     ],
     "animated": false,
     "encoding": "lossy"

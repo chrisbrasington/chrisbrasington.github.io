@@ -24,6 +24,10 @@ Examples
   python portfolio.py set site intro="Hello. I build things for [DMNS](https://www.dmns.org/)."
   python portfolio.py add card dmns/new-thing title="New Thing" image=./assets/shots/x.png
   python portfolio.py set card mitek/mitek-modular-r-d size=large   # card gets a full-width row
+  python portfolio.py set card dmns/ecommerce fit=contain          # never crop the card's image
+  python portfolio.py set tab dmns card_size=small                 # narrower cards, more per row
+  python portfolio.py image size blog 3 large        # screenshot 3 gets a full-width row
+  python portfolio.py image fit blog 3 contain       # ...letterboxed rather than cropped if it must squeeze
   python portfolio.py move tab youtube-zero --into passion --first
   python portfolio.py hide group apps
   python portfolio.py split discord          # one tab of cards -> separate tabs (combine reverses it)
@@ -66,12 +70,18 @@ FIELDS = {
     'site': {'intro': str},   # page-level text outside the project list
     'group': {'title': str},
     'tab': {'name': str, 'color': str, 'tech': list, 'desc': str,
-            'url': str, 'url_label': str, 'url_style': ('visit', 'source')},
+            'url': str, 'url_label': str, 'url_style': ('visit', 'source'),
+            'card_size': ('normal', 'small')},
     'card': {'title': str, 'tech': list, 'desc': str, 'url': str, 'url_label': str,
-             'image': str, 'alt': str, 'size': ('normal', 'large')},
+             'image': str, 'alt': str, 'size': ('normal', 'large'),
+             'fit': ('cover', 'contain')},
 }
 REQUIRED = {'group': 'title', 'tab': 'name', 'card': 'title'}
 CHILDREN = {'group': 'tabs', 'tab': 'cards'}
+# per-screenshot options (image size / image fit):
+#   size=large   the shot gets a full-width row of its own, kept at full size while other rows shrink
+#   fit=contain  when that row's shape differs from the shot, letterbox it instead of cropping (cover)
+SHOT_OPTIONS = {'size': ('normal', 'large'), 'fit': ('cover', 'contain')}
 PARENT_KIND = {'tab': 'group', 'card': 'tab'}
 
 
@@ -215,7 +225,9 @@ class Renderer:
         if t.get('tech'):
             lines.append(f'        <span class="tech">{text(SEP.join(t["tech"]))}</span>')
         lines += ['    </button>',
-                  f'    <div class="plate{" plate--group" if cards else ""}">']
+                  # card_size=small: narrower cards are allowed, so more fit in a row (site.js)
+                  f'    <div class="plate{" plate--group" if cards else ""}'
+                  f'{" plate--small-cards" if cards and t.get("card_size") == "small" else ""}">']
         body = []
         if t.get('desc'):
             body.append(f'<p class="desc">{rich(t["desc"])}</p>')
@@ -235,7 +247,11 @@ class Renderer:
         sizes = SIZES['gallery_solo' if len(shots) == 1 else 'gallery']
         lines = ['<div class="gallery">']
         for s in shots:
-            lines.append('    ' + self.media_link('gallery__item', s['src'], s.get('alt') or 'screenshot', sizes))
+            large = s.get('size') == 'large' and len(shots) > 1
+            cls = 'gallery__item' + (' gallery__item--large' if large else '') \
+                + (' gallery__item--contain' if s.get('fit') == 'contain' else '')
+            size = SIZES['gallery_solo'] if large else sizes
+            lines.append('    ' + self.media_link(cls, s['src'], s.get('alt') or 'screenshot', size))
         lines.append('</div>')
         return lines
 
@@ -262,7 +278,9 @@ class Renderer:
         for c in cards:
             # size=large: the card always gets a row of its own (site.js), drawn full width
             large = c.get('size') == 'large'
-            lines.append('    <li class="card card--large">' if large else '    <li class="card">')
+            # fit=contain: the whole image shows, never cropped (white bars at the sides if needed)
+            cls = 'card' + (' card--large' if large else '') + (' card--contain' if c.get('fit') == 'contain' else '')
+            lines.append(f'    <li class="{cls}">')
             if c.get('image'):
                 # Opens the lightbox (page script); without JS the link shows the full-size file
                 sizes = SIZES['card_large' if large else 'card']
@@ -699,6 +717,15 @@ def cmd_image(store, a):
     if a.action == 'alt':
         shots[i]['alt'] = a.alt or ''
         return f'updated alt text on image {a.index} of {a.tab}'
+    if a.action in SHOT_OPTIONS:
+        choices = SHOT_OPTIONS[a.action]
+        if a.value not in choices:
+            raise PortfolioError(f'image {a.action} takes one of: {", ".join(choices)}')
+        if a.value == choices[0]:
+            shots[i].pop(a.action, None)   # the default isn't stored
+        else:
+            shots[i][a.action] = a.value
+        return f'image {a.index} of {a.tab}: {a.action}={a.value}'
     shot = shots.pop(i)
     insert_at(shots, shot, a.to)
     return f'moved image to position {shots.index(shot) + 1} of {len(shots)}'
@@ -784,9 +811,10 @@ def make_parser():
     s.add_argument('ref', metavar='GROUP')
 
     s = sub.add_parser('image', help="manage a tab's screenshots (cards use set card ... image=)")
-    s.add_argument('action', choices=['add', 'rm', 'move', 'alt'])
+    s.add_argument('action', choices=['add', 'rm', 'move', 'alt', *SHOT_OPTIONS])
     s.add_argument('tab')
-    s.add_argument('target', nargs='?', help='add: image path · rm/move/alt: 1-based index')
+    s.add_argument('target', nargs='?', help='add: image path · rm/move/alt/size/fit: 1-based index')
+    s.add_argument('value', nargs='?', help='size: normal|large · fit: cover|contain')
     s.add_argument('--alt'); s.add_argument('--at', type=int); s.add_argument('--to', type=int)
 
     sub.add_parser('build', help='regenerate the homepage from portfolio.json and re-stamp asset versions')
@@ -811,7 +839,7 @@ def main(argv=None):
                 a.src = a.target
             else:
                 if not a.target.isdigit():
-                    raise PortfolioError('rm/move/alt take the 1-based image index (see: info tab ...)')
+                    raise PortfolioError('rm/move/alt/size/fit take the 1-based image index (see: info tab ...)')
                 a.index = int(a.target)
                 if a.action == 'move' and not a.to:
                     raise PortfolioError('image move needs --to N')

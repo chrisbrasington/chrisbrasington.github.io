@@ -90,8 +90,9 @@ footer { padding: 40px 0 32px; }
 
 /* ---------- 4b. Links ---------- */
 .links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 18px; }
-.visit { padding: 9px 16px 10px; border-radius: 99px; background: var(--pi); color: var(--pc); font-weight: 650; line-height: 1.3; text-decoration: none; }
 .source { padding: 8px 0; font-weight: 600; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+/* a project's link is a pill either way (url_style only changes the label portfolio.py picks); the footer keeps plain .source links */
+:is(.visit, :is(.links, .lightbox__links) .source) { padding: 9px 16px 10px; border-radius: 99px; background: var(--pi); color: var(--pc); font-weight: 650; line-height: 1.3; text-decoration: none; }
 .visit:hover, .source:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
 /* ---------- 4c. Gallery: a single project's screenshots, each shown whole (never cropped) ---------- */
@@ -105,6 +106,7 @@ footer { padding: 40px 0 32px; }
 .gallery__item :is(img, video) { width: 100%; border-radius: var(--radius); }
 .gallery__item video { aspect-ratio: auto 16 / 9; }  /* holds its shape before the video loads */
 a.gallery__item { cursor: zoom-in; }
+.gallery__item--large { grid-column: 1 / -1; }   /* image size=large (portfolio.py) */
 
 /* ---------- 4c'. Reading: the pin beside the name, and its wall of covers (index.html region from books.py data) ---------- */
 .intro { position: relative; }
@@ -340,6 +342,9 @@ a.gallery__item { cursor: zoom-in; }
     margin-top: 28px;
 }
 .card--large { grid-column: 1 / -1; }  /* size=large (portfolio.py): its own full-width row */
+/* fit=contain (portfolio.py): the whole image, letterboxed on white instead of cropped */
+.card.card--contain .card__media { background: #fff; }
+.card.card--contain .card__media :is(img, video) { object-fit: contain; object-position: center; }
 .card {
     display: flex; flex-direction: column;
     overflow: hidden;
@@ -432,7 +437,7 @@ img.lightbox__img[style*="--w"] {
 .lightbox__caption[hidden] { display: none; }
 .lightbox__links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: auto; padding-top: 8px; }
 .lightbox__links a { font-size: .9375rem; font-weight: 600; text-underline-offset: 4px; }
-.lightbox__links .visit { padding: 7px 14px 8px; }
+.lightbox__links :is(.visit, .source) { padding: 7px 14px 8px; }
 .lightbox__caption a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 4px; }
 @keyframes lightbox-in { from { opacity: 0; } }
 @keyframes tile-in { from { opacity: 0; transform: translateY(16px) scale(.9); } }
@@ -520,7 +525,7 @@ img.lightbox__img[style*="--w"] {
     .is-active .plate { display: flex; }
     .lightbox { inset: var(--top) 0 0 var(--split); padding: clamp(56px, 7vh, 84px) var(--pad) var(--pad); }
     .lightbox { --maxh: calc(100vh - clamp(56px, 7vh, 84px) - var(--pad) - var(--cap, 0px) - 2px); }
-    .desc { max-width: 34ch; font-size: clamp(1.375rem, 1.95vw, 2rem); line-height: 1.26; font-weight: 540; letter-spacing: -.016em; }
+    .desc { max-width: 52ch; font-size: clamp(1.375rem, 1.95vw, 2rem); line-height: 1.26; font-weight: 540; letter-spacing: -.016em; }
     .stack { margin-top: clamp(10px, 1.6vh, 16px); font-size: clamp(.9375rem, 1vw, 1.0625rem); }
     .links { margin-top: clamp(18px, 2.8vh, 30px); }
 
@@ -628,17 +633,23 @@ img.lightbox__img[style*="--w"] {
     .gallery.is-laid { display: block; position: relative; }
     .gallery.is-laid .gallery__item { position: absolute; }
     .gallery.is-laid .gallery__item :is(img, video) { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; }
+    /* image fit=contain (portfolio.py): the whole item shows, with the plate colour around it */
+    .gallery.is-laid .gallery__item--contain :is(img, video) { object-fit: contain; box-shadow: none; }
 
     /* grouped plate: a quieter lead-in so the cards carry the detail */
-    .plate--group .desc { max-width: 46ch; font-size: clamp(1.0625rem, 1.15vw, 1.375rem); line-height: 1.35; }
-    .plate--group { padding-top: clamp(28px, 4.5vh, 84px); }
-    .plate--group .cards { margin-top: clamp(18px, 2.4vh, 48px); margin-bottom: clamp(16px, 2.4vh, 48px); }
-    .plate--group .links { margin-top: clamp(14px, 2vh, 30px); }
+    .plate--group .desc { max-width: none; font-size: clamp(1.0625rem, 1.15vw, 1.375rem); line-height: 1.35; }
+    .plate--group { padding-top: clamp(20px, 3vh, 56px); }
+    .plate--group .cards { margin-top: clamp(14px, 1.8vh, 40px); margin-bottom: clamp(16px, 2.4vh, 48px); }
+    .plate--group .links { margin-top: clamp(10px, 1.4vh, 24px); }
     .plate--group .card__media { aspect-ratio: 16 / 9; }
     .plate--group .cards { gap: clamp(12px, 1.2vw, 20px); }
     .plate--group .card__body { gap: 3px; padding: 10px 14px 12px; }
     .plate--group .card__desc { font-size: .875rem; }
     .plate--group .card__link { padding-top: 2px; font-size: .875rem; }
+    /* card_size=small (portfolio.py): tighter text so narrow cards stay short */
+    .plate--small-cards .card__body { padding: 8px 12px 10px; }
+    .plate--small-cards .card__title { font-size: 1rem; }
+    .plate--small-cards .card__tech, .plate--small-cards .card__desc { font-size: .8125rem; }
     .cards { align-content: start; overflow: hidden auto; padding-bottom: 4px; gap: clamp(14px, 1.6vw, 24px); scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 45%) transparent; }
 
     /* justified cards from the page script: exact box per card, image at a set height */
@@ -653,7 +664,15 @@ img.lightbox__img[style*="--w"] {
     /* without JavaScript, hover and focus still switch the preview */
     html:not(.js) .row { margin-left: -16px; padding-left: 16px; }
     html:not(.js) .project:is(:hover, :focus-within) .row { color: var(--pi); background: var(--pc); }
-    html:not(.js) .project:is(:hover, :focus-within) .plate { display: flex; z-index: 1; background: var(--pc); }
+    html:not(.js) .project:is(:hover, :focus-within) .plate { display: grid; z-index: 1; background: var(--pc); }
+
+    /* project previews: description on the left, its link pill top right, media below across both columns */
+    .project .plate { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto minmax(0, 1fr); column-gap: clamp(16px, 1.5vw, 28px); }
+    .project.is-active .plate { display: grid; }
+    .project .plate > .desc { grid-column: 1; grid-row: 1; }
+    .project .plate > .stack { grid-column: 1; grid-row: 2; }
+    .project .plate > .links { grid-column: 2; grid-row: 1; align-self: start; justify-self: end; margin-top: 0; }
+    .project .plate > :is(.cards, .gallery) { grid-column: 1 / -1; grid-row: 3; }
 }
 @media (min-width: 960px) and (hover: hover) and (max-height: 800px) {
     h1 { font-size: 2.25rem; }
