@@ -632,6 +632,19 @@
     "animated": false,
     "encoding": "lossy"
   },
+  "vr-combined": {
+    "source": "vr-combined.webp",
+    "width": 1800,
+    "height": 937,
+    "widths": [
+      400,
+      800,
+      1200,
+      1800
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
   "ytz1": {
     "source": "ytz1.png",
     "width": 1904,
