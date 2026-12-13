@@ -129,19 +129,6 @@
           "url_style": "visit",
           "cards": [
             {
-              "id": "blackpoint",
-              "visible": true,
-              "title": "Blackpoint",
-              "image": "blackpoint",
-              "alt": "MiTek Blackpoint model visualization",
-              "tech": [
-                "C#"
-              ],
-              "desc": "Headless AutoCAD/Revit automation and materials manager.",
-              "url": "https://www.mitek-us.com/software/blackpoint/",
-              "url_label": "mitek-us.com"
-            },
-            {
               "id": "mitek-modular-r-d",
               "visible": true,
               "title": "MiTek Modular R&D",
@@ -154,6 +141,19 @@
               "url": "https://mitekmodular.com/",
               "url_label": "mitekmodular.com",
               "image": "vr-combined"
+            },
+            {
+              "id": "blackpoint",
+              "visible": true,
+              "title": "Blackpoint",
+              "image": "blackpoint",
+              "alt": "MiTek Blackpoint model visualization",
+              "tech": [
+                "C#"
+              ],
+              "desc": "Headless AutoCAD/Revit automation and materials manager.",
+              "url": "https://www.mitek-us.com/software/blackpoint/",
+              "url_label": "mitek-us.com"
             },
             {
               "id": "mezzanine",
