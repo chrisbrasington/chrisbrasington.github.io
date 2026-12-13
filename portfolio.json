@@ -397,19 +397,16 @@
           "cards": [],
           "shots": [
             {
-              "src": "obsidianreading1",
-              "alt": ""
+              "src": "readingwide",
+              "alt": "",
+              "size": "large"
             },
             {
-              "src": "obsidianreading2",
+              "src": "obsidiangaming2",
               "alt": ""
             },
             {
               "src": "obsidiangaming1",
-              "alt": ""
-            },
-            {
-              "src": "obsidiangaming2",
               "alt": ""
             }
           ],
@@ -417,8 +414,8 @@
             "Javascript"
           ],
           "desc": "Personal tracking scripts for reading and gaming along with screensaver. Work-in-progress for sharing outside personal vault (may consider making a plugin).",
-          "url": "https://obsidian.md/",
-          "url_label": "obsidian.md"
+          "url": "./books",
+          "url_label": "What I'm Reading"
         }
       ]
     },

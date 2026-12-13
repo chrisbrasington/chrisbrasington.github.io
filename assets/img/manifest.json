@@ -552,6 +552,19 @@
     "animated": false,
     "encoding": "lossless/lossy"
   },
+  "readingwide": {
+    "source": "readingwide.png",
+    "width": 1762,
+    "height": 506,
+    "widths": [
+      400,
+      800,
+      1200,
+      1762
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
   "retro": {
     "source": "retro.jpg",
     "width": 983,

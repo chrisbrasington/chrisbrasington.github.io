@@ -258,6 +258,38 @@
         return i < 0 ? HOME : i;
     };
 
+    // Links to another view of this page (./books, /books/, /?tab=ID, like Obsidian's) switch the preview
+    // in place, as picking it from the list would, instead of loading the page again
+    const pageTarget = a => {
+        if (!a?.href || !/^https?:$/.test(location.protocol)) return -1;
+        const u = new URL(a.href, location.href);
+        if (u.origin !== location.origin) return -1;
+        if (reading && /^\/books\/?$/.test(u.pathname)) return projects.indexOf(reading);
+        if (!/^\/(index\.html)?$/.test(u.pathname)) return -1;
+        const id = u.searchParams.get('tab');
+        return id ? projects.findIndex(p => p.dataset.tab === id) : HOME;
+    };
+    const goInPage = a => {
+        const i = pageTarget(a);
+        if (i < 0) return false;
+        if (projects[i] === reading && !twoPane.matches) {
+            // phones: the pin's own click switches the content to the book wall
+            if (!document.documentElement.classList.contains('reading-mobile')) rows[i].click();
+        } else {
+            if (i !== active) select(i);
+            if (!twoPane.matches) projects[i].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        }
+        return true;
+    };
+    document.addEventListener('click', e => {
+        // ctrl/cmd/shift/middle click still open a new tab or window as usual
+        if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        const a = e.target.closest('a[href]');
+        if (!a || a.closest('.row, .reading__pin') || pageTarget(a) < 0) return;
+        e.preventDefault();
+        goInPage(a);
+    });
+
     rows.forEach((row, i) => {
         // A short delay so crossing other rows on the way to the preview doesn't change it
         row.addEventListener('pointerenter', () => {
@@ -377,7 +409,7 @@
         const right = key === 'ArrowRight' || key === 'd' || key === 'l';
         const left = key === 'ArrowLeft' || key === 'a';
         // Enter opens the link that goes with what is showing, in a new tab
-        const openLink = a => { if (!a) return false; e.preventDefault(); window.open(a.href, '_blank', 'noopener'); return true; };
+        const openLink = a => { if (!a) return false; e.preventDefault(); if (!goInPage(a)) window.open(a.href, '_blank', 'noopener'); return true; };
         if (!box.hidden) {
             // Up / down leave the lightbox and move to the next or previous project
             if (updown && twoPane.matches && !(e.ctrlKey || e.metaKey || e.altKey || e.shiftKey)) {
