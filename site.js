@@ -279,6 +279,16 @@
         return i < 0 ? HOME : i;
     };
 
+    // An embedded site can hand the keyboard back (chrisandcodie.com does on Escape): focus returns to the
+    // selected tab's row, so up/down browse the projects again. Only the selected tab's own frame is listened to.
+    addEventListener('message', e => {
+        if (e.data?.type !== 'portfolio:escape') return;
+        const frame = projects[active].querySelector('.plate--embed > iframe');
+        if (!frame || e.source !== frame.contentWindow) return;
+        window.focus();
+        rows[active].focus();
+    });
+
     // Links to another view of this page (./books, /books/, /?tab=ID, like Obsidian's) switch the preview
     // in place, as picking it from the list would, instead of loading the page again
     const pageTarget = a => {
