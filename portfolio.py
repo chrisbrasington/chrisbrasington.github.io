@@ -26,6 +26,10 @@ Examples
   python portfolio.py set card mitek/mitek-modular-r-d size=large   # card gets a full-width row
   python portfolio.py set card dmns/ecommerce fit=contain          # never crop the card's image
   python portfolio.py set tab dmns card_size=small                 # narrower cards, more per row
+  python portfolio.py set tab blog-chrisincode-com embed=true      # preview pane shows the live site
+  python portfolio.py set tab blog-chrisincode-com embed_link=above   # ...below a bar with the link pill
+  python portfolio.py set tab blog-chrisincode-com embed_bg="#e8ebf0 #161821"   # bar colour: light, dark
+  python portfolio.py set tab blog embed_load=eager                # load the embedded site in the background
   python portfolio.py image size blog 3 large        # screenshot 3 gets a full-width row
   python portfolio.py image fit blog 3 contain       # ...letterboxed rather than cropped if it must squeeze
   python portfolio.py move tab youtube-zero --into passion --first
@@ -71,7 +75,15 @@ FIELDS = {
     'group': {'title': str},
     'tab': {'name': str, 'color': str, 'tech': list, 'desc': str,
             'url': str, 'url_label': str, 'url_style': ('visit', 'source'),
-            'card_size': ('normal', 'small')},
+            'card_size': ('normal', 'small'),
+            'embed': ('false', 'true'),    # experimental: the preview is the tab's url in an iframe
+            'embed_link': ('over', 'above'),    # embed: the link pill floats over the site, or sits in a bar above it
+            # embed_link=above: the bar's colour, to match the embedded site. "LIGHT DARK" (two colours, picked by
+            # the visitor's light/dark setting, as most sites do) or one colour for both; unset = the tab colour
+            'embed_bg': str,
+            # embed: lazy = the site loads when its tab is first opened; eager = loads and renders in the background
+            # with the homepage (the pane stays laid out, invisible), so it shows at once
+            'embed_load': ('lazy', 'eager')},
     'card': {'title': str, 'tech': list, 'desc': str, 'url': str, 'url_label': str,
              'image': str, 'alt': str, 'size': ('normal', 'large'),
              'fit': ('cover', 'contain')},
@@ -170,6 +182,15 @@ def attr(s: str) -> str:
     return html.escape(s, quote=False).replace('"', '&quot;')
 
 
+def embed_bg_style(value: str) -> str:
+    """embed_bg "LIGHT DARK" (or one colour) -> the bar colours as CSS variables on the plate."""
+    colours = value.split()
+    if not colours:
+        return ''
+    light, dark = colours[0], colours[-1]
+    return f' style="--embed-bg-light:{attr(light)};--embed-bg-dark:{attr(dark)}"'
+
+
 def visible(items):
     return [i for i in items if i.get('visible', True)]
 
@@ -224,10 +245,18 @@ class Renderer:
                  f'        <span class="name">{text(t["name"])}</span>']
         if t.get('tech'):
             lines.append(f'        <span class="tech">{text(SEP.join(t["tech"]))}</span>')
+        # embed=true (desktop only): the preview pane is the live site (the tab's url) with just its link pill.
+        # The normal preview is rendered too; phones show that instead (projects.css), and the iframe stays hidden.
+        embed = t.get('embed') == 'true' and bool(t.get('url'))
+        embed_cls = ''
+        if embed:
+            embed_cls = ' plate--embed' + (' plate--embed-below' if t.get('embed_link') == 'above' else '') \
+                + (' plate--preload' if t.get('embed_load') == 'eager' else '')
         lines += ['    </button>',
                   # card_size=small: narrower cards are allowed, so more fit in a row (site.js)
                   f'    <div class="plate{" plate--group" if cards else ""}'
-                  f'{" plate--small-cards" if cards and t.get("card_size") == "small" else ""}">']
+                  f'{" plate--small-cards" if cards and t.get("card_size") == "small" else ""}{embed_cls}"'
+                  f'{embed_bg_style(t.get("embed_bg", "")) if embed else ""}>']
         body = []
         if t.get('desc'):
             body.append(f'<p class="desc">{rich(t["desc"])}</p>')
@@ -239,6 +268,12 @@ class Renderer:
             body += self.cards(cards, t.get('url'))
         elif t.get('shots'):
             body += self.gallery(t['shots'])
+        if embed:
+            # loading="lazy": a hidden pane doesn't fetch the site until it's opened. embed_load=eager fetches it
+            # with the page, and keeps the pane laid out (transparent) while hidden, so it's drawn and ready on open
+            body.append(f'<iframe src="{attr(t["url"])}" title="{attr(t["name"])}" '
+                        f'loading="{"eager" if t.get("embed_load") == "eager" else "lazy"}" '
+                        f'referrerpolicy="strict-origin-when-cross-origin"></iframe>')
         lines += ['        ' + l for l in body]
         lines += ['    </div>', '</li>']
         return lines
@@ -462,6 +497,8 @@ def parse_assignments(kind: str, pairs: list[str]) -> dict:
         else:
             if key == 'color' and value and not COLOR_RE.fullmatch(value.strip()):
                 raise PortfolioError(f'color must be a CSS color like #1f62c9 or rgb(31 98 201), got "{value}"')
+            if key == 'embed_bg' and (len(value.split()) > 2 or not all(re.fullmatch(r'#[0-9a-fA-F]{3,8}', v) for v in value.split())):
+                raise PortfolioError(f'embed_bg is one or two hex colours, light then dark, like "#e8ebf0 #161821", got "{value}"')
             out[key] = value
     return out
 

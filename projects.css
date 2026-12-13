@@ -106,7 +106,9 @@ footer { padding: 40px 0 32px; }
 .gallery__item :is(img, video) { width: 100%; border-radius: var(--radius); }
 .gallery__item video { aspect-ratio: auto 16 / 9; }  /* holds its shape before the video loads */
 a.gallery__item { cursor: zoom-in; }
-.gallery__item--large { grid-column: 1 / -1; }   /* image size=large (portfolio.py) */
+.gallery__item--large { grid-column: 1 / -1; }
+/* embed=true (portfolio.py) is desktop only: phones show the normal preview rendered beside the iframe */
+.plate > iframe { display: none; }
 
 /* ---------- 4c'. Reading: the pin beside the name, and its wall of covers (index.html region from books.py data) ---------- */
 .intro { position: relative; }
@@ -673,6 +675,23 @@ img.lightbox__img[style*="--w"] {
     .project .plate > .stack { grid-column: 1; grid-row: 2; }
     .project .plate > .links { grid-column: 2; grid-row: 1; align-self: start; justify-self: end; margin-top: 0; }
     .project .plate > :is(.cards, .gallery) { grid-column: 1 / -1; grid-row: 3; }
+    /* embed: the iframe is the whole pane, edge to edge; the normal preview beside it is hidden (phones show it) */
+    .project .plate.plate--embed { padding: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+    .project .plate--embed > :not(iframe, .links) { display: none; }
+    .plate--embed > iframe { display: block; grid-column: 1; grid-row: 1; width: 100%; height: 100%; border: 0; background: transparent; }   /* a short site shows the bar colour below it */
+    .project .plate--embed > .links { position: absolute; top: 14px; right: 18px; z-index: 1; margin: 0; }
+    .plate--embed .links a { box-shadow: 0 4px 16px rgb(0 0 0 / 25%); }
+    /* embed_link=above: the pill sits in a bar of the tab's colour, the site starts below it */
+    .project .plate.plate--embed-below { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); }
+    .project .plate--embed-below > .links { position: static; grid-column: 1; grid-row: 1; justify-self: end; padding: 12px 18px; }
+    .plate--embed-below .links a { box-shadow: none; }
+    .plate--embed-below { background: var(--embed-bg-light, var(--pc)); }   /* embed_bg (portfolio.py), else the tab colour */
+    /* after the light rule, so it wins in dark mode */
+    @media (prefers-color-scheme: dark) { .plate--embed-below { background: var(--embed-bg-dark, var(--pc)); } }
+    .project .plate--embed-below > iframe { grid-column: 1; grid-row: 2; }
+    /* embed_load=eager: while its tab isn't selected the pane stays laid out but invisible, under everything,
+       so the site inside is already rendered when the tab opens (display:none would skip that) */
+    .project:not(.is-active) .plate--preload { display: grid; opacity: 0; pointer-events: none; z-index: -1; }
 }
 @media (min-width: 960px) and (hover: hover) and (max-height: 800px) {
     h1 { font-size: 2.25rem; }

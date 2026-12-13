@@ -34,7 +34,7 @@
     <script defer src="https://m.chrisincode.com/core-util" data-website-id="013c7718-45c7-48bc-a554-5926eaf97fcb"></script>
     <!-- JS-only styles apply from the first paint; the page stays hidden until site.js has laid it out (3s fallback) -->
     <script>document.documentElement.classList.add('js', 'booting'); setTimeout(() => document.documentElement.classList.remove('booting'), 3000)</script>
-    <link rel="stylesheet" href="projects.css?v=cc5ca38a">
+    <link rel="stylesheet" href="projects.css?v=f1b8ba77">
 </head>
 {% raw %}
 <body>
@@ -242,15 +242,16 @@
                 <ul class="projects">
                     <li class="project" data-tab="blog" style="--pc:#286c70">
                         <button class="row" type="button">
-                            <span class="name">Chris and Codie Photography Blog</span>
+                            <span class="name">Chris And Codie Photography Blog</span>
                             <span class="tech">Python · Starlette · Uvicorn · Jinja2 · JavaScript · FastAPI · Redis · SQLite · Docker Compose · Network Tunnel</span>
                         </button>
-                        <div class="plate">
+                        <div class="plate plate--embed plate--preload">
                             <p class="desc">A self-hosted photography blog and gallery. Originally built with WordPress, it was replaced with a custom solution optimized for image delivery and self-hosting.</p>
                             <p class="links"><a class="visit" href="https://chrisandcodie.com" target="_blank" rel="noopener noreferrer">chrisandcodie.com</a></p>
                             <div class="gallery">
                                 <a class="gallery__item" href="./assets/shots/blog-trimmed-2.webm" data-zoom data-video aria-label="Enlarge video: Photography blog walkthrough"><video muted loop playsinline preload="none" data-autoplay aria-hidden="true"><source src="./assets/shots/blog-trimmed-2.webm"></video></a>
                             </div>
+                            <iframe src="https://chrisandcodie.com" title="Chris And Codie Photography Blog" loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
                         </div>
                     </li>
 
@@ -259,12 +260,13 @@
                             <span class="name">chrisincode//blog</span>
                             <span class="tech">Python · Github Pages</span>
                         </button>
-                        <div class="plate">
+                        <div class="plate plate--embed plate--embed-below plate--preload" style="--embed-bg-light:#e8ebf0;--embed-bg-dark:#161821">
                             <p class="desc">Homelab, self-hosting and programming notes.</p>
                             <p class="links"><a class="visit" href="https://blog.chrisincode.com/" target="_blank" rel="noopener noreferrer">blog.chrisincode.com</a></p>
                             <div class="gallery">
                                 <a class="gallery__item" href="./assets/img/blog202612-864.webp" data-zoom aria-label="Enlarge image: github pages programming blog"><img src="./assets/img/blog202612-400.webp" srcset="./assets/img/blog202612-400.webp 400w, ./assets/img/blog202612-864.webp 864w" sizes="(min-width: 960px) 60vw, 100vw" width="864" height="784" alt="github pages programming blog" loading="lazy" decoding="async"></a>
                             </div>
+                            <iframe src="https://blog.chrisincode.com/" title="chrisincode//blog" loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
                         </div>
                     </li>
                 </ul>
@@ -278,12 +280,13 @@
                             <span class="name">NextFest Demo Tracker</span>
                             <span class="tech">Python</span>
                         </button>
-                        <div class="plate">
+                        <div class="plate plate--embed plate--embed-below plate--preload" style="--embed-bg-light:#111410;--embed-bg-dark:#111410">
                             <p class="desc">GitHub pages, markdown driven nextfest-game demo tracker</p>
                             <p class="links"><a class="visit" href="https://nextfest.chrisincode.com/" target="_blank" rel="noopener noreferrer">nextfest.chrisincode.com</a></p>
                             <div class="gallery">
                                 <a class="gallery__item" href="./assets/img/nextfest-retro-1800.webp" data-zoom aria-label="Enlarge image: screenshot"><img src="./assets/img/nextfest-retro-800.webp" srcset="./assets/img/nextfest-retro-400.webp 400w, ./assets/img/nextfest-retro-800.webp 800w, ./assets/img/nextfest-retro-1200.webp 1200w, ./assets/img/nextfest-retro-1800.webp 1800w" sizes="(min-width: 960px) 60vw, 100vw" width="1800" height="920" alt="screenshot" loading="lazy" decoding="async"></a>
                             </div>
+                            <iframe src="https://nextfest.chrisincode.com/" title="NextFest Demo Tracker" loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
                         </div>
                     </li>
 
@@ -569,7 +572,7 @@
         </footer>
     </div>
 
-    <script src="site.js?v=6362a56d"></script>
+    <script src="site.js?v=de110295"></script>
 </body>
 {% endraw %}
 </html>

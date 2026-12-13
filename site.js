@@ -43,7 +43,7 @@
         if (tags.length <= MAX_TAGS) return;
         tech.title = tags.join(', ');
         tech.textContent = tags.slice(0, MAX_TAGS).join(SEP);
-        if (p.querySelector('.plate--group')) return; // cards already list their own tech
+        if (p.querySelector('.plate--group')) return; // cards already list their own tech (embeds keep it for phones)
         const stack = document.createElement('p');
         stack.className = 'stack';
         stack.textContent = tags.join(SEP);
@@ -209,6 +209,9 @@
             : rows[active].getBoundingClientRect().top - list.getBoundingClientRect().top;
         cursor.style.setProperty('--y', y + 'px');
     };
+    // embed_load=eager panes stay laid out while hidden (projects.css); inert keeps Tab and screen readers out of them
+    const preloads = [...document.querySelectorAll('.plate--preload')];
+    const syncPreload = () => preloads.forEach(p => { p.inert = !p.closest('.project').classList.contains('is-active'); });
     const select = i => {
         clearTimeout(timer);
         closeZoom();
@@ -222,7 +225,9 @@
         if (projects[i] !== reading) setWide(false);
         place();
         syncUrl();
+        syncPreload();
     };
+    syncPreload();
 
     // Shareable links: the selected project lives in ?tab=ID, and the reading wall shows as /books/
     // (?wide=1 when expanded, &group=genre when grouped by genre). That page (written by books.py) carries the book preview card for Discord
@@ -440,9 +445,21 @@
         if (reading && moveInWall(e, { left, right, updown })) return;
         if (wide) { if (updown) e.preventDefault(); return; }   // expanded: stay with the wall (the pin collapses it)
         const onRow = rows.includes(document.activeElement);
-        // Right opens the selected project's first image or card enlarged
+        // Right opens the selected project's first image or card enlarged, or enters an embed
         if (e.key === 'Enter' && onRow && openLink(projects[active].querySelector('.plate > .links a[href]'))) return;
         if (right && (onRow || document.activeElement === document.body || projects[active].contains(document.activeElement))) {
+            // an embed (embed=true): Right hands the keyboard to the embedded site, and it stays there
+            // (its own keys work from then on; clicking back on this page returns them here).
+            // This press happened on this page, so it's also sent over: a site that listens for
+            // 'portfolio:key' messages (chrisandcodie.com does) acts on it, so one press is enough.
+            const frame = projects[active].querySelector('.plate--embed > iframe');
+            if (frame) {
+                e.preventDefault();
+                frame.focus();
+                frame.contentWindow?.focus();
+                try { frame.contentWindow?.postMessage({ type: 'portfolio:key', key: 'ArrowRight' }, new URL(frame.src).origin); } catch { /* not loaded yet */ }
+                return;
+            }
             const first = projects[active].querySelector('[data-zoom]');
             if (first) { e.preventDefault(); openZoom(first); }
             return;
