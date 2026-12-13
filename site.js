@@ -425,6 +425,14 @@
         const el = document.activeElement;
         const at = tiles.indexOf(el);
         if (at < 0) {
+            // on the cover-size slider or the Group by genre switch (focused after using them): any arrow goes to
+            // the first book, rather than nudging the slider
+            if ((left || right || updown) && el.closest?.('.wall-tools')) {
+                e.preventDefault();
+                focusTile(tiles[0]);
+                if (isFan(tiles[0])) wallUI?.enter(tiles[0], false);
+                return true;
+            }
             // on the pin (or nothing focused while the wall shows): left/right enter the wall
             // expanded: any arrow from outside the wall (the Expand handle, the pin, nothing) lands on the first book
             if (wide && (left || right || updown) && (el === document.body || reading.contains(el))) {
@@ -467,7 +475,8 @@
         return true;
     };
     addEventListener('keydown', e => {
-        if (e.target.matches?.('input')) return;   // the cover size slider keeps its own arrow keys
+        // other inputs keep their own keys; the wall's cover-size slider and genre switch don't (moveInWall)
+        if (e.target.matches?.('input') && !e.target.closest('.wall-tools')) return;
         if (entered && entered.closest('.project') !== projects[active]) entered = null;
         if (entered && !(e.ctrlKey || e.metaKey || e.altKey)) {
             if (RELAY.includes(e.key)) { e.preventDefault(); relayKey(entered, e.key); return; }
