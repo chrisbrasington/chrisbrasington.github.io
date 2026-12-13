@@ -317,7 +317,8 @@
           "shots": [
             {
               "src": "citypark",
-              "alt": "City Park"
+              "alt": "City Park",
+              "size": "large"
             },
             {
               "src": "sky2",
