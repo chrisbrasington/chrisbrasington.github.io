@@ -128,6 +128,9 @@
     };
     let zoomItems = [], zoomAt = 0, opener = null;
 
+    // the largest image in any gallery or card: how far the lightbox lets a smaller one grow (showZoom)
+    const zoomMax = [...document.querySelectorAll('[data-zoom] img[width][height]')].reduce((m, img) =>
+        ({ w: Math.max(m.w, +img.getAttribute('width')), h: Math.max(m.h, +img.getAttribute('height')) }), { w: 0, h: 0 });
     const showZoom = i => {
         zoomAt = (i + zoomItems.length) % zoomItems.length;
         const link = zoomItems[zoomAt];
@@ -149,7 +152,9 @@
             // attributes) so it doesn't start small and grow when the full file arrives
             const w = +thumb?.getAttribute('width'), h = +thumb?.getAttribute('height');
             if (w && h) {
-                boxImg.style.setProperty('--w', w + 'px');
+                // a small image may grow past its own size, up to the largest image's width or height (whichever
+                // is reached first), so it fills the view like its neighbours; the screen still limits it (CSS)
+                boxImg.style.setProperty('--w', Math.max(w, Math.min(zoomMax.w, zoomMax.h * w / h)) + 'px');
                 boxImg.style.setProperty('--r', w / h);
             } else {
                 boxImg.style.removeProperty('--w');
