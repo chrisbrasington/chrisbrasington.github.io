@@ -577,6 +577,44 @@
     "animated": false,
     "encoding": "lossy"
   },
+  "salem1": {
+    "source": "salem1.png",
+    "width": 1051,
+    "height": 904,
+    "widths": [
+      400,
+      800,
+      1051
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
+  "salem2": {
+    "source": "salem2.png",
+    "width": 1531,
+    "height": 457,
+    "widths": [
+      400,
+      800,
+      1200,
+      1531
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
+  "salem3": {
+    "source": "salem3.png",
+    "width": 1919,
+    "height": 1080,
+    "widths": [
+      400,
+      800,
+      1200,
+      1919
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
   "screenbotqueen": {
     "source": "screenbotqueen.png",
     "width": 708,

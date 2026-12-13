@@ -263,53 +263,36 @@
       "visible": true,
       "tabs": [
         {
-          "id": "chrisincode-com",
-          "visible": false,
-          "name": "Portfolio Site (chrisincode.com)",
-          "color": "#1f62c9",
-          "tech": [
-            "Jekyll",
-            "kramdown",
-            "Liquid",
-            "CSS",
-            "JavaScript",
-            "GitHub Pages"
-          ],
-          "desc": "You're currently here! Forked from [Hristo Zhelev](https://github.com/hristo-zhelev) and modified to group projects.",
-          "url": "https://github.com/chrisbrasington/chrisbrasington.github.io",
-          "url_label": "Source on GitHub",
-          "url_style": "source",
-          "cards": [],
-          "shots": [
-            {
-              "src": "portfolio",
-              "alt": "inception"
-            }
-          ]
-        },
-        {
-          "id": "nextfest-tracker",
+          "id": "salem-cat-monitor",
           "visible": true,
-          "name": "NextFest Demo Tracker",
-          "color": "#3B4874FF",
+          "name": "Salem Outdoor Cat Monitor",
+          "color": "#00a0ff",
           "cards": [],
           "shots": [
             {
-              "src": "nextfest-retro",
+              "src": "salem3",
+              "alt": "",
+              "size": "large"
+            },
+            {
+              "src": "salem1",
+              "alt": ""
+            },
+            {
+              "src": "salem2",
               "alt": ""
             }
           ],
           "tech": [
-            "Python"
+            "Python",
+            "YOLO",
+            "onnx",
+            "FastAPI"
           ],
-          "desc": "GitHub pages, markdown driven nextfest-game demo tracker",
-          "url": "https://nextfest.chrisincode.com/",
-          "url_label": "nextfest.chrisincode.com",
-          "url_style": "visit",
-          "embed": "true",
-          "embed_link": "above",
-          "embed_bg": "#111410",
-          "embed_load": "eager"
+          "desc": "An outdoor cat monitoring app with multiple live-feed IoT cameras and YOLO (you only look once) animal detection.",
+          "url": "https://blog.chrisincode.com/tags/cats/",
+          "url_label": "Read more on my blog",
+          "url_style": "source"
         },
         {
           "id": "denver-sky-image",
@@ -340,6 +323,30 @@
               "alt": "Denver Sky Image multi-camera view"
             }
           ]
+        },
+        {
+          "id": "nextfest-tracker",
+          "visible": true,
+          "name": "NextFest Demo Tracker",
+          "color": "#3B4874FF",
+          "cards": [],
+          "shots": [
+            {
+              "src": "nextfest-retro",
+              "alt": ""
+            }
+          ],
+          "tech": [
+            "Python"
+          ],
+          "desc": "GitHub pages, markdown driven nextfest-game demo tracker",
+          "url": "https://nextfest.chrisincode.com/",
+          "url_label": "nextfest.chrisincode.com",
+          "url_style": "visit",
+          "embed": "true",
+          "embed_link": "above",
+          "embed_bg": "#111410",
+          "embed_load": "eager"
         },
         {
           "id": "youtube-zero",
@@ -427,6 +434,31 @@
           "desc": "Personal tracking scripts for reading and gaming along with screensaver. Work-in-progress for sharing outside personal vault (may consider making a plugin).",
           "url": "./books",
           "url_label": "What I'm Reading"
+        },
+        {
+          "id": "chrisincode-com",
+          "visible": false,
+          "name": "Portfolio Site (chrisincode.com)",
+          "color": "#1f62c9",
+          "tech": [
+            "Jekyll",
+            "kramdown",
+            "Liquid",
+            "CSS",
+            "JavaScript",
+            "GitHub Pages"
+          ],
+          "desc": "You're currently here! Forked from [Hristo Zhelev](https://github.com/hristo-zhelev) and modified to group projects.",
+          "url": "https://github.com/chrisbrasington/chrisbrasington.github.io",
+          "url_label": "Source on GitHub",
+          "url_style": "source",
+          "cards": [],
+          "shots": [
+            {
+              "src": "portfolio",
+              "alt": "inception"
+            }
+          ]
         }
       ]
     },

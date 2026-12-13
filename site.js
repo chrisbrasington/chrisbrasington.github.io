@@ -226,8 +226,10 @@
     // embed_load=eager panes stay laid out while hidden (projects.css); inert keeps Tab and screen readers out of them
     const preloads = [...document.querySelectorAll('.plate--preload')];
     const syncPreload = () => preloads.forEach(p => { p.inert = !p.closest('.project').classList.contains('is-active'); });
+    let entered = null;   // the embed frame Right handed the keyboard to (see RELAY below)
     const select = i => {
         clearTimeout(timer);
+        entered = null;
         closeZoom();
         document.documentElement.classList.remove('lost-on');   // 404: picking anything puts the note away
         projects[active].classList.remove('is-active');
@@ -285,9 +287,21 @@
         if (e.data?.type !== 'portfolio:escape') return;
         const frame = projects[active].querySelector('.plate--embed > iframe');
         if (!frame || e.source !== frame.contentWindow) return;
+        entered = null;
         window.focus();
         rows[active].focus();
     });
+
+    // Right on an embed tab hands the keyboard to the site (see the keydown handler). Firefox sometimes won't
+    // move focus into the frame (seen with nextfest.chrisincode.com, a same-site frame), so keys keep arriving
+    // here. While a frame is "entered", any key that still lands on this page is relayed to it as a
+    // 'portfolio:key' message instead. Where focus did move (Chromium), no keys arrive and this never acts.
+    // Clicking this page, picking another tab, or the site's Escape handoff ends it.
+    const RELAY = ['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'Enter', 'Escape'];
+    const relayKey = (frame, key) => {
+        try { frame.contentWindow?.postMessage({ type: 'portfolio:key', key }, new URL(frame.dataset.src).origin); } catch { /* not loaded */ }
+    };
+    addEventListener('pointerdown', () => { entered = null; }, true);
 
     // Links to another view of this page (./books, /books/, /?tab=ID, like Obsidian's) switch the preview
     // in place, as picking it from the list would, instead of loading the page again
@@ -434,6 +448,12 @@
     };
     addEventListener('keydown', e => {
         if (e.target.matches?.('input')) return;   // the cover size slider keeps its own arrow keys
+        if (entered && entered.closest('.project') !== projects[active]) entered = null;
+        if (entered && !(e.ctrlKey || e.metaKey || e.altKey)) {
+            if (RELAY.includes(e.key)) { e.preventDefault(); relayKey(entered, e.key); return; }
+            // the letter shortcuts (WASD, j/k/l) don't browse the tabs while the keyboard belongs to the embed
+            if (['w', 'a', 's', 'd', 'j', 'k', 'l'].includes(e.key.toLowerCase())) return;
+        }
         // Arrow keys, plus WASD and j/k/l
         const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
         const updown = { ArrowDown: 1, s: 1, j: 1, ArrowUp: -1, w: -1, k: -1 }[key];
@@ -483,7 +503,8 @@
                 e.preventDefault();
                 frame.focus();
                 frame.contentWindow?.focus();
-                try { frame.contentWindow?.postMessage({ type: 'portfolio:key', key: 'ArrowRight' }, new URL(frame.dataset.src).origin); } catch { /* not loaded yet */ }
+                relayKey(frame, 'ArrowRight');
+                entered = frame;
                 return;
             }
             const first = projects[active].querySelector('[data-zoom]');
