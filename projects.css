@@ -339,6 +339,7 @@ a.gallery__item { cursor: zoom-in; }
     gap: 16px;
     margin-top: 28px;
 }
+.card--large { grid-column: 1 / -1; }  /* size=large (portfolio.py): its own full-width row */
 .card {
     display: flex; flex-direction: column;
     overflow: hidden;

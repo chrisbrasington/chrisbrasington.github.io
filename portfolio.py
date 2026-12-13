@@ -23,6 +23,7 @@ Examples
   python portfolio.py set tab dmns desc="New description" tech="C#, Blazor"
   python portfolio.py set site intro="Hello. I build things for [DMNS](https://www.dmns.org/)."
   python portfolio.py add card dmns/new-thing title="New Thing" image=./assets/shots/x.png
+  python portfolio.py set card mitek/mitek-modular-r-d size=large   # card gets a full-width row
   python portfolio.py move tab youtube-zero --into passion --first
   python portfolio.py hide group apps
   python portfolio.py split discord          # one tab of cards -> separate tabs (combine reverses it)
@@ -57,6 +58,7 @@ SIZES = {
     'card': '(min-width: 960px) 24vw, (min-width: 560px) 50vw, 100vw',
     'gallery': '(min-width: 960px) 32vw, (min-width: 680px) 50vw, 100vw',   # 2 columns is the common fit
     'gallery_solo': '(min-width: 960px) 60vw, 100vw',                       # one image fills the pane
+    'card_large': '(min-width: 960px) 60vw, 100vw',                         # size=large: a row to itself
 }
 
 # Editable fields per kind. "list" fields take comma-separated values on the command line.
@@ -66,7 +68,7 @@ FIELDS = {
     'tab': {'name': str, 'color': str, 'tech': list, 'desc': str,
             'url': str, 'url_label': str, 'url_style': ('visit', 'source')},
     'card': {'title': str, 'tech': list, 'desc': str, 'url': str, 'url_label': str,
-             'image': str, 'alt': str},
+             'image': str, 'alt': str, 'size': ('normal', 'large')},
 }
 REQUIRED = {'group': 'title', 'tab': 'name', 'card': 'title'}
 CHILDREN = {'group': 'tabs', 'tab': 'cards'}
@@ -258,10 +260,13 @@ class Renderer:
     def cards(self, cards, fallback_url):
         lines = ['<ul class="cards">']
         for c in cards:
-            lines.append('    <li class="card">')
+            # size=large: the card always gets a row of its own (site.js), drawn full width
+            large = c.get('size') == 'large'
+            lines.append('    <li class="card card--large">' if large else '    <li class="card">')
             if c.get('image'):
                 # Opens the lightbox (page script); without JS the link shows the full-size file
-                lines.append('        ' + self.media_link('card__media', c['image'], c.get('alt') or c['title'], SIZES['card']))
+                sizes = SIZES['card_large' if large else 'card']
+                lines.append('        ' + self.media_link('card__media', c['image'], c.get('alt') or c['title'], sizes))
             lines.append('        <div class="card__body">')
             lines.append(f'            <h4 class="card__title">{text(c["title"])}</h4>')
             if c.get('tech'):

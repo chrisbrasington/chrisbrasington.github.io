@@ -358,6 +358,18 @@
     "animated": false,
     "encoding": "lossy"
   },
+  "mitekrevit": {
+    "source": "mitekrevit.jpg",
+    "width": 1280,
+    "height": 720,
+    "widths": [
+      400,
+      800,
+      1280
+    ],
+    "animated": false,
+    "encoding": "lossy"
+  },
   "modular12": {
     "source": "modular12.jpg",
     "width": 1920,

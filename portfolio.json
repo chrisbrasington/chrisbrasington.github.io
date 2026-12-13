@@ -2,7 +2,7 @@
   "groups": [
     {
       "id": "professional",
-      "title": "Professional Projects",
+      "title": "Professional Software Engineering",
       "visible": true,
       "tabs": [
         {
@@ -140,13 +140,14 @@
               "desc": "Research & Development for MiTek Modular Commercial Construction",
               "url": "https://mitekmodular.com/",
               "url_label": "mitekmodular.com",
-              "image": "vr-combined"
+              "image": "vr-combined",
+              "size": "large"
             },
             {
               "id": "blackpoint",
               "visible": true,
               "title": "Blackpoint",
-              "image": "blackpoint",
+              "image": "mitekrevit",
               "alt": "MiTek Blackpoint model visualization",
               "tech": [
                 "C#"

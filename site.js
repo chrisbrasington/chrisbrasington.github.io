@@ -513,6 +513,8 @@
         const W = c.clientWidth, H = c.clientHeight;
         if (!W || !H) return;
         const gap = parseFloat(getComputedStyle(c).columnGap) || 0;
+        // size=large cards (portfolio.py) always sit alone in their row
+        const large = cards.map(card => card.classList.contains('card--large'));
         const dims = cards.map(card => {
             const media = card.querySelector('.card__media');
             if (!media) return { r: TEXT_ONLY_R, h: Infinity, img: false };
@@ -554,6 +556,7 @@
         };
         let best = null;
         for (const groups of splits(n)) {
+            if (groups.some(g => g.length > 1 && g.some(i => large[i]))) continue;
             const rows = groups.map(rowOf);
             if (rows.some(r => !r)) continue;
             const text = rows.reduce((t, r) => t + r.t, 0) + gap * (groups.length - 1);
@@ -564,7 +567,8 @@
                 const k = rest ? Math.min(1, (H - text - fixed) / rest) : (H - text - fixed >= 0 ? 1 : -1);
                 if (k < 1 - MAX_CROP) continue;
                 const shown = rows.map((r, gi) => r.h * (gi < keep ? 1 : k));
-                const hs = shown.filter(h => h > 0);
+                // balance only compares normal rows; a large card's row is meant to be taller
+                const hs = shown.filter((h, gi) => h > 0 && !groups[gi].some(i => large[i]));
                 if (hs.length && (Math.min(...hs) < 90 || Math.min(...hs) < CARD_BALANCE * Math.max(...hs))) continue;
                 let area = 0;
                 rows.forEach((r, gi) => groups[gi].forEach((i, j) => {
