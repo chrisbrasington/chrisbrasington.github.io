@@ -248,9 +248,11 @@
     };
     addEventListener('load', () => { warmNext(); syncPreload(); }, { once: true });
     twoPane.addEventListener('change', warmNext);
-    // the warmed tab's embed pane is laid out while hidden; inert keeps Tab and screen readers out of it
+    // the warmed tab's embed pane is laid out while hidden; inert keeps Tab and screen readers out of it.
+    // Desktop only: phones show every band, and an inert one would swallow taps on its link and video.
     const preloads = [...document.querySelectorAll('.plate--embed')];
-    const syncPreload = () => preloads.forEach(p => { p.inert = !p.closest('.project').classList.contains('is-active'); });
+    const syncPreload = () => preloads.forEach(p => { p.inert = twoPane.matches && !p.closest('.project').classList.contains('is-active'); });
+    twoPane.addEventListener('change', () => syncPreload());
     let entered = null;   // the embed frame Right handed the keyboard to (see RELAY below)
     // the footer's key hints: on an embed tab "→ into site", and "esc portfolio" once the keyboard is in the
     // site (handed over by Right, or clicked into: the frame is then this page's focused element)
